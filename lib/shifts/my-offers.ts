@@ -16,6 +16,7 @@ export interface MyShift {
   date: string;
   time: string;
   task: string;
+  notes: string | null;
   status: OfferStatus;
 }
 
@@ -23,7 +24,7 @@ export async function loadMyShifts(): Promise<MyShift[]> {
   const { data, error } = await createClient()
     .from("shift_assignments")
     .select(
-      "id, response_status, shifts!inner(shift_name, starts_at, ends_at, status)",
+      "id, response_status, shifts!inner(shift_name, starts_at, ends_at, status, notes)",
     );
   if (error) throw error;
 
@@ -42,6 +43,7 @@ export async function loadMyShifts(): Promise<MyShift[]> {
         date: toLocalKey(start),
         time: `${fmtClock(start)} - ${fmtClock(end)}`,
         task: row.shifts.shift_name.toUpperCase(),
+        notes: row.shifts.notes,
         status: cancelled ? "cancelled" : (row.response_status as OfferStatus),
       };
     })
@@ -60,6 +62,7 @@ export function groupByTab(
   };
 
   for (const shift of shifts) {
+    if (shift.status === "declined") continue;
     if (shift.status === "cancelled") tabs.cancelled.push(shift);
     else if (shift.status === "pending") tabs.requests.push(shift);
     else if (

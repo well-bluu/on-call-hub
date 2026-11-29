@@ -8,6 +8,7 @@ import {
   uploadAvatar, uploadDocument, type DocumentType, type WorkerDocument,
 } from "@/lib/documents/queries";
 import { fmtLongDate } from "@/lib/shifts/format";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 
 const card = "rounded-2xl border border-[#D9D9D9] bg-white p-6";
 const navy = "text-[hsl(var(--dark-blue))]";
@@ -27,6 +28,7 @@ export default function MyProfileClient() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [deleting, setDeleting] = useState<WorkerDocument | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -120,7 +122,6 @@ export default function MyProfileClient() {
   }
 
   function removeDocument(doc: WorkerDocument) {
-    if (!window.confirm(`Delete ${doc.fileName}?`)) return;
     void run(async () => {
       setMessage(await deleteDocument(doc));
       setDocuments(await listDocuments(userId).catch(() => null));
@@ -146,7 +147,18 @@ export default function MyProfileClient() {
 
   return (
     <div className={`flex flex-col gap-6 ${navy}`}>
-      {message && <p role="status" className="rounded-lg border bg-white px-4 py-3 text-sm font-semibold">{message}</p>}
+      {deleting && (
+        <ConfirmDialog
+          title={`Delete ${deleting.fileName}?`}
+          message="The owner will no longer see this document. You can't undo this."
+          confirmLabel="Delete"
+          cancelLabel="Keep it"
+          danger
+          onConfirm={() => removeDocument(deleting)}
+          onClose={() => setDeleting(null)}
+        />
+      )}
+      {message &&<p role="status" className="rounded-lg border bg-white px-4 py-3 text-sm font-semibold">{message}</p>}
       {userId && <>
         <section className={`${card} flex flex-col gap-4 sm:flex-row sm:items-center`}>
           {photo ? (
@@ -215,12 +227,12 @@ export default function MyProfileClient() {
                   </div>
                   <div className="flex gap-2">
                     <button className="rounded-full border border-blue-700 px-3 py-1 text-xs font-bold text-blue-700" onClick={() => openDocument(doc.path)}>OPEN</button>
-                    <button className="rounded-full border border-red-500 px-3 py-1 text-xs font-bold text-red-500" disabled={busy} onClick={() => removeDocument(doc)}>DELETE</button>
+                    <button className="rounded-full border border-red-500 px-3 py-1 text-xs font-bold text-red-500" disabled={busy} onClick={() => setDeleting(doc)}>DELETE</button>
                   </div>
                 </li>
               ))}
             </ul>
-          ) : <p className="mt-6 text-sm text-slate-500">{documents ? "No documents uploaded yet." : "Could not load your documents. Please refresh the page."}</p>}
+          ) : <p className="mt-6 text-sm text-slate-600">{documents ? "No documents uploaded yet." : "Could not load your documents. Please refresh the page."}</p>}
         </section>
       </>}
     </div>
