@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -12,18 +11,14 @@ import {
 } from "react";
 import Link from "next/link";
 import type { StaticImageData } from "next/image";
-import * as Select from "@radix-ui/react-select";
-import { DayPicker } from "react-day-picker";
-import { format, isValid, parseISO } from "date-fns";
+
+import bannerImage from "@/components/assets/images/workerBanner.png";
+import { createClient } from "@/lib/supabase/client";
+import { createWorker } from "./actions";
 import {
   Calendar,
   CalendarCheck,
-  CalendarDays,
-  Check,
   CheckCircle2,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Clock3,
   Cross,
   SquarePen,
@@ -31,15 +26,10 @@ import {
   User,
 } from "lucide-react";
 
-import bannerImage from "@/components/assets/images/workerBanner.png";
-import { createClient } from "@/lib/supabase/client";
-import { createWorker } from "./actions";
-
 // ==========================================
 // WORKER AND ACTIVITY TYPES
 // ==========================================
 
-type Availability = "Available" | "On Leave" | "Busy";
 type WorkerStatus = "Active" | "Inactive";
 
 interface Worker {
@@ -48,12 +38,14 @@ interface Worker {
   firstName: string;
   lastName: string;
   contact: string;
-  availability: Availability;
   status: WorkerStatus;
 }
 
 function workerName(worker: Worker) {
-  return [worker.firstName, worker.lastName].filter(Boolean).join(" ") || "Unnamed Worker";
+  return (
+    [worker.firstName, worker.lastName].filter(Boolean).join(" ") ||
+    "Unnamed Worker"
+  );
 }
 
 interface Activity {
@@ -155,12 +147,6 @@ const navy = "text-[hsl(var(--dark-blue))]";
 
 const inputClass =
   "h-10 w-full min-w-0 rounded-xl bg-[#E6EEFC] px-4 text-sm text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-blue-700";
-
-const AVAILABILITY_STYLES: Record<Availability, string> = {
-  Available: "bg-[#E2F3E6] text-green-700",
-  "On Leave": "bg-red-100 text-red-600",
-  Busy: "bg-orange-100 text-orange-600",
-};
 
 // ==========================================
 // WORKERS PAGE BANNER
@@ -370,10 +356,7 @@ function RecentActivity({ items }: { items: Activity[] }) {
 const EMPTY_FORM = {
   fullName: "",
   phone: "",
-  dob: "",
   email: "",
-  gender: "",
-  address: "",
 };
 
 type FormState = typeof EMPTY_FORM;
@@ -401,279 +384,6 @@ function Field({
       </label>
 
       {children}
-    </div>
-  );
-}
-
-// ==========================================
-// STYLED SELECT
-// ==========================================
-
-function StyledSelect({
-  value,
-  onChange,
-  options,
-  placeholder,
-  ariaLabel,
-  id,
-  compact = false,
-}: {
-  value: string;
-  onChange: (value: string) => void;
-  options: { value: string; label: string }[];
-  placeholder?: string;
-  ariaLabel: string;
-  id?: string;
-  compact?: boolean;
-}) {
-  return (
-    <Select.Root value={value} onValueChange={onChange}>
-      <Select.Trigger
-        id={id}
-        aria-label={ariaLabel}
-        className={`${
-          compact
-            ? "h-9 min-w-0 gap-1 rounded-lg px-2 text-xs font-semibold"
-            : "h-10 w-full rounded-xl px-4 text-sm"
-        } flex min-w-0 items-center justify-between bg-[#E6EEFC] text-slate-900 outline-none transition-colors hover:bg-[#DCE7FA] focus-visible:ring-2 focus-visible:ring-blue-700`}
-      >
-        <Select.Value placeholder={placeholder} />
-
-        <Select.Icon>
-          <ChevronDown className="size-4 shrink-0 text-slate-700" />
-        </Select.Icon>
-      </Select.Trigger>
-
-      <Select.Portal>
-        <Select.Content
-          position="popper"
-          sideOffset={5}
-          collisionPadding={8}
-          className="z-[100] max-h-[min(18rem,var(--radix-select-content-available-height))] overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-xl"
-          style={{ minWidth: "var(--radix-select-trigger-width)" }}
-        >
-          <Select.ScrollUpButton className="flex h-6 items-center justify-center text-slate-500">
-            ⌃
-          </Select.ScrollUpButton>
-
-          <Select.Viewport className="max-h-60">
-            {options.map((option) => (
-              <Select.Item
-                key={option.value}
-                value={option.value}
-                className="relative flex cursor-pointer select-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-slate-800 outline-none data-[highlighted]:bg-[#E6EEFC] data-[state=checked]:bg-[#E6EEFC]"
-              >
-                <Select.ItemText>{option.label}</Select.ItemText>
-
-                <Select.ItemIndicator>
-                  <Check className="size-4 text-blue-600" />
-                </Select.ItemIndicator>
-              </Select.Item>
-            ))}
-          </Select.Viewport>
-
-          <Select.ScrollDownButton className="flex h-6 items-center justify-center text-slate-500">
-            ⌄
-          </Select.ScrollDownButton>
-        </Select.Content>
-      </Select.Portal>
-    </Select.Root>
-  );
-}
-
-// ==========================================
-// DATE OF BIRTH PICKER
-// ==========================================
-
-const MONTHS = Array.from({ length: 12 }, (_, month) => ({
-  value: String(month),
-  label: format(new Date(2020, month, 1), "MMMM"),
-}));
-
-const CURRENT_YEAR = new Date().getFullYear();
-
-const YEARS = Array.from({ length: CURRENT_YEAR - 1899 }, (_, index) => ({
-  value: String(CURRENT_YEAR - index),
-  label: String(CURRENT_YEAR - index),
-}));
-
-function DatePicker({
-  value,
-  onChange,
-}: {
-  value: string;
-  onChange: (value: string) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const parsed = value ? parseISO(value) : undefined;
-  const selected = parsed && isValid(parsed) ? parsed : undefined;
-
-  const [month, setMonth] = useState<Date>(() => selected ?? new Date());
-
-  const today = new Date();
-  const earliest = new Date(1900, 0, 1);
-
-  const canPrevious =
-    month.getFullYear() > 1900 || month.getMonth() > 0;
-
-  const canNext =
-    month.getFullYear() < today.getFullYear() ||
-    (month.getFullYear() === today.getFullYear() &&
-      month.getMonth() < today.getMonth());
-
-  useEffect(() => {
-    if (!open) return;
-
-    const handleOutside = (event: PointerEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        setOpen(false);
-      }
-    };
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-
-    document.addEventListener("pointerdown", handleOutside);
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-      document.removeEventListener("pointerdown", handleOutside);
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, [open]);
-
-  function changeMonth(year: number, monthIndex: number) {
-    const next = new Date(year, monthIndex, 1);
-
-    if (next >= earliest && next <= today) {
-      setMonth(next);
-    }
-  }
-
-  return (
-    <div ref={containerRef} className="relative w-full min-w-0">
-      <button
-        id="worker-dob"
-        type="button"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={() => {
-          if (!open) setMonth(selected ?? new Date());
-          setOpen(!open);
-        }}
-        className={`${inputClass} flex items-center justify-between text-left`}
-      >
-        <span className={selected ? "text-slate-900" : "text-slate-500"}>
-          {selected ? format(selected, "dd/MM/yyyy") : "dd/mm/yyyy"}
-        </span>
-
-        <CalendarDays className="size-4 shrink-0 text-slate-700" aria-hidden />
-      </button>
-
-      {open && (
-        <div
-          role="dialog"
-          aria-label="Choose date of birth"
-          className="absolute left-0 top-full z-50 mt-2 w-full min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-xl"
-        >
-          <div className="mb-3 flex items-center justify-between gap-1">
-            <button
-              type="button"
-              aria-label="Previous month"
-              disabled={!canPrevious}
-              onClick={() =>
-                changeMonth(month.getFullYear(), month.getMonth() - 1)
-              }
-              className="flex size-8 shrink-0 items-center justify-center rounded-lg text-slate-700 hover:bg-[#E6EEFC] disabled:opacity-30"
-            >
-              <ChevronLeft className="size-4" />
-            </button>
-
-            <div className="flex min-w-0 items-center justify-center gap-1.5">
-              <StyledSelect
-                compact
-                ariaLabel="Calendar month"
-                value={String(month.getMonth())}
-                onChange={(v) =>
-                  changeMonth(month.getFullYear(), Number(v))
-                }
-                options={MONTHS}
-              />
-
-              <StyledSelect
-                compact
-                ariaLabel="Calendar year"
-                value={String(month.getFullYear())}
-                onChange={(v) =>
-                  changeMonth(
-                    Number(v),
-                    Math.min(
-                      month.getMonth(),
-                      Number(v) === today.getFullYear()
-                        ? today.getMonth()
-                        : 11
-                    )
-                  )
-                }
-                options={YEARS}
-              />
-            </div>
-
-            <button
-              type="button"
-              aria-label="Next month"
-              disabled={!canNext}
-              onClick={() =>
-                changeMonth(month.getFullYear(), month.getMonth() + 1)
-              }
-              className="flex size-8 shrink-0 items-center justify-center rounded-lg text-slate-700 hover:bg-[#E6EEFC] disabled:opacity-30"
-            >
-              <ChevronRight className="size-4" />
-            </button>
-          </div>
-
-          <DayPicker
-            mode="single"
-            month={month}
-            onMonthChange={setMonth}
-            selected={selected}
-            onSelect={(date) => {
-              if (date) {
-                onChange(format(date, "yyyy-MM-dd"));
-                setOpen(false);
-              }
-            }}
-            disabled={{ before: earliest, after: today }}
-            hideNavigation
-            showOutsideDays={false}
-            classNames={{
-              root: "w-full text-slate-800",
-              months: "w-full",
-              month: "w-full",
-              month_caption: "hidden",
-              month_grid: "w-full table-fixed border-collapse",
-              weekdays: "",
-              weekday:
-                "pb-2 text-center text-[11px] font-medium text-slate-500",
-              week: "",
-              day: "p-0 text-center",
-              day_button:
-                "mx-auto flex size-8 max-w-full items-center justify-center rounded-lg text-xs transition-colors hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-blue-600",
-              selected:
-                "[&>button]:bg-blue-600 [&>button]:text-white [&>button]:hover:bg-blue-700",
-              today: "font-bold text-blue-600",
-              disabled: "text-slate-300 opacity-35",
-              outside: "text-slate-300",
-            }}
-          />
-        </div>
-      )}
     </div>
   );
 }
@@ -707,9 +417,12 @@ function PersonalInformationForm({
     setSending(true);
     setSubmitError("");
     try {
-      if (await onAdd(form)) setForm((current) => current === form ? EMPTY_FORM : current);
+      if (await onAdd(form))
+        setForm((current) => (current === form ? EMPTY_FORM : current));
     } catch {
-      setSubmitError("Could not confirm the invitation. Refresh the worker list before trying again.");
+      setSubmitError(
+        "Could not confirm the invitation. Refresh the worker list before trying again.",
+      );
     } finally {
       setSending(false);
     }
@@ -717,7 +430,9 @@ function PersonalInformationForm({
 
   return (
     <form onSubmit={submit} className={`flex flex-col p-4 sm:p-6 ${card}`}>
-      <h2 className={`px-1 pt-1 text-lg font-bold uppercase sm:text-xl ${navy}`}>
+      <h2
+        className={`px-1 pt-1 text-lg font-bold uppercase sm:text-xl ${navy}`}
+      >
         Personal Information
       </h2>
 
@@ -730,32 +445,6 @@ function PersonalInformationForm({
               value={form.fullName}
               onChange={set("fullName")}
               required
-            />
-          </Field>
-
-          <Field label="Date of Birth" htmlFor="worker-dob">
-            <DatePicker
-              value={form.dob}
-              onChange={(dob) =>
-                setForm((previous) => ({ ...previous, dob }))
-              }
-            />
-          </Field>
-
-          <Field label="Gender" htmlFor="worker-gender">
-            <StyledSelect
-              id="worker-gender"
-              ariaLabel="Gender"
-              value={form.gender}
-              onChange={(gender) =>
-                setForm((previous) => ({ ...previous, gender }))
-              }
-              placeholder="Select gender"
-              options={[
-                { value: "Male", label: "Male" },
-                { value: "Female", label: "Female" },
-                { value: "Other", label: "Other" },
-              ]}
             />
           </Field>
         </div>
@@ -780,15 +469,6 @@ function PersonalInformationForm({
               onChange={set("email")}
             />
           </Field>
-
-          <Field label="Address" htmlFor="worker-address">
-            <textarea
-              id="worker-address"
-              className={`${inputClass} h-16 resize-none py-2`}
-              value={form.address}
-              onChange={set("address")}
-            />
-          </Field>
         </div>
       </div>
 
@@ -801,7 +481,11 @@ function PersonalInformationForm({
           {sending ? "Sending invitation…" : "Add Worker"}
         </button>
       </div>
-      {submitError && <p role="alert" className="mt-2 text-sm text-red-600">{submitError}</p>}
+      {submitError && (
+        <p role="alert" className="mt-2 text-sm text-red-600">
+          {submitError}
+        </p>
+      )}
     </form>
   );
 }
@@ -810,7 +494,12 @@ function PersonalInformationForm({
 // WORKERS TABLE + MOBILE CARD VIEW
 // ==========================================
 
-function WorkerDialog({ worker, mode, onClose, onUpdated }: {
+function WorkerDialog({
+  worker,
+  mode,
+  onClose,
+  onUpdated,
+}: {
   worker: Worker;
   mode: "edit" | "deactivate";
   onClose: () => void;
@@ -830,11 +519,13 @@ function WorkerDialog({ worker, mode, onClose, onUpdated }: {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const changes = editing ? {
-      first_name: String(form.get("firstName")).trim(),
-      last_name: String(form.get("lastName")).trim(),
-      phone_number: String(form.get("phone")).trim() || null,
-    } : { account_status: "inactive" };
+    const changes = editing
+      ? {
+          first_name: String(form.get("firstName")).trim(),
+          last_name: String(form.get("lastName")).trim(),
+          phone_number: String(form.get("phone")).trim() || null,
+        }
+      : { account_status: "inactive" };
     if (editing && !changes.first_name) {
       setError("Enter a first name.");
       return;
@@ -842,35 +533,86 @@ function WorkerDialog({ worker, mode, onClose, onUpdated }: {
     setSaving(true);
     setError("");
     try {
-      const { data, error } = await createClient().from("profiles").update(changes)
-        .eq("id", worker.id).select("first_name,last_name,phone_number,account_status").single();
+      const { data, error } = await createClient()
+        .from("profiles")
+        .update(changes)
+        .eq("id", worker.id)
+        .select("first_name,last_name,phone_number,account_status")
+        .single();
       if (error) throw error;
-      onUpdated({ ...worker, firstName: data.first_name, lastName: data.last_name,
-        contact: data.phone_number ?? "", status: data.account_status === "active" ? "Active" : "Inactive" });
+      onUpdated({
+        ...worker,
+        firstName: data.first_name,
+        lastName: data.last_name,
+        contact: data.phone_number ?? "",
+        status: data.account_status === "active" ? "Active" : "Inactive",
+      });
       onClose();
     } catch {
-      setError("Could not save this change. Refresh the worker list and try again.");
+      setError(
+        "Could not save this change. Refresh the worker list and try again.",
+      );
       setSaving(false);
     }
   }
 
   return (
-    <dialog ref={dialog} aria-labelledby="worker-dialog-title"
-      onCancel={(event) => { event.preventDefault(); if (!saving) onClose(); }}
-      className="m-auto w-96 max-w-[95vw] rounded-xl p-6 backdrop:bg-black/40">
+    <dialog
+      ref={dialog}
+      aria-labelledby="worker-dialog-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        if (!saving) onClose();
+      }}
+      className="m-auto w-96 max-w-[95vw] rounded-xl p-6 backdrop:bg-black/40"
+    >
       <form onSubmit={submit} className="grid gap-4">
         <h2 id="worker-dialog-title" className="text-lg font-bold">
           {editing ? "Edit" : "Deactivate"} {workerName(worker)}
         </h2>
-        {editing ? <>
-          <label>First name<input className={inputClass} name="firstName" required defaultValue={worker.firstName} /></label>
-          <label>Last name<input className={inputClass} name="lastName" defaultValue={worker.lastName} /></label>
-          <label>Phone number<input className={inputClass} name="phone" type="tel" defaultValue={worker.contact} /></label>
-        </> : <p>This worker will lose sign-in access and stop receiving new shift offers. Their past shifts will stay on record.</p>}
+        {editing ? (
+          <>
+            <label>
+              First name
+              <input
+                className={inputClass}
+                name="firstName"
+                required
+                defaultValue={worker.firstName}
+              />
+            </label>
+            <label>
+              Last name
+              <input
+                className={inputClass}
+                name="lastName"
+                defaultValue={worker.lastName}
+              />
+            </label>
+            <label>
+              Phone number
+              <input
+                className={inputClass}
+                name="phone"
+                type="tel"
+                defaultValue={worker.contact}
+              />
+            </label>
+          </>
+        ) : (
+          <p>
+            This worker will lose sign-in access and stop receiving new shift
+            offers. Their past shifts will stay on record.
+          </p>
+        )}
         {error && <p role="alert">{error}</p>}
         <div className="flex justify-end gap-4">
-          <button type="button" disabled={saving} onClick={onClose}>Cancel</button>
-          <button type="submit" disabled={saving} className="font-bold">{editing ? "Save changes" : "Deactivate"}</button>
+          <button type="button" disabled={saving} onClick={onClose}>
+            Cancel
+          </button>
+          <button type="submit" disabled={saving} className="font-bold">
+            {editing ? "Save changes" : "Deactivate"}
+          </button>
         </div>
       </form>
     </dialog>
@@ -888,7 +630,10 @@ export function WorkersTable({
   onDiscard: (id: string) => void;
   actionStyle?: "outline" | "solid";
 }) {
-  const [selection, setSelection] = useState<{ worker: Worker; mode: "edit" | "deactivate" } | null>(null);
+  const [selection, setSelection] = useState<{
+    worker: Worker;
+    mode: "edit" | "deactivate";
+  } | null>(null);
   const editClass =
     actionStyle === "solid"
       ? "bg-blue-600 text-white hover:bg-blue-700"
@@ -932,7 +677,10 @@ export function WorkersTable({
 
                 <div className="min-w-0">
                   <p className={`truncate text-sm font-bold ${navy}`}>
-                    <Link href={`/owner/workers/${worker.id}`} className="hover:underline">
+                    <Link
+                      href={`/owner/workers/${worker.id}`}
+                      className="hover:underline"
+                    >
                       {workerName(worker)}
                     </Link>
                   </p>
@@ -954,7 +702,7 @@ export function WorkersTable({
               </span>
             </div>
 
-            <div className="mt-3 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3">
+            <div className="mt-3 border-t border-slate-100 pt-3">
               <div className="min-w-0">
                 <p className="text-[9px] font-bold uppercase text-slate-400">
                   Contact
@@ -963,18 +711,6 @@ export function WorkersTable({
                 <p className="mt-1 truncate text-xs font-semibold text-slate-800">
                   {worker.contact || "—"}
                 </p>
-              </div>
-
-              <div className="min-w-0">
-                <p className="text-[9px] font-bold uppercase text-slate-400">
-                  Availability
-                </p>
-
-                <span
-                  className={`mt-1 inline-block max-w-full truncate rounded-lg px-2.5 py-1 text-[10px] font-bold ${AVAILABILITY_STYLES[worker.availability]}`}
-                >
-                  {worker.availability}
-                </span>
               </div>
             </div>
 
@@ -992,7 +728,11 @@ export function WorkersTable({
               <button
                 type="button"
                 disabled={worker.status === "Inactive"}
-                onClick={() => worker.localOnly ? onDiscard(worker.id) : setSelection({ worker, mode: "deactivate" })}
+                onClick={() =>
+                  worker.localOnly
+                    ? onDiscard(worker.id)
+                    : setSelection({ worker, mode: "deactivate" })
+                }
                 aria-label={`${worker.localOnly ? "Remove" : "Deactivate"} ${workerName(worker)}`}
                 className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 ${deleteClass}`}
               >
@@ -1007,29 +747,42 @@ export function WorkersTable({
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[700px] table-fixed">
           <colgroup>
-            <col className="w-[7%]" />
-            <col className="w-[23%]" />
-            <col className="w-[19%]" />
+            <col className="w-[8%]" />
+            <col className="w-[30%]" />
+            <col className="w-[24%]" />
+            <col className="w-[20%]" />
             <col className="w-[18%]" />
-            <col className="w-[17%]" />
-            <col className="w-[16%]" />
           </colgroup>
 
-          <thead className={`bg-[#E6EEFC] text-sm uppercase sm:text-base ${navy}`}>
+          <thead
+            className={`bg-[#E6EEFC] text-sm uppercase sm:text-base ${navy}`}
+          >
             <tr className="h-16 border-b-[3px] border-slate-300/70">
-              <th scope="col" className="font-bold">#</th>
-              <th scope="col" className="pl-6 text-left font-bold">Worker Name</th>
-              <th scope="col" className="font-bold">Contact</th>
-              <th scope="col" className="font-bold">Availability</th>
-              <th scope="col" className="font-bold">Status</th>
-              <th scope="col" className="font-bold">Action</th>
+              <th scope="col" className="font-bold">
+                #
+              </th>
+              <th scope="col" className="pl-6 text-left font-bold">
+                Worker Name
+              </th>
+              <th scope="col" className="font-bold">
+                Contact
+              </th>
+              <th scope="col" className="font-bold">
+                Status
+              </th>
+              <th scope="col" className="font-bold">
+                Action
+              </th>
             </tr>
           </thead>
 
           <tbody>
             {workers.length === 0 && (
               <tr>
-                <td colSpan={6} className="h-24 text-center text-sm text-slate-500">
+                <td
+                  colSpan={5}
+                  className="h-24 text-center text-sm text-slate-500"
+                >
                   No workers yet.
                 </td>
               </tr>
@@ -1049,7 +802,10 @@ export function WorkersTable({
                     </span>
 
                     <span className="truncate text-xs font-bold">
-                      <Link href={`/owner/workers/${worker.id}`} className="hover:underline">
+                      <Link
+                        href={`/owner/workers/${worker.id}`}
+                        className="hover:underline"
+                      >
                         {workerName(worker)}
                       </Link>
                     </span>
@@ -1058,14 +814,6 @@ export function WorkersTable({
 
                 <td className="truncate px-2 text-xs font-bold">
                   {worker.contact}
-                </td>
-
-                <td>
-                  <span
-                    className={`inline-block max-w-[90%] rounded-lg px-2 py-1.5 text-xs font-bold ${AVAILABILITY_STYLES[worker.availability]}`}
-                  >
-                    {worker.availability}
-                  </span>
                 </td>
 
                 <td>
@@ -1089,17 +837,29 @@ export function WorkersTable({
                       aria-label={`Edit ${workerName(worker)}`}
                       className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${editClass}`}
                     >
-                      <SquarePen className="size-4" strokeWidth={1.75} aria-hidden />
+                      <SquarePen
+                        className="size-4"
+                        strokeWidth={1.75}
+                        aria-hidden
+                      />
                     </button>
 
                     <button
                       type="button"
                       disabled={worker.status === "Inactive"}
-                      onClick={() => worker.localOnly ? onDiscard(worker.id) : setSelection({ worker, mode: "deactivate" })}
+                      onClick={() =>
+                        worker.localOnly
+                          ? onDiscard(worker.id)
+                          : setSelection({ worker, mode: "deactivate" })
+                      }
                       aria-label={`${worker.localOnly ? "Remove" : "Deactivate"} ${workerName(worker)}`}
                       className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 ${deleteClass}`}
                     >
-                      <Trash2 className="size-4" strokeWidth={1.75} aria-hidden />
+                      <Trash2
+                        className="size-4"
+                        strokeWidth={1.75}
+                        aria-hidden
+                      />
                     </button>
                   </div>
                 </td>
@@ -1109,7 +869,11 @@ export function WorkersTable({
         </table>
       </div>
       {selection && (
-        <WorkerDialog {...selection} onClose={() => setSelection(null)} onUpdated={onUpdated} />
+        <WorkerDialog
+          {...selection}
+          onClose={() => setSelection(null)}
+          onUpdated={onUpdated}
+        />
       )}
     </section>
   );
@@ -1129,14 +893,15 @@ export default function OwnerWorkersPage() {
     try {
       const { data, error } = await createClient().rpc("list_workers");
       if (error) throw error;
-      setWorkers(data.map((row) => ({
-        id: row.id,
-        firstName: row.first_name,
-        lastName: row.last_name,
-        contact: row.phone_number ?? "",
-        availability: "Available",
-        status: row.account_status === "active" ? "Active" : "Inactive",
-      })));
+      setWorkers(
+        data.map((row) => ({
+          id: row.id,
+          firstName: row.first_name,
+          lastName: row.last_name,
+          contact: row.phone_number ?? "",
+          status: row.account_status === "active" ? "Active" : "Inactive",
+        })),
+      );
     } catch {
       setMessage("Could not load workers. Please refresh the page.");
     } finally {
@@ -1151,7 +916,9 @@ export default function OwnerWorkersPage() {
   const addWorker = async (form: FormState): Promise<boolean> => {
     const email = form.email.trim();
     if (!email) {
-      setMessage("Enter the worker's email address so we can send the invitation.");
+      setMessage(
+        "Enter the worker's email address so we can send the invitation.",
+      );
       return false;
     }
     setMessage("");
@@ -1170,11 +937,11 @@ export default function OwnerWorkersPage() {
   };
 
   const activeWorkers = workers.filter(
-    (worker) => worker.status === "Active"
+    (worker) => worker.status === "Active",
   ).length;
 
   const inactiveWorkers = workers.filter(
-    (worker) => worker.status === "Inactive"
+    (worker) => worker.status === "Inactive",
   ).length;
 
   return (
@@ -1186,10 +953,7 @@ export default function OwnerWorkersPage() {
 
           {/* MOBILE WORKER SUMMARY */}
           <div className="lg:hidden">
-            <WorkerSummary
-              active={activeWorkers}
-              inactive={inactiveWorkers}
-            />
+            <WorkerSummary active={activeWorkers} inactive={inactiveWorkers} />
           </div>
 
           {loadingWorkers && (
@@ -1199,7 +963,10 @@ export default function OwnerWorkersPage() {
           )}
 
           {message && (
-            <p role="status" className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-[hsl(var(--dark-blue))]">
+            <p
+              role="status"
+              className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-[hsl(var(--dark-blue))]"
+            >
               {message}
             </p>
           )}
@@ -1214,10 +981,7 @@ export default function OwnerWorkersPage() {
 
         {/* RIGHT COLUMN - DESKTOP */}
         <aside className="hidden min-w-0 flex-col gap-6 lg:flex">
-          <WorkerSummary
-            active={activeWorkers}
-            inactive={inactiveWorkers}
-          />
+          <WorkerSummary active={activeWorkers} inactive={inactiveWorkers} />
 
           <RecentActivity items={ACTIVITIES} />
         </aside>
@@ -1226,10 +990,18 @@ export default function OwnerWorkersPage() {
       {/* WORKERS LIST */}
       <WorkersTable
         workers={workers}
-        onDiscard={(id) => setWorkers((previous) => previous.filter((worker) => worker.id !== id))}
-        onUpdated={(updated) => setWorkers((previous) => previous.map((worker) =>
-          worker.id === updated.id ? updated : worker
-        ))}
+        onDiscard={(id) =>
+          setWorkers((previous) =>
+            previous.filter((worker) => worker.id !== id),
+          )
+        }
+        onUpdated={(updated) =>
+          setWorkers((previous) =>
+            previous.map((worker) =>
+              worker.id === updated.id ? updated : worker,
+            ),
+          )
+        }
         actionStyle="outline"
       />
     </div>
