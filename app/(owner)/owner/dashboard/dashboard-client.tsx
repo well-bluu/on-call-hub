@@ -16,6 +16,7 @@ import dashboardBanner1 from "@/components/assets/images/dashboard-banner-1.png"
 import dashboardBanner2 from "@/components/assets/images/dashboard-banner-2.png";
 import dashboardBanner3 from "@/components/assets/images/dashboard-banner-3.png";
 import { createClient } from "@/lib/supabase/client";
+import AttendanceToday from "./attendance-today";
 import {
   fmtClock,
   fmtLongDate,
@@ -557,6 +558,9 @@ export default function OwnerDashboardPage() {
             active={data.workerCounts.active}
             inactive={data.workerCounts.inactive}
           />
+          <div className="mt-4">
+            <AttendanceToday />
+          </div>
         </div>
 
         {loadError && (
@@ -875,6 +879,7 @@ export default function OwnerDashboardPage() {
           active={data.workerCounts.active}
           inactive={data.workerCounts.inactive}
         />
+        <AttendanceToday />
         <RecentActivity activities={data.recentActivity} />
       </div>
 

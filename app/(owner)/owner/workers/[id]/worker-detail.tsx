@@ -7,6 +7,8 @@ import { createClient } from "@/lib/supabase/client";
 import type { Database } from "@/lib/supabase/database.types";
 import { avatarUrl, listDocuments, openDocumentUrl, type WorkerDocument } from "@/lib/documents/queries";
 import { fmtLongDate } from "@/lib/shifts/format";
+import AttendanceCard from "./attendance-card";
+
 
 type Profile = Pick<Database["public"]["Tables"]["profiles"]["Row"],
   "first_name" | "last_name" | "phone_number" | "account_status" | "employee_number" | "avatar_path"
@@ -130,9 +132,10 @@ export default function WorkerDetail({ workerId }: { workerId: string }) {
                 ))}
               </ul>
             )}
-          </section>
-        </>
-      )}
+              </section>
+    <AttendanceCard workerId={workerId} />
+  </>
+)}
     </div>
   );
 }
