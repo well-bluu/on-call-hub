@@ -6,8 +6,9 @@ import {
   Calendar,
   CalendarCheck,
   CheckCircle2,
-  Clock3,
   Cross,
+  Pause,
+  Play,
   // UserX,
 } from "lucide-react";
 
@@ -71,50 +72,36 @@ const WORKER_SUMMARY: Omit<SummaryItem, "value">[] = [
   {
     icon: CalendarCheck,
     label: "ACTIVE",
-    webLabel: "AVAILABLE",
+    webLabel: "ACTIVE",
     box: "bg-[#E7F0FF] border-[#0050D3]",
     iconColor: "text-[#0050D3]",
   },
   {
     icon: Cross,
     label: "INACTIVE",
-    webLabel: "ON LEAVE",
+    webLabel: "INACTIVE",
     box: "bg-[#FCE5E5] border-[#FF0000]",
     iconColor: "text-[#FF0000]",
-  },
-  {
-    icon: CheckCircle2,
-    label: "TEXT",
-    webLabel: "TEXT",
-    box: "bg-[#E3F4E6] border-[#009B25]",
-    iconColor: "text-[#009B25]",
-  },
-  {
-    icon: Clock3,
-    label: "BUSY",
-    webLabel: "BUSY",
-    box: "bg-[#FFF2E2] border-[#FF9500]",
-    iconColor: "text-[#FF9500]",
   },
 ];
 
 const ACTIVITY_STYLE: Record<string, { iconBox: string; titleColor: string }> =
   {
     accepted: {
-      iconBox: "bg-[#E3F4E6] text-[#1A9E3A]",
-      titleColor: "text-[#1A9E3A]",
+      iconBox: "bg-[#E3F4E6] text-[#15803D]",
+      titleColor: "text-[#15803D]",
     },
     declined: {
-      iconBox: "bg-[#FEF3E6] text-[#FD950F]",
-      titleColor: "text-[#FD950F]",
+      iconBox: "bg-[#FEF3E6] text-[#B45309]",
+      titleColor: "text-[#B45309]",
     },
     expired: {
-      iconBox: "bg-[#FEF3E6] text-[#FD950F]",
-      titleColor: "text-[#FD950F]",
+      iconBox: "bg-[#FEF3E6] text-[#B45309]",
+      titleColor: "text-[#B45309]",
     },
     cancelled: {
-      iconBox: "bg-slate-100 text-slate-500",
-      titleColor: "text-slate-500",
+      iconBox: "bg-slate-100 text-slate-600",
+      titleColor: "text-slate-600",
     },
   };
 
@@ -305,15 +292,15 @@ const STATUS_STYLES: Record<
 > = {
   COMPLETE: {
     row: "bg-[#E3F4E6]",
-    text: "text-[#1A9E3A]",
-    badge: "border-[#1A9E3A] text-[#1A9E3A]",
-    avatar: "text-[#1A9E3A]",
+    text: "text-[#15803D]",
+    badge: "border-[#1A9E3A] text-[#15803D]",
+    avatar: "text-[#15803D]",
   },
   PENDING: {
     row: "bg-[#FEF3E6]",
-    text: "text-[#FD950F]",
-    badge: "border-[#FD950F] text-[#FD950F]",
-    avatar: "text-[#FD950F]",
+    text: "text-[#B45309]",
+    badge: "border-[#FD950F] text-[#B45309]",
+    avatar: "text-[#B45309]",
   },
 };
 
@@ -355,8 +342,6 @@ function WorkerSummary({
   const summary: SummaryItem[] = [
     { ...WORKER_SUMMARY[0], value: String(active) },
     { ...WORKER_SUMMARY[1], value: String(inactive) },
-    { ...WORKER_SUMMARY[2], value: "0" },
-    { ...WORKER_SUMMARY[3], value: "0" },
   ];
 
   return (
@@ -366,7 +351,7 @@ function WorkerSummary({
       </h3>
 
       {/* MOBILE AND TABLET VIEW */}
-      <div className="grid grid-cols-4 gap-2 sm:gap-3 lg:hidden">
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:hidden">
         {summary.map((item) => {
           const Icon = item.icon;
 
@@ -448,7 +433,7 @@ function RecentActivity({
                 <p className="text-[10px] font-semibold text-[hsl(var(--dark-blue))]">
                   {activity.description}
                 </p>
-                <p className="mt-1 text-[9px] text-neutral-400">
+                <p className="mt-1 text-[9px] text-neutral-600">
                   {activity.time}
                 </p>
               </div>
@@ -456,7 +441,7 @@ function RecentActivity({
           );
         })}
         {activities.length === 0 && (
-          <p className="py-4 text-center text-xs text-slate-500">
+          <p className="py-4 text-center text-xs text-slate-600">
             No recent activity.
           </p>
         )}
@@ -467,6 +452,7 @@ function RecentActivity({
 
 export default function OwnerDashboardPage() {
   const [slideIndex, setSlideIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [data, setData] = useState<DashboardData>(EMPTY_DASHBOARD);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -491,12 +477,14 @@ export default function OwnerDashboardPage() {
   }, []);
 
   useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
     const timer = setInterval(() => {
       setSlideIndex((index) => (index + 1) % HERO_SLIDES.length);
     }, SLIDE_INTERVAL_MS);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [paused]);
 
   const slide = HERO_SLIDES[slideIndex];
 
@@ -535,7 +523,7 @@ export default function OwnerDashboardPage() {
           </div>
 
           {/* CAROUSEL DOTS */}
-          <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2.5">
+          <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2.5">
             {HERO_SLIDES.map((_, index) => (
               <button
                 key={index}
@@ -548,6 +536,18 @@ export default function OwnerDashboardPage() {
                 }`}
               />
             ))}
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+              className="flex size-8 items-center justify-center rounded-full bg-white/80 text-[hsl(var(--dark-blue))]"
+            >
+              {paused ? (
+                <Play className="size-4" aria-hidden />
+              ) : (
+                <Pause className="size-4" aria-hidden />
+              )}
+            </button>
           </div>
         </section>
 
@@ -680,7 +680,7 @@ export default function OwnerDashboardPage() {
               );
             })}
             {data.todaysShifts.length === 0 && (
-              <p className="py-4 text-center text-xs text-slate-500">
+              <p className="py-4 text-center text-xs text-slate-600">
                 No shifts today.
               </p>
             )}
@@ -741,7 +741,7 @@ export default function OwnerDashboardPage() {
                 );
               })}
               {data.todaysShifts.length === 0 && (
-                <p className="py-4 text-center text-xs text-slate-500">
+                <p className="py-4 text-center text-xs text-slate-600">
                   No shifts today.
                 </p>
               )}
@@ -813,14 +813,19 @@ export default function OwnerDashboardPage() {
               );
             })}
             {data.upcomingShifts.length === 0 && (
-              <p className="py-4 text-center text-xs text-slate-500">
+              <p className="py-4 text-center text-xs text-slate-600">
                 No upcoming shifts.
               </p>
             )}
           </div>
 
           {/* DESKTOP TABLE VIEW */}
-          <div className="hidden lg:block overflow-x-auto">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Upcoming shifts table"
+            className="hidden lg:block overflow-x-auto rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          >
             <div className="min-w-[620px]">
               <div className="grid grid-cols-[1.2fr_1.2fr_1fr_0.8fr_1fr] items-center px-3 pb-2 text-center">
                 <HeaderPill>DATE</HeaderPill>
@@ -854,7 +859,7 @@ export default function OwnerDashboardPage() {
                   );
                 })}
                 {data.upcomingShifts.length === 0 && (
-                  <p className="py-4 text-center text-xs text-slate-500">
+                  <p className="py-4 text-center text-xs text-slate-600">
                     No upcoming shifts.
                   </p>
                 )}

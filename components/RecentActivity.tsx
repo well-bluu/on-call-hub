@@ -79,7 +79,7 @@ export default function RecentActivity({
 
       {/* List */}
       {activities.length === 0 ? (
-        <p className="py-8 text-center text-sm text-slate-500">
+        <p className="py-8 text-center text-sm text-slate-600">
           No recent activity.
         </p>
       ) : (
@@ -94,7 +94,7 @@ export default function RecentActivity({
                   className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
                     isProfile
                       ? "bg-orange-100 text-orange-500"
-                      : "bg-green-100 text-green-600"
+                      : "bg-green-100 text-green-700"
                   }`}
                 >
                   {isProfile ? (
@@ -116,7 +116,7 @@ export default function RecentActivity({
                 <div className="min-w-0">
                   <p
                     className={`truncate text-sm font-bold ${
-                      isProfile ? "text-slate-900" : "text-green-600"
+                      isProfile ? "text-slate-900" : "text-green-700"
                     }`}
                   >
                     {item.title}

@@ -15,12 +15,13 @@ import type { StaticImageData } from "next/image";
 import bannerImage from "@/components/assets/images/workerBanner.png";
 import { createClient } from "@/lib/supabase/client";
 import { createWorker } from "./actions";
+import { formatTimeAgo, loadNotificationRows } from "@/lib/notifications/queries";
 import {
   Calendar,
   CalendarCheck,
   CheckCircle2,
-  Clock3,
   Cross,
+  RotateCcw,
   SquarePen,
   UserMinus,
   User,
@@ -74,65 +75,16 @@ const WORKER_SUMMARY: Omit<SummaryItem, "value">[] = [
   {
     icon: CalendarCheck,
     label: "ACTIVE",
-    webLabel: "AVAILABLE",
+    webLabel: "ACTIVE",
     box: "bg-[#E7F0FF] border-[#0050D3]",
     iconColor: "text-[#0050D3]",
   },
   {
     icon: Cross,
     label: "INACTIVE",
-    webLabel: "ON LEAVE",
+    webLabel: "INACTIVE",
     box: "bg-[#FCE5E5] border-[#FF0000]",
     iconColor: "text-[#FF0000]",
-  },
-  {
-    icon: CheckCircle2,
-    label: "TEXT",
-    webLabel: "TEXT",
-    box: "bg-[#E3F4E6] border-[#009B25]",
-    iconColor: "text-[#009B25]",
-  },
-  {
-    icon: Clock3,
-    label: "BUSY",
-    webLabel: "BUSY",
-    box: "bg-[#FFF2E2] border-[#FF9500]",
-    iconColor: "text-[#FF9500]",
-  },
-];
-
-// ==========================================
-// SAMPLE RECENT ACTIVITY
-// ==========================================
-
-const ACTIVITIES: Activity[] = [
-  {
-    id: "a1",
-    title: "Worker accepted",
-    description: "Wrapping of Pinipig",
-    time: "Today • 2 mins ago",
-    tone: "green",
-  },
-  {
-    id: "a2",
-    title: "Profile updated by...",
-    description: "Description",
-    time: "Today • 2 mins ago",
-    tone: "orange",
-  },
-  {
-    id: "a3",
-    title: "Text",
-    description: "Description",
-    time: "Today • 2 mins ago",
-    tone: "green",
-  },
-  {
-    id: "a4",
-    title: "Text",
-    description: "Description",
-    time: "Today • 2 mins ago",
-    tone: "green",
   },
 ];
 
@@ -216,8 +168,6 @@ function WorkerSummary({
   const summary: SummaryItem[] = [
     { ...WORKER_SUMMARY[0], value: String(active) },
     { ...WORKER_SUMMARY[1], value: String(inactive) },
-    { ...WORKER_SUMMARY[2], value: "0" },
-    { ...WORKER_SUMMARY[3], value: "0" },
   ];
 
   return (
@@ -227,7 +177,7 @@ function WorkerSummary({
       </h3>
 
       {/* MOBILE AND TABLET VIEW */}
-      <div className="grid grid-cols-4 gap-2 sm:gap-3 lg:hidden">
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:hidden">
         {summary.map((item) => {
           const Icon = item.icon;
 
@@ -313,7 +263,7 @@ function RecentActivity({ items }: { items: Activity[] }) {
               <div
                 className={`flex size-9 shrink-0 items-center justify-center rounded-lg sm:size-10 ${
                   isGreen
-                    ? "bg-[#E2F3E6] text-green-600"
+                    ? "bg-[#E2F3E6] text-green-700"
                     : "bg-orange-50 text-orange-400"
                 }`}
               >
@@ -327,7 +277,7 @@ function RecentActivity({ items }: { items: Activity[] }) {
               <div className="min-w-0 leading-tight">
                 <p
                   className={`truncate text-[11px] font-bold uppercase ${
-                    isGreen ? "text-green-600" : navy
+                    isGreen ? "text-green-700" : navy
                   }`}
                 >
                   {activity.title}
@@ -337,7 +287,7 @@ function RecentActivity({ items }: { items: Activity[] }) {
                   {activity.description}
                 </p>
 
-                <p className="mt-1 text-[9px] text-neutral-400">
+                <p className="mt-1 text-[9px] text-neutral-600">
                   {activity.time}
                 </p>
               </div>
@@ -501,7 +451,7 @@ function WorkerDialog({
   onUpdated,
 }: {
   worker: Worker;
-  mode: "edit" | "deactivate";
+  mode: "edit" | "deactivate" | "reactivate";
   onClose: () => void;
   onUpdated: (worker: Worker) => void;
 }) {
@@ -525,7 +475,7 @@ function WorkerDialog({
           last_name: String(form.get("lastName")).trim(),
           phone_number: String(form.get("phone")).trim() || null,
         }
-      : { account_status: "inactive" };
+      : { account_status: mode === "reactivate" ? "active" : "inactive" };
     if (editing && !changes.first_name) {
       setError("Enter a first name.");
       return;
@@ -568,7 +518,8 @@ function WorkerDialog({
     >
       <form onSubmit={submit} className="grid gap-4">
         <h2 id="worker-dialog-title" className="text-lg font-bold">
-          {editing ? "Edit" : "Deactivate"} {workerName(worker)}
+          {editing ? "Edit" : mode === "reactivate" ? "Reactivate" : "Deactivate"}{" "}
+          {workerName(worker)}
         </h2>
         {editing ? (
           <>
@@ -601,8 +552,9 @@ function WorkerDialog({
           </>
         ) : (
           <p>
-            This worker will lose sign-in access and stop receiving new shift
-            offers. Their past shifts will stay on record.
+            {mode === "reactivate"
+              ? "They can sign in again and will start receiving new shift offers."
+              : "This worker will lose sign-in access and stop receiving new shift offers. Their past shifts will stay on record."}
           </p>
         )}
         {error && <p role="alert">{error}</p>}
@@ -613,9 +565,13 @@ function WorkerDialog({
           <button
             type="submit"
             disabled={saving}
-            className={`min-h-11 rounded-lg px-4 font-bold text-white disabled:opacity-50 ${editing ? "bg-[#0050D3]" : "bg-red-700"}`}
+            className={`min-h-11 rounded-lg px-4 font-bold text-white disabled:opacity-50 ${editing || mode === "reactivate" ? "bg-[#0050D3]" : "bg-red-700"}`}
           >
-            {editing ? "Save changes" : "Deactivate"}
+            {editing
+              ? "Save changes"
+              : mode === "reactivate"
+                ? "Reactivate"
+                : "Deactivate"}
           </button>
         </div>
       </form>
@@ -636,7 +592,7 @@ export function WorkersTable({
 }) {
   const [selection, setSelection] = useState<{
     worker: Worker;
-    mode: "edit" | "deactivate";
+    mode: "edit" | "deactivate" | "reactivate";
   } | null>(null);
   const editClass =
     actionStyle === "solid"
@@ -655,7 +611,7 @@ export function WorkersTable({
           Workers List
         </h2>
 
-        <span className="text-xs font-semibold text-slate-500">
+        <span className="text-xs font-semibold text-slate-600">
           {workers.length} {workers.length === 1 ? "Worker" : "Workers"}
         </span>
       </div>
@@ -663,7 +619,7 @@ export function WorkersTable({
       {/* MOBILE CARD VIEW */}
       <div className="flex flex-col gap-3 px-4 pb-4 md:hidden">
         {workers.length === 0 && (
-          <p className="rounded-lg bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
+          <p className="rounded-lg bg-slate-50 px-4 py-8 text-center text-sm text-slate-600">
             No workers yet.
           </p>
         )}
@@ -689,7 +645,7 @@ export function WorkersTable({
                     </Link>
                   </p>
 
-                  <p className="mt-0.5 text-[11px] text-slate-500">
+                  <p className="mt-0.5 text-[11px] text-slate-600">
                     Worker #{index + 1}
                   </p>
                 </div>
@@ -698,8 +654,8 @@ export function WorkersTable({
               <span
                 className={`shrink-0 rounded-lg px-2.5 py-1 text-[10px] font-bold ${
                   worker.status === "Active"
-                    ? "bg-[#E2F3E6] text-green-700"
-                    : "bg-slate-100 text-slate-500"
+                    ? "bg-[#E2F3E6] text-green-800"
+                    : "bg-slate-100 text-slate-600"
                 }`}
               >
                 {worker.status}
@@ -708,7 +664,7 @@ export function WorkersTable({
 
             <div className="mt-3 border-t border-slate-100 pt-3">
               <div className="min-w-0">
-                <p className="text-[9px] font-bold uppercase text-slate-400">
+                <p className="text-[9px] font-bold uppercase text-slate-600">
                   Contact
                 </p>
 
@@ -729,23 +685,29 @@ export function WorkersTable({
                 <SquarePen className="size-4" strokeWidth={1.75} aria-hidden />
               </button>
 
-              <button
-                type="button"
-                disabled={worker.status === "Inactive"}
-                onClick={() =>
-                  worker.localOnly
-                    ? onDiscard(worker.id)
-                    : setSelection({ worker, mode: "deactivate" })
-                }
-                aria-label={`${worker.localOnly ? "Remove" : "Deactivate"} ${workerName(worker)}`}
-                className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 ${deleteClass}`}
-              >
-                <UserMinus
-                  className="size-4"
-                  strokeWidth={1.75}
-                  aria-hidden
-                />{" "}
-              </button>
+              {worker.status === "Inactive" ? (
+                <button
+                  type="button"
+                  onClick={() => setSelection({ worker, mode: "reactivate" })}
+                  aria-label={`Reactivate ${workerName(worker)}`}
+                  className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${editClass}`}
+                >
+                  <RotateCcw className="size-4" strokeWidth={1.75} aria-hidden />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    worker.localOnly
+                      ? onDiscard(worker.id)
+                      : setSelection({ worker, mode: "deactivate" })
+                  }
+                  aria-label={`${worker.localOnly ? "Remove" : "Deactivate"} ${workerName(worker)}`}
+                  className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 ${deleteClass}`}
+                >
+                  <UserMinus className="size-4" strokeWidth={1.75} aria-hidden />
+                </button>
+              )}
             </div>
           </article>
         ))}
@@ -789,7 +751,7 @@ export function WorkersTable({
               <tr>
                 <td
                   colSpan={5}
-                  className="h-24 text-center text-sm text-slate-500"
+                  className="h-24 text-center text-sm text-slate-600"
                 >
                   No workers yet.
                 </td>
@@ -828,8 +790,8 @@ export function WorkersTable({
                   <span
                     className={`inline-block rounded-lg px-3 py-1.5 text-xs font-bold ${
                       worker.status === "Active"
-                        ? "bg-[#E2F3E6] text-green-700"
-                        : "bg-slate-100 text-slate-500"
+                        ? "bg-[#E2F3E6] text-green-800"
+                        : "bg-slate-100 text-slate-600"
                     }`}
                   >
                     {worker.status}
@@ -852,23 +814,29 @@ export function WorkersTable({
                       />
                     </button>
 
-                    <button
-                      type="button"
-                      disabled={worker.status === "Inactive"}
-                      onClick={() =>
-                        worker.localOnly
-                          ? onDiscard(worker.id)
-                          : setSelection({ worker, mode: "deactivate" })
-                      }
-                      aria-label={`${worker.localOnly ? "Remove" : "Deactivate"} ${workerName(worker)}`}
-                      className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 ${deleteClass}`}
-                    >
-                      <UserMinus
-                        className="size-4"
-                        strokeWidth={1.75}
-                        aria-hidden
-                      />
-                    </button>
+                    {worker.status === "Inactive" ? (
+                      <button
+                        type="button"
+                        onClick={() => setSelection({ worker, mode: "reactivate" })}
+                        aria-label={`Reactivate ${workerName(worker)}`}
+                        className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${editClass}`}
+                      >
+                        <RotateCcw className="size-4" strokeWidth={1.75} aria-hidden />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          worker.localOnly
+                            ? onDiscard(worker.id)
+                            : setSelection({ worker, mode: "deactivate" })
+                        }
+                        aria-label={`${worker.localOnly ? "Remove" : "Deactivate"} ${workerName(worker)}`}
+                        className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 ${deleteClass}`}
+                      >
+                        <UserMinus className="size-4" strokeWidth={1.75} aria-hidden />
+                      </button>
+                    )}
                   </div>
                 </td>
               </tr>
@@ -894,6 +862,23 @@ export function WorkersTable({
 export default function OwnerWorkersPage() {
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [loadingWorkers, setLoadingWorkers] = useState(true);
+  const [activities, setActivities] = useState<Activity[]>([]);
+
+  useEffect(() => {
+    loadNotificationRows()
+      .then((rows) =>
+        setActivities(
+          rows.slice(0, 4).map((row) => ({
+            id: row.id,
+            title: row.title,
+            description: row.body ?? "",
+            time: formatTimeAgo(row.created_at),
+            tone: row.kind === "worker_accepted" ? "green" : "orange",
+          })),
+        ),
+      )
+      .catch(() => setActivities([]));
+  }, []);
 
   const [message, setMessage] = useState("");
 
@@ -965,7 +950,7 @@ export default function OwnerWorkersPage() {
           </div>
 
           {loadingWorkers && (
-            <p className="text-center text-xs text-slate-500">
+            <p className="text-center text-xs text-slate-600">
               Loading workers...
             </p>
           )}
@@ -983,7 +968,7 @@ export default function OwnerWorkersPage() {
 
           {/* MOBILE RECENT ACTIVITY */}
           <div className="lg:hidden">
-            <RecentActivity items={ACTIVITIES} />
+            <RecentActivity items={activities} />
           </div>
         </div>
 
@@ -991,7 +976,7 @@ export default function OwnerWorkersPage() {
         <aside className="hidden min-w-0 flex-col gap-6 lg:flex">
           <WorkerSummary active={activeWorkers} inactive={inactiveWorkers} />
 
-          <RecentActivity items={ACTIVITIES} />
+          <RecentActivity items={activities} />
         </aside>
       </div>
 

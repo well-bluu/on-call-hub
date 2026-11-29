@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Bell,
   Calendar,
@@ -15,7 +16,7 @@ const KIND_STYLES: Record<
   confirmed: {
     icon: CircleCheck,
     tile: "bg-green-50",
-    icon_color: "text-green-600",
+    icon_color: "text-green-700",
   },
   reminder: { icon: Bell, tile: "bg-orange-50", icon_color: "text-orange-400" },
   declined: { icon: CircleX, tile: "bg-red-100", icon_color: "text-red-500" },
@@ -45,7 +46,15 @@ export function NotificationItem({
       <div className="min-w-0 flex-1">
         {/* pr-4 keeps the title clear of the mobile unread dot */}
         <h3 className="break-words pr-4 text-sm font-bold uppercase leading-tight text-slate-900 sm:pr-0 sm:text-lg">
-          {notification.title}
+          <Link
+            href="/my_shift"
+            onClick={() => {
+              if (!notification.read) onMarkAsRead(notification.id);
+            }}
+            className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          >
+            {notification.title}
+          </Link>
         </h3>
         <p className="mt-1 text-sm text-slate-800">
           {notification.description}
@@ -73,7 +82,7 @@ export function NotificationItem({
             </button>
           )}
           {/* Mobile: timestamp sits under the text instead of in its own column */}
-          <span className="text-xs text-slate-400 sm:hidden">
+          <span className="text-xs text-slate-600 sm:hidden">
             {notification.timeAgo}
           </span>
         </div>
@@ -92,7 +101,7 @@ export function NotificationItem({
 
       {/* sm and up: original right-hand column */}
       <div className="hidden shrink-0 items-center gap-4 pt-1 sm:flex">
-        <span className="text-sm text-slate-400">{notification.timeAgo}</span>
+        <span className="text-sm text-slate-600">{notification.timeAgo}</span>
         {/* Fixed-width slot keeps timestamps aligned for read items */}
         <span className="flex size-3.5 items-center justify-center">
           {!notification.read && (

@@ -11,11 +11,13 @@ import {
 } from "@/lib/shifts/my-offers";
 
 import Link from "next/link";
+import {Pause, Play} from "lucide-react";
 import dashboardBanner1 from "@/components/assets/images/dashboard-banner-1.png";
 import dashboardBanner2 from "@/components/assets/images/dashboard-banner-2.png";
 import dashboardBanner3 from "@/components/assets/images/dashboard-banner-3.png";
 import WorkerSummary from "@/components/workerSummary";
 import RecentActivity from "@/components/worker-activity";
+import {ConfirmDialog} from "@/components/confirm-dialog";
 
 const HERO_SLIDES = [
 	{
@@ -83,8 +85,8 @@ function toUpcomingRow(s: MyShift) {
 }
 
 const STATUS_STYLES: Record<string, string> = {
-	ACCEPTED: "text-[#1A9E3A] bg-[#E3F4E6]",
-	PENDING: "text-[#FD950F] bg-[#FEF3E6]",
+	ACCEPTED: "text-[#15803D] bg-[#E3F4E6]",
+	PENDING: "text-[#B45309] bg-[#FEF3E6]",
 };
 
 function StatusBadge({status}: {status: string}) {
@@ -100,6 +102,7 @@ function StatusBadge({status}: {status: string}) {
 
 export default function DashboardPage() {
 	const [slideIndex, setSlideIndex] = useState(0);
+	const [paused, setPaused] = useState(false);
 	const [workerName, setWorkerName] = useState("");
 	const [weekDays, setWeekDays] = useState(
 		WEEK_LABELS.map((label) => ({label, hasShift: false})),
@@ -112,15 +115,19 @@ export default function DashboardPage() {
 	>([]);
 	const [message, setMessage] = useState("");
 	const [busyId, setBusyId] = useState<string | null>(null);
+	const [loading, setLoading] = useState(true);
+	const [declining, setDeclining] = useState<string | null>(null);
 
 	useEffect(() => {
+		if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+			return;
 		const timer = setInterval(
 			() => setSlideIndex((index) => (index + 1) % HERO_SLIDES.length),
 			SLIDE_INTERVAL_MS,
 		);
 
 		return () => clearInterval(timer);
-	}, []);
+	}, [paused]);
 
 	const load = useCallback(async () => {
 		try {
@@ -133,6 +140,7 @@ export default function DashboardPage() {
 		} catch {
 			setMessage("Could not load your shifts. Please refresh the page.");
 		}
+		setLoading(false);
 	}, []);
 
 	useEffect(() => {
@@ -183,7 +191,7 @@ export default function DashboardPage() {
 					</div>
 
 					{/* Carousel controls */}
-					<div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-3 sm:bottom-5">
+					<div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-3 sm:bottom-5">
 						{HERO_SLIDES.map((_, index) => (
 							<button
 								key={index}
@@ -196,6 +204,17 @@ export default function DashboardPage() {
 								}`}
 							/>
 						))}
+						<button
+							type="button"
+							onClick={() => setPaused((p) => !p)}
+							aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+							className="flex size-8 items-center justify-center rounded-full bg-white/80 text-[hsl(var(--dark-blue))]">
+							{paused ? (
+								<Play className="size-4" aria-hidden />
+							) : (
+								<Pause className="size-4" aria-hidden />
+							)}
+						</button>
 					</div>
 				</div>
 
@@ -205,12 +224,6 @@ export default function DashboardPage() {
 						<h2 className="text-[16px] font-bold text-[hsl(var(--dark-blue))]">
 							THIS WEEK
 						</h2>
-
-						<Link
-							href="/shared_calendar"
-							className="text-[11px] font-semibold text-[#0050D3] underline">
-							View All
-						</Link>
 					</div>
 
 					<div className="grid grid-cols-7 gap-1.5 sm:gap-3">
@@ -242,16 +255,30 @@ export default function DashboardPage() {
 						</Link>
 					</div>
 
+					{declining && (
+						<ConfirmDialog
+							title="Decline this offer?"
+							message="The shift may be offered to another worker. You can't undo this."
+							confirmLabel="Decline"
+							cancelLabel="Keep offer"
+							danger
+							onConfirm={() => respond(declining, "decline")}
+							onClose={() => setDeclining(null)}
+						/>
+					)}
+
 					{message && (
-						<p className="mb-3 text-xs font-semibold text-[hsl(var(--dark-blue))]">
+						<p
+							role="status"
+							className="mb-3 text-xs font-semibold text-[hsl(var(--dark-blue))]">
 							{message}
 						</p>
 					)}
 
 					<div className="flex flex-col gap-3">
 						{shiftRequests.length === 0 && (
-							<p className="text-sm text-neutral-400">
-								No pending shift requests.
+							<p className="text-sm text-neutral-600">
+								{loading ? "Loading..." : "No pending shift requests."}
 							</p>
 						)}
 
@@ -286,16 +313,16 @@ export default function DashboardPage() {
 											type="button"
 											disabled={busyId === request.id}
 											onClick={() => respond(request.id, "accept")}
-											className="flex-1 rounded-lg bg-[#0050D3] px-4 py-2.5 text-[10px] font-bold text-white transition-colors hover:bg-[#003FA7] disabled:opacity-50 lg:flex-none lg:px-6 lg:py-2">
-											ACCEPT
+											className="min-h-11 flex-1 rounded-lg bg-[#0050D3] px-5 text-sm font-bold text-white transition-colors hover:bg-[#003FA7] disabled:opacity-50 lg:flex-none">
+											Accept
 										</button>
 
 										<button
 											type="button"
 											disabled={busyId === request.id}
-											onClick={() => respond(request.id, "decline")}
-											className="flex-1 rounded-lg border border-[#0050D3] bg-white px-4 py-2.5 text-[10px] font-bold text-[#0050D3] transition-colors hover:bg-blue-50 disabled:opacity-50 lg:flex-none lg:px-6 lg:py-2">
-											DECLINE
+											onClick={() => setDeclining(request.id)}
+											className="min-h-11 flex-1 rounded-lg border border-slate-300 bg-white px-5 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50 lg:flex-none">
+											Decline
 										</button>
 									</div>
 								</div>
@@ -319,7 +346,7 @@ export default function DashboardPage() {
 					</div>
 
 					{upcomingShifts.length === 0 && (
-						<p className="text-sm text-neutral-400">No upcoming shifts.</p>
+						<p className="text-sm text-neutral-600">No upcoming shifts.</p>
 					)}
 
 					{/* Mobile cards */}

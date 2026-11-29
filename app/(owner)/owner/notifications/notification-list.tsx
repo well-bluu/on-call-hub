@@ -27,7 +27,7 @@ export function NotificationList({
     "
     >
       {notifications.length === 0 ? (
-        <p className="px-4 py-10 text-center text-xs text-slate-500 sm:px-6 sm:py-12 sm:text-sm">
+        <p className="px-4 py-10 text-center text-xs text-slate-600 sm:px-6 sm:py-12 sm:text-sm">
           No notifications to show.
         </p>
       ) : (

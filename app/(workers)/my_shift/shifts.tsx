@@ -1,7 +1,8 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import bannerImage from "@/components/assets/images/my-shifts.png";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import WorkerSummary from "@/components/workerSummary";
 import Banner from "./ShiftBanner";
 import RecentActivity from "@/components/worker-activity";
@@ -32,11 +33,11 @@ const TABS: { key: TabKey; label: string }[] = [
 const STATUS_STYLES: Record<ShiftStatus, { label: string; pill: string }> = {
   accepted: {
     label: "ACCEPTED",
-    pill: "bg-[#E5F8EC] text-[#1FAA59]",
+    pill: "bg-[#E5F8EC] text-[#15803D]",
   },
   pending: {
     label: "PENDING",
-    pill: "bg-[#FEF3E6] text-[#FD950F]",
+    pill: "bg-[#FEF3E6] text-[#B45309]",
   },
   declined: {
     label: "DECLINED",
@@ -94,22 +95,22 @@ function OfferActions({
   onRespond: (assignmentId: string, action: "accept" | "decline") => void;
 }) {
   return (
-    <div className="flex flex-wrap justify-center gap-1">
+    <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:justify-center">
       <button
         type="button"
         disabled={busy}
         onClick={() => onRespond(shift.assignmentId, "accept")}
-        className="rounded-full bg-[#1FAA59] px-2 py-1 text-[10px] font-bold text-white disabled:opacity-50"
+        className="min-h-11 rounded-lg bg-[#0050D3] px-5 text-sm font-bold text-white hover:bg-[#003FA7] disabled:opacity-50"
       >
-        ACCEPT
+        Accept
       </button>
       <button
         type="button"
         disabled={busy}
         onClick={() => onRespond(shift.assignmentId, "decline")}
-        className="rounded-full bg-[#FBDEDE] px-2 py-1 text-[10px] font-bold text-[#FF0000] disabled:opacity-50"
+        className="min-h-11 rounded-lg border border-slate-300 bg-white px-5 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
       >
-        DECLINE
+        Decline
       </button>
     </div>
   );
@@ -138,7 +139,7 @@ function CancelShiftButton({
 
 function CancellationRequested() {
   return (
-    <span className="rounded-full bg-[#FEF3E6] px-3 py-2 text-[10px] font-bold text-[#FD950F]">
+    <span className="rounded-full bg-[#FEF3E6] px-3 py-2 text-[10px] font-bold text-[#B45309]">
       CANCELLATION REQUESTED
     </span>
   );
@@ -158,6 +159,9 @@ export default function MyShiftPage() {
   const [pendingCancellations, setPendingCancellations] = useState<Set<string>>(
     new Set(),
   );
+  const [declining, setDeclining] = useState<string | null>(null);
+  const [cancelling, setCancelling] = useState<string | null>(null);
+  const firstLoad = useRef(true);
 
   const load = useCallback(async () => {
     try {
@@ -165,7 +169,13 @@ export default function MyShiftPage() {
         loadMyShifts(),
         loadMyPendingCancellationIds(),
       ]);
-      setShifts(groupByTab(myShifts, Date.now()));
+      const grouped = groupByTab(myShifts, Date.now());
+      setShifts(grouped);
+      // The first time the page opens, show offers if there are any.
+      if (firstLoad.current) {
+        firstLoad.current = false;
+        if (grouped.requests.length > 0) setActiveTab("requests");
+      }
       setPendingCancellations(pending);
     } catch {
       setMessage("Could not load your shifts. Please refresh the page.");
@@ -188,19 +198,20 @@ export default function MyShiftPage() {
     setBusyId(null);
   };
 
+  // Accept straight away; ask first before declining.
+  const ask = (assignmentId: string, action: "accept" | "decline") => {
+    if (action === "decline") setDeclining(assignmentId);
+    else void respond(assignmentId, "accept");
+  };
+
   const rows = shifts[activeTab];
 
-  const cancelShift = async (assignmentId: string) => {
-    const reason = window.prompt("Why do you need to cancel this shift?");
-    if (reason === null) return;
-    if (!reason.trim()) {
-      setMessage("Please give a reason for cancelling.");
-      return;
-    }
+  const cancelShift = (assignmentId: string) => setCancelling(assignmentId);
 
+  const sendCancel = async (assignmentId: string, reason: string) => {
     setBusyId(assignmentId);
     setMessage("");
-    setMessage(await requestCancellation(assignmentId, reason.trim()));
+    setMessage(await requestCancellation(assignmentId, reason));
     await load();
     setBusyId(null);
   };
@@ -215,8 +226,32 @@ export default function MyShiftPage() {
           description={"View and manage your shifts"}
         />
 
+        {declining && (
+          <ConfirmDialog
+            title="Decline this offer?"
+            message="The shift may be offered to another worker. You can't undo this."
+            confirmLabel="Decline"
+            cancelLabel="Keep offer"
+            danger
+            onConfirm={() => respond(declining, "decline")}
+            onClose={() => setDeclining(null)}
+          />
+        )}
+        {cancelling && (
+          <ConfirmDialog
+            title="Ask to cancel this shift?"
+            message="The owner will review your request. You stay booked until they approve it."
+            confirmLabel="Send request"
+            cancelLabel="Keep shift"
+            textLabel="Reason (the owner will see this)"
+            textRequired
+            onConfirm={(reason) => sendCancel(cancelling, reason)}
+            onClose={() => setCancelling(null)}
+          />
+        )}
+
         {message && (
-          <p className="rounded-lg border border-border bg-white px-4 py-3 text-sm font-semibold text-[hsl(var(--dark-blue))]">
+          <p role="status" className="rounded-lg border border-border bg-white px-4 py-3 text-sm font-semibold text-[hsl(var(--dark-blue))]">
             {message}
           </p>
         )}
@@ -246,6 +281,9 @@ export default function MyShiftPage() {
                   `}
                 >
                   {tab.label}
+                  {tab.key === "requests" && shifts.requests.length > 0
+                    ? ` (${shifts.requests.length})`
+                    : ""}
                 </button>
               );
             })}
@@ -255,7 +293,7 @@ export default function MyShiftPage() {
             {/* Mobile: one card per shift */}
             <div className="flex flex-col gap-3 lg:hidden">
               {rows.length === 0 ? (
-                <p className="py-8 text-center text-sm text-neutral-400">
+                <p className="py-8 text-center text-sm text-neutral-600">
                   {loading ? "Loading..." : "No shifts to show here yet."}
                 </p>
               ) : (
@@ -283,7 +321,7 @@ export default function MyShiftPage() {
                           <OfferActions
                             shift={shift}
                             busy={busyId === shift.assignmentId}
-                            onRespond={respond}
+                            onRespond={ask}
                           />
                         ) : (
                           <StatusPill status={shift.status} />
@@ -294,6 +332,11 @@ export default function MyShiftPage() {
                         <span>{shift.time}</span>
                         <span className="font-bold">{shift.task}</span>
                       </div>
+                      {shift.notes && (
+                        <p className="mt-2 text-xs text-slate-700">
+                          Note: {shift.notes}
+                        </p>
+                      )}
 
                       {canCancel && (
                         <div className="mt-3 flex items-center justify-between gap-2 border-t border-neutral-200 pt-3">
@@ -331,7 +374,7 @@ export default function MyShiftPage() {
               <tbody>
                 {rows.length === 0 ? (
                   <tr>
-                    <td colSpan={2} className="py-10 text-sm text-neutral-400">
+                    <td colSpan={2} className="py-10 text-sm text-neutral-600">
                       {loading ? "Loading..." : "No shifts to show here yet."}
                     </td>
                   </tr>
@@ -379,13 +422,18 @@ export default function MyShiftPage() {
                                   <OfferActions
                                     shift={shift}
                                     busy={busyId === shift.assignmentId}
-                                    onRespond={respond}
+                                    onRespond={ask}
                                   />
                                 ) : (
                                   <StatusPill status={shift.status} />
                                 )}
 
                                 <span>{shift.task}</span>
+                                {shift.notes && (
+                                  <span className="text-xs font-normal text-slate-700">
+                                    Note: {shift.notes}
+                                  </span>
+                                )}
                               </div>
                             </td>
                           </tr>

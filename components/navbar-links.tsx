@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Clock,
-  CalendarDays,
   Users,
   Bell,
   HelpCircle,
@@ -29,7 +28,6 @@ const ownerLinks = [
 const workerLinks = [
   { href: "/dashboard", label: "DASHBOARD", icon: LayoutDashboard },
   { href: "/my_shift", label: "MY SHIFTS", icon: Clock },
-  { href: "/shared_calendar", label: "SHARED CALENDAR", icon: CalendarDays },
   { href: "/my_profile", label: "MY PROFILE", icon: Users },
   { href: "/notifications", label: "NOTIFICATIONS", icon: Bell },
   { href: "/help_support", label: "HELP & SUPPORT", icon: HelpCircle },
@@ -57,6 +55,7 @@ export function NavbarLinks({ role }: { role: Role | null }) {
           <Link
             key={link.href}
             href={link.href}
+            aria-current={isActive(link.href) ? "page" : undefined}
             className={`${linkBaseStyle} ${isActive(link.href) ? activeStyle : inactiveStyle}`}
           >
             <LinkIcon
