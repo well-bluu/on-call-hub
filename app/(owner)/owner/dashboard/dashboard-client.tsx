@@ -6,7 +6,6 @@ import {
   Calendar,
   CalendarCheck,
   CheckCircle2,
-  CircleUserRound,
   Clock3,
   Cross,
   // UserX,
@@ -22,6 +21,22 @@ import {
   timeAgo,
   toLocalKey,
 } from "@/lib/shifts/format";
+
+type AssignmentWithName = {
+  response_status: string;
+  profiles: { first_name: string | null; last_name: string | null } | null;
+};
+
+const workerNames = (
+  assignments: AssignmentWithName[] | null,
+  status: "accepted" | "pending",
+) =>
+  (assignments ?? [])
+    .filter((a) => a.response_status === status)
+    .map((a) =>
+      [a.profiles?.first_name, a.profiles?.last_name].filter(Boolean).join(" "),
+    )
+    .filter(Boolean);
 
 const HERO_SLIDES = [
   {
@@ -83,24 +98,25 @@ const WORKER_SUMMARY: Omit<SummaryItem, "value">[] = [
   },
 ];
 
-const ACTIVITY_STYLE: Record<string, { iconBox: string; titleColor: string }> = {
-  accepted: {
-    iconBox: "bg-[#E3F4E6] text-[#1A9E3A]",
-    titleColor: "text-[#1A9E3A]",
-  },
-  declined: {
-    iconBox: "bg-[#FEF3E6] text-[#FD950F]",
-    titleColor: "text-[#FD950F]",
-  },
-  expired: {
-    iconBox: "bg-[#FEF3E6] text-[#FD950F]",
-    titleColor: "text-[#FD950F]",
-  },
-  cancelled: {
-    iconBox: "bg-slate-100 text-slate-500",
-    titleColor: "text-slate-500",
-  },
-};
+const ACTIVITY_STYLE: Record<string, { iconBox: string; titleColor: string }> =
+  {
+    accepted: {
+      iconBox: "bg-[#E3F4E6] text-[#1A9E3A]",
+      titleColor: "text-[#1A9E3A]",
+    },
+    declined: {
+      iconBox: "bg-[#FEF3E6] text-[#FD950F]",
+      titleColor: "text-[#FD950F]",
+    },
+    expired: {
+      iconBox: "bg-[#FEF3E6] text-[#FD950F]",
+      titleColor: "text-[#FD950F]",
+    },
+    cancelled: {
+      iconBox: "bg-slate-100 text-slate-500",
+      titleColor: "text-slate-500",
+    },
+  };
 
 type DashboardData = {
   ownerName: string;
@@ -111,6 +127,8 @@ type DashboardData = {
     assigned: number;
     required: number;
     status: ShiftStatus;
+    booked: string[];
+    waiting: string[];
   }[];
   upcomingShifts: {
     id: string;
@@ -167,7 +185,7 @@ async function loadDashboard(): Promise<DashboardData> {
     supabase
       .from("shifts")
       .select(
-        "id, shift_name, starts_at, ends_at, required_workers, status, shift_assignments(response_status)",
+        "id, shift_name, starts_at, ends_at, required_workers, status, shift_assignments(response_status, profiles(first_name, last_name))",
       )
       .neq("status", "cancelled")
       .gte("ends_at", weekStart.toISOString())
@@ -183,7 +201,12 @@ async function loadDashboard(): Promise<DashboardData> {
       .limit(4),
   ]);
 
-  if (profileRes.error || shiftsRes.error || workersRes.error || activityRes.error) {
+  if (
+    profileRes.error ||
+    shiftsRes.error ||
+    workersRes.error ||
+    activityRes.error
+  ) {
     throw (
       profileRes.error ??
       shiftsRes.error ??
@@ -207,6 +230,8 @@ async function loadDashboard(): Promise<DashboardData> {
         (assignment) => assignment.response_status === "accepted",
       ).length,
       status: statusOf(shift.status),
+      booked: workerNames(shift.shift_assignments, "accepted"),
+      waiting: workerNames(shift.shift_assignments, "pending"),
     };
   });
 
@@ -239,6 +264,8 @@ async function loadDashboard(): Promise<DashboardData> {
         assigned: shift.accepted,
         required: shift.required,
         status: shift.status,
+        booked: shift.booked,
+        waiting: shift.waiting,
       })),
     upcomingShifts: shifts
       .filter((shift) => shift.start >= now)
@@ -298,13 +325,7 @@ function HeaderPill({ children }: { children: React.ReactNode }) {
   );
 }
 
-function SectionHeader({
-  title,
-  href,
-}: {
-  title: string;
-  href?: string;
-}) {
+function SectionHeader({ title, href }: { title: string; href?: string }) {
   return (
     <div className="mb-4 flex items-center justify-between gap-2">
       <h2 className="text-[15px] font-bold text-[hsl(var(--dark-blue))] sm:text-[16px]">
@@ -523,9 +544,7 @@ export default function OwnerDashboardPage() {
                 aria-current={index === slideIndex}
                 onClick={() => setSlideIndex(index)}
                 className={`h-2.5 w-2.5 rounded-full transition-colors sm:h-3 sm:w-3 ${
-                  index === slideIndex
-                    ? "bg-[#0050D3]"
-                    : "bg-[#0050D3]/40"
+                  index === slideIndex ? "bg-[#0050D3]" : "bg-[#0050D3]/40"
                 }`}
               />
             ))}
@@ -616,14 +635,28 @@ export default function OwnerDashboardPage() {
                       <p className="text-[9px] font-semibold text-[hsl(var(--dark-blue))]/70">
                         ASSIGNED WORKERS
                       </p>
-                      <div className="mt-1 flex items-center gap-1">
-                        {Array.from({ length: shift.assigned }).map((_, index) => (
-                          <CircleUserRound
-                            key={index}
-                            className="h-5 w-5 text-[hsl(var(--dark-blue))]"
-                            strokeWidth={1.8}
-                          />
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {shift.booked.map((name) => (
+                          <span
+                            key={name}
+                            className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800"
+                          >
+                            {name}
+                          </span>
                         ))}
+                        {shift.waiting.map((name) => (
+                          <span
+                            key={name}
+                            className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900"
+                          >
+                            {name} (offered)
+                          </span>
+                        ))}
+                        {shift.booked.length + shift.waiting.length === 0 && (
+                          <span className="text-xs text-slate-600">
+                            No one yet
+                          </span>
+                        )}
                       </div>
                     </div>
                     <div>
@@ -671,15 +704,29 @@ export default function OwnerDashboardPage() {
                     className={`grid grid-cols-[1.2fr_1.4fr_1fr_1fr] items-center rounded-lg px-3 py-2 text-center text-[11px] font-bold ${style.row} ${style.text}`}
                   >
                     <span>{shift.time}</span>
-                    <span className="flex items-center justify-center gap-1">
-                      {Array.from({ length: shift.assigned }).map((_, index) => (
-                        <CircleUserRound
-                          key={index}
-                          className={`h-5 w-5 ${style.avatar}`}
-                          strokeWidth={1.8}
-                        />
+                    <div className="flex flex-wrap justify-center gap-1">
+                      {shift.booked.map((name) => (
+                        <span
+                          key={name}
+                          className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800"
+                        >
+                          {name}
+                        </span>
                       ))}
-                    </span>
+                      {shift.waiting.map((name) => (
+                        <span
+                          key={name}
+                          className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900"
+                        >
+                          {name} (offered)
+                        </span>
+                      ))}
+                      {shift.booked.length + shift.waiting.length === 0 && (
+                        <span className="text-xs text-slate-600">
+                          No one yet
+                        </span>
+                      )}
+                    </div>
                     <span>
                       {shift.assigned}/{shift.required}
                     </span>

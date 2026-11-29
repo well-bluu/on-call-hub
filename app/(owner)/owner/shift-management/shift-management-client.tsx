@@ -14,6 +14,22 @@ import { createClient } from "@/lib/supabase/client";
 import { toLocalKey, toLocalTime } from "@/lib/shifts/format";
 import { CancellationRequests } from "./cancellation-requests";
 
+type AssignmentWithName = {
+  response_status: string;
+  profiles: { first_name: string | null; last_name: string | null } | null;
+};
+
+const workerNames = (
+  assignments: AssignmentWithName[] | null,
+  status: "accepted" | "pending",
+) =>
+  (assignments ?? [])
+    .filter((a) => a.response_status === status)
+    .map((a) =>
+      [a.profiles?.first_name, a.profiles?.last_name].filter(Boolean).join(" "),
+    )
+    .filter(Boolean);
+
 /* Shift types */
 type ShiftColor = "green" | "blue" | "orange";
 
@@ -29,6 +45,8 @@ interface ShiftRow {
   status: string;
   startsAt: string;
   endsAt: string;
+  booked: string[];
+  waiting: string[];
 }
 
 interface CalendarShift {
@@ -1156,7 +1174,7 @@ export default function OwnerShiftManagementPage() {
     const { data, error } = await createClient()
       .from("shifts")
       .select(
-        "id, shift_name, starts_at, ends_at, required_workers, notes, status, shift_assignments(response_status)",
+        "id, shift_name, starts_at, ends_at, required_workers, notes, status, shift_assignments(response_status, profiles(first_name, last_name))",
       )
       .order("starts_at");
     if (error) {
@@ -1183,6 +1201,8 @@ export default function OwnerShiftManagementPage() {
           status: shift.status,
           startsAt: shift.starts_at,
           endsAt: shift.ends_at,
+          booked: workerNames(shift.shift_assignments, "accepted"),
+          waiting: workerNames(shift.shift_assignments, "pending"),
         };
       }),
     );
