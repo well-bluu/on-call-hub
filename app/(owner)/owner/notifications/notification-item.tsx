@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { KIND_STYLES } from "@/lib/notifications/constants";
 import type { Notification } from "@/lib/notifications/types";
@@ -70,14 +71,22 @@ export function NotificationItem({
           sm:text-lg
         "
         >
-          {notification.title}
+          <Link
+            href="/owner/shift-management"
+            onClick={() => {
+              if (!notification.read) onMarkAsRead(notification.id);
+            }}
+            className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          >
+            {notification.title}
+          </Link>
         </h3>
 
         {/* DESCRIPTION (BACKEND: notification.description) */}
 
         <p
           className="
-          mt-1 text-xs uppercase
+          mt-1 text-xs
           leading-relaxed text-slate-800
 
           sm:text-sm
@@ -126,7 +135,7 @@ export function NotificationItem({
         <span
           className="
           whitespace-nowrap
-          text-[10px] text-slate-400
+          text-[10px] text-slate-600
 
           sm:text-sm
         "

@@ -7,7 +7,7 @@ import type { NotificationFilter, NotificationKind } from "./types";
 // BACKEND: If you move to server-side pagination, this becomes the
 // `limit` / `pageSize` query param you send to the API.
 
-export const PAGE_SIZE = 4;
+export const PAGE_SIZE = 20;
 
 // ==========================================
 // NOTIFICATION STYLES (icon + colors per kind)
