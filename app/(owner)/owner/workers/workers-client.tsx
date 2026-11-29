@@ -22,7 +22,7 @@ import {
   Clock3,
   Cross,
   SquarePen,
-  Trash2,
+  UserMinus,
   User,
 } from "lucide-react";
 
@@ -610,7 +610,11 @@ function WorkerDialog({
           <button type="button" disabled={saving} onClick={onClose}>
             Cancel
           </button>
-          <button type="submit" disabled={saving} className="font-bold">
+          <button
+            type="submit"
+            disabled={saving}
+            className={`min-h-11 rounded-lg px-4 font-bold text-white disabled:opacity-50 ${editing ? "bg-[#0050D3]" : "bg-red-700"}`}
+          >
             {editing ? "Save changes" : "Deactivate"}
           </button>
         </div>
@@ -736,7 +740,11 @@ export function WorkersTable({
                 aria-label={`${worker.localOnly ? "Remove" : "Deactivate"} ${workerName(worker)}`}
                 className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 ${deleteClass}`}
               >
-                <Trash2 className="size-4" strokeWidth={1.75} aria-hidden />
+                <UserMinus
+                  className="size-4"
+                  strokeWidth={1.75}
+                  aria-hidden
+                />{" "}
               </button>
             </div>
           </article>
@@ -855,7 +863,7 @@ export function WorkersTable({
                       aria-label={`${worker.localOnly ? "Remove" : "Deactivate"} ${workerName(worker)}`}
                       className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 ${deleteClass}`}
                     >
-                      <Trash2
+                      <UserMinus
                         className="size-4"
                         strokeWidth={1.75}
                         aria-hidden

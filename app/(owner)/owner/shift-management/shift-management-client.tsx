@@ -13,6 +13,7 @@ import bannerImage from "@/components/assets/images/shift-management-banner.png"
 import { createClient } from "@/lib/supabase/client";
 import { toLocalKey, toLocalTime } from "@/lib/shifts/format";
 import { CancellationRequests } from "./cancellation-requests";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 
 type AssignmentWithName = {
   response_status: string;
@@ -619,6 +620,8 @@ function Field({
 function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
   const update = (key: keyof FormState) => (v: string) =>
     setForm((f) => ({ ...f, [key]: v }));
 
@@ -636,15 +639,17 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
       return;
     }
     setError("");
+    setNotice("");
+    setSaving(true);
     void onAdd(form)
-      .then(() => setForm(EMPTY_FORM))
-      .catch((submitError) => {
-        setError(
-          submitError instanceof Error
-            ? submitError.message
-            : "Unable to create the shift.",
-        );
-      });
+      .then(() => {
+        setForm(EMPTY_FORM);
+        setNotice("Shift added. Offers sent to available workers.");
+      })
+      .catch(() => {
+        setError("Could not add the shift. Please try again.");
+      })
+      .finally(() => setSaving(false));
   };
 
   const reset = () => {
@@ -727,18 +732,29 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
             {error}
           </p>
         )}
+        {notice && !error && (
+          <p
+            role="status"
+            className="mr-auto text-xs font-semibold text-green-700"
+          >
+            {notice}
+          </p>
+        )}
+
         <button
           type="button"
           onClick={reset}
-          className={`h-8 rounded-lg border-2 border-[hsl(var(--dark-blue))] bg-white px-4 text-sm font-bold uppercase ${navy} hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700`}
+          className={`h-8 rounded-lg border
+border-slate-300 bg-white px-4 text-sm font-bold uppercase ${navy} hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700`}
         >
           Reset
         </button>
         <button
           type="submit"
-          className={`h-8 w-[123px] rounded-lg bg-[#C9DAF5] text-sm font-bold uppercase ${navy} hover:bg-[#b7cdf0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700`}
+          disabled={saving}
+          className="h-10 min-w-[123px] rounded-lg bg-[#0050D3] px-4 text-sm font-bold uppercase text-white hover:bg-[#0043b0] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >
-          Add Shift
+          {saving ? "Adding..." : "Add Shift"}
         </button>
       </div>
     </form>
@@ -1200,6 +1216,7 @@ export default function OwnerShiftManagementPage() {
   const [loadedAt, setLoadedAt] = useState(0);
   const [pageError, setPageError] = useState("");
   const [editing, setEditing] = useState<ShiftRow | null>(null);
+  const [cancelling, setCancelling] = useState<ShiftRow | null>(null);
   const [showAllRows, setShowAllRows] = useState(false);
 
   const loadShifts = useCallback(async () => {
@@ -1289,13 +1306,9 @@ export default function OwnerShiftManagementPage() {
     await loadShifts();
   };
 
-  const cancelShift = async (row: ShiftRow) => {
-    if (
-      !window.confirm(
-        `Cancel ${row.task} on ${fmtDate(row.date)}? Pending offers will be withdrawn.`,
-      )
-    )
-      return;
+  const cancelShift = async (row: ShiftRow) => setCancelling(row);
+
+  const confirmCancel = async (row: ShiftRow) => {
     const { error } = await supabase.rpc("cancel_shift", {
       p_shift_id: row.id,
     });
@@ -1309,6 +1322,18 @@ export default function OwnerShiftManagementPage() {
   return (
     <div className="flex flex-col gap-10">
       <Banner image={bannerImage} />
+      {cancelling && (
+        <ConfirmDialog
+          title={`Cancel ${cancelling.task}?`}
+          message={`${fmtDate(cancelling.date)}. Pending offers will be withdrawn.`}
+          confirmLabel="Cancel shift"
+          cancelLabel="Keep shift"
+          danger
+          onConfirm={() => confirmCancel(cancelling)}
+          onClose={() => setCancelling(null)}
+        />
+      )}
+
       {pageError && (
         <p className="text-sm font-semibold text-red-600">{pageError}</p>
       )}
