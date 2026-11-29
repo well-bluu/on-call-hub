@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useState, type CSSProperties } from "react";
 import bannerImage from "@/components/assets/images/help-support-banner.png";
 import {
   Calendar,
@@ -10,7 +10,6 @@ import {
   FileText,
   ShieldCheck,
   BookOpen,
-  Send,
 } from "lucide-react";
 
 const FAQS = [
@@ -20,7 +19,7 @@ const FAQS = [
     shadow: "#E6EFFD",
     question: "How do I accept a shift offer?",
     answer:
-      "Lorem ipsum dolor sit amet consectetur adipiscing elit. Est culpa consequat temporibus laborum et ad. Id et quas nisi culpa nobis non. Nostrud dolorem soluta nobis nulla eligendi est fugiat qui et. Ut amet labore dolorem dolores aliqua.",
+      "Open My Shifts and choose the Shift Requests tab. Tap Accept on the offer you want. Offers go to several workers, and the first to accept gets the shift. If it is already filled you will see a message saying so.",
   },
   {
     icon: XCircle,
@@ -28,15 +27,15 @@ const FAQS = [
     shadow: "#FBDEDE",
     question: "What happens if I decline a shift?",
     answer:
-      "Lorem ipsum dolor sit amet consectetur adipiscing elit. Est culpa consequat temporibus laborum et ad. Id et quas nisi culpa nobis non. Nostrud dolorem soluta nobis nulla eligendi est fugiat qui et. Ut amet labore dolorem dolores aliqua.",
+      "Nothing bad. The offer is passed to the next available worker. Declining does not stop you getting future offers.",
   },
   {
     icon: User,
-    iconBg: "bg-[#FEF3E6] text-[#FD950F]",
+    iconBg: "bg-[#FEF3E6] text-[#B45309]",
     shadow: "#FEF3E6",
-    question: "How can I contact the manager?",
+    question: "How do I cancel a shift I already accepted?",
     answer:
-      "Lorem ipsum dolor sit amet consectetur adipiscing elit. Est culpa consequat temporibus laborum et ad. Id et quas nisi culpa nobis non. Nostrud dolorem soluta nobis nulla eligendi est fugiat qui et. Ut amet labore dolorem dolores aliqua.",
+      "Open My Shifts, find the shift under Upcoming Shifts and tap Cancel Shift. Give a short reason. The owner reviews it and you get a notification when it is approved or rejected. Please cancel at least 3 hours before the shift starts.",
   },
 ];
 
@@ -57,7 +56,7 @@ const RESOURCES = [
   },
   {
     icon: BookOpen,
-    label: "Guide Logs",
+    label: "Quick Start Guide",
     type: "PDF",
     file: "/documents/guide-logs.pdf",
     downloadName: "guide-Logs.pdf",
@@ -66,15 +65,6 @@ const RESOURCES = [
 
 export default function HelpSupportClient() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    // Connect the ticket submission endpoint later.
-    console.log({ subject, message });
-  };
 
   return (
     <div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_260px]">
@@ -148,7 +138,7 @@ export default function HelpSupportClient() {
 
                       <ChevronDown
                         aria-hidden="true"
-                        className={`h-4 w-4 shrink-0 text-neutral-400 transition-transform ${
+                        className={`h-4 w-4 shrink-0 text-neutral-600 transition-transform ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
@@ -174,36 +164,10 @@ export default function HelpSupportClient() {
               CONTACT THE OWNER
             </h2>
 
-            <form
-              onSubmit={handleSubmit}
-              className="flex flex-col gap-4"
-            >
-              <input
-                type="text"
-                aria-label="Subject"
-                placeholder="Subject:"
-                value={subject}
-                onChange={(event) => setSubject(event.target.value)}
-                className="w-full rounded-lg border border-border bg-white px-4 py-3 text-base placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-[#003FA7]/60 sm:text-sm"
-              />
-
-              <textarea
-                aria-label="Message"
-                placeholder="Message:"
-                value={message}
-                onChange={(event) => setMessage(event.target.value)}
-                rows={5}
-                className="w-full resize-none rounded-lg border border-border bg-white px-4 py-3 text-base placeholder:text-neutral-400 focus:outline-none focus:ring-1 focus:ring-[#003FA7]/60 sm:text-sm"
-              />
-
-              <button
-                type="submit"
-                className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0050D3]"
-              >
-                <Send className="h-4 w-4" aria-hidden="true" />
-                Submit Ticket
-              </button>
-            </form>
+            <p className="text-sm text-slate-700">
+              Need help with a shift? Contact the owner directly by phone or
+              message. In-app support messages are coming later.
+            </p>
           </div>
         </div>
       </div>
@@ -254,38 +218,6 @@ export default function HelpSupportClient() {
               );
             })}
           </div>
-        </section>
-
-        {/* Platform version and developer team */}
-        <section className="min-w-0 rounded-xl border border-[#012247] bg-[#E6EFFD] p-4 sm:p-5">
-          <h2 className="mb-3 text-sm font-bold tracking-wide text-[hsl(var(--dark-blue))]">
-            PLATFORM VERSION
-          </h2>
-
-          <p className="text-xs text-[#003FA799]">
-            Version:{" "}
-            <span className="font-bold text-[#003FA7]">
-              X.Y.Z
-            </span>
-          </p>
-
-          <p className="mb-4 text-xs text-[#003FA799]">
-            Last Updated:{" "}
-            <span className="font-bold text-[#003FA7]">
-              [DATE]
-            </span>
-          </p>
-
-          <h2 className="mb-1 text-sm font-bold tracking-wide text-[hsl(var(--dark-blue))]">
-            DEVELOPER TEAM
-          </h2>
-
-          <p className="text-xs text-[#003FA799]">
-            Developed By:{" "}
-            <span className="font-bold text-[#003FA7]">
-              FANTASTIC 5
-            </span>
-          </p>
         </section>
       </div>
     </div>

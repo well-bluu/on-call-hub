@@ -7,7 +7,6 @@ import {
   PlusCircle,
   UserPlus,
   UserMinus,
-  FilePlus2,
   SquarePen,
   ChevronDown,
   FileText,
@@ -70,43 +69,35 @@ function Banner({ image }: { image: typeof bannerImage }) {
 const FAQS = [
   {
     icon: PlusCircle,
-    iconBg: "bg-[#FEF3E6] text-[#FD950F]",
+    iconBg: "bg-[#FEF3E6] text-[#B45309]",
     shadow: "#FEF3E6",
-    question: "How do I create and publish shift?",
+    question: "How do I create a shift?",
     answer:
-      "Lorem ipsum dolor sit amet consectetur adipiscing elit. Est culpa consequat temporibus laborum et ad. Id et quas nisi culpa nobis non. Nostrud dolorem soluta nobis nulla eligendi est fugiat qui et. Ut amet labore dolorem dolores aliqua.", // Must change later
+      "Go to Shift Management, fill in the Add Shift form (shift name, date, start and end time, how many workers) and click Add Shift. Offers are sent to available workers straight away.",
   },
   {
     icon: UserPlus,
-    iconBg: "bg-[#E3F4E6] text-[#1A9E3A]",
+    iconBg: "bg-[#E3F4E6] text-[#15803D]",
     shadow: "#E3F4E6",
-    question: "How do I add worker?",
+    question: "How do I add a worker?",
     answer:
-      "Lorem ipsum dolor sit amet consectetur adipiscing elit. Est culpa consequat temporibus laborum et ad. Id et quas nisi culpa nobis non. Nostrud dolorem soluta nobis nulla eligendi est fugiat qui et. Ut amet labore dolorem dolores aliqua.", // Must change later
+      "Go to Workers and fill in the form with their full name, phone number and email. They get an email invitation to set a password and sign in.",
   },
   {
     icon: UserMinus,
     iconBg: "bg-[#FBDEDE] text-[#FF0000]",
     shadow: "#FBDEDE",
-    question: "How do I remove worker?",
+    question: "How do I deactivate a worker?",
     answer:
-      "Lorem ipsum dolor sit amet consectetur adipiscing elit. Est culpa consequat temporibus laborum et ad. Id et quas nisi culpa nobis non. Nostrud dolorem soluta nobis nulla eligendi est fugiat qui et. Ut amet labore dolorem dolores aliqua.", // Must change later
-  },
-  {
-    icon: FilePlus2,
-    iconBg: "bg-[#E3F4E6] text-[#1A9E3A]",
-    shadow: "#E3F4E6",
-    question: "How do I add an announcement?",
-    answer:
-      "Lorem ipsum dolor sit amet consectetur adipiscing elit. Est culpa consequat temporibus laborum et ad. Id et quas nisi culpa nobis non. Nostrud dolorem soluta nobis nulla eligendi est fugiat qui et. Ut amet labore dolorem dolores aliqua.", // Must change later
+      "Go to Workers and click the deactivate icon on their row. They lose sign-in access and stop getting new shift offers. Their past shifts stay on record.",
   },
   {
     icon: SquarePen,
     iconBg: "bg-[#E6EFFD] text-[#0050D3]",
     shadow: "#E6EFFD",
-    question: "How do I edit my calendar?",
+    question: "How do I approve a cancellation?",
     answer:
-      "Lorem ipsum dolor sit amet consectetur adipiscing elit. Est culpa consequat temporibus laborum et ad. Id et quas nisi culpa nobis non. Nostrud dolorem soluta nobis nulla eligendi est fugiat qui et. Ut amet labore dolorem dolores aliqua.", // Must change later
+      "Cancellation requests appear at the top of Shift Management. Approve takes the worker off the shift and offers it to the next worker. Reject keeps them booked.",
   },
 ];
 
@@ -277,33 +268,6 @@ export default function OwnerHelpSupportPage() {
               );
             })}
           </div>
-        </section>
-
-        {/* PLATFORM VERSION */}
-        <section className="min-w-0 rounded-xl border border-[#012247] bg-[#E6EFFD] p-4 sm:p-6 xl:p-5">
-          <h3 className="mb-3 text-sm font-bold tracking-wide text-[hsl(var(--dark-blue))] sm:text-lg xl:text-sm">
-            PLATFORM VERSION
-          </h3>
-
-          <p className="text-xs text-[#003FA799] sm:text-sm xl:text-xs">
-            Version:{" "}
-            <span className="font-bold text-[#003FA7]">X.Y.Z</span>
-          </p>
-
-          <p className="mb-4 text-xs text-[#003FA799] sm:text-sm xl:text-xs">
-            Last Updated:{" "}
-            <span className="font-bold text-[#003FA7]">[DATE]</span>
-            {/* Change this later */}
-          </p>
-
-          <h3 className="mb-1 text-sm font-bold tracking-wide text-[hsl(var(--dark-blue))] sm:text-lg xl:text-sm">
-            DEVELOPER TEAM
-          </h3>
-
-          <p className="text-xs text-[#003FA799] sm:text-sm xl:text-xs">
-            Developed By:{" "}
-            <span className="font-bold text-[#003FA7]">FANTASTIC 5</span>
-          </p>
         </section>
       </div>
     </div>
