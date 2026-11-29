@@ -65,7 +65,7 @@ export function CancellationRequests({
         <h2 className="text-base font-bold uppercase text-[hsl(var(--dark-blue))] sm:text-lg">
           Cancellation Requests
         </h2>
-        <span className="text-xs font-semibold text-slate-500">
+        <span className="text-xs font-semibold text-slate-600">
           {requests.length} pending
         </span>
       </div>
@@ -92,13 +92,13 @@ export function CancellationRequests({
                   <p className="text-sm font-bold text-[hsl(var(--dark-blue))]">
                     {request.workerName} · {request.shiftName}
                   </p>
-                  <p className="text-xs font-semibold text-slate-500">
+                  <p className="text-xs font-semibold text-slate-600">
                     {fmtLongDate(start)} · {fmtClock(start)} - {fmtClock(end)}
                   </p>
                   <p className="mt-1 break-words text-sm text-slate-800">
                     Reason: {request.reason}
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-slate-600">
                     Requested {timeAgo(request.requestedAt)}
                   </p>
                 </div>

@@ -71,7 +71,7 @@ const SHIFT_STYLES: Record<
   green: {
     bg: "bg-[#E5F8EC]",
     border: "border-[#1FAA59]",
-    text: "text-[#1FAA59]",
+    text: "text-[#15803D]",
     badge: "bg-[#1FAA59]",
   },
   grey: {
@@ -83,7 +83,7 @@ const SHIFT_STYLES: Record<
   orange: {
     bg: "bg-[#FEF3E6]",
     border: "border-[#FD950F]",
-    text: "text-[#FD950F]",
+    text: "text-[#B45309]",
     badge: "bg-[#FD950F]",
   },
 };
@@ -465,7 +465,7 @@ function DatePicker({
                       ? "bg-[#012247] text-white"
                       : `hover:bg-[#E6EEFC] ${
                           monthOffset !== 0
-                            ? "text-neutral-400"
+                            ? "text-neutral-600"
                             : "text-slate-900"
                         } ${key === todayKey ? "border border-[#012247]" : ""}`
                   }`}
@@ -549,7 +549,7 @@ function TimeInput({
           if (parsed) setText(`${parsed.h}:${pad(parsed.m)}`);
           setTouched(true);
         }}
-        className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
+        className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-600"
       />
 
       {/* AM / PM toggle */}
@@ -735,7 +735,7 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
         {notice && !error && (
           <p
             role="status"
-            className="mr-auto text-xs font-semibold text-green-700"
+            className="mr-auto text-xs font-semibold text-green-800"
           >
             {notice}
           </p>
@@ -1072,7 +1072,7 @@ function ShiftCalendar({
               >
                 <span
                   className={`text-sm font-medium ${
-                    other ? "text-neutral-400" : "text-slate-900"
+                    other ? "text-neutral-600" : "text-slate-900"
                   }`}
                 >
                   {day}
@@ -1166,7 +1166,7 @@ function EditShiftDialog({
     >
       <form onSubmit={save} className={`w-full max-w-md p-6 ${card}`}>
         <h2 className={`text-lg font-bold uppercase ${navy}`}>Edit Shift</h2>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-slate-600">
           To change the date, time or number of workers, cancel this shift and
           create a new one.
         </p>

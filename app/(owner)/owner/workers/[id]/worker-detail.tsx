@@ -76,7 +76,7 @@ export default function WorkerDetail({ workerId }: { workerId: string }) {
       <Link href="/owner/workers" className={`inline-flex items-center gap-1 text-sm font-semibold ${navy}`}>
         <ChevronLeft className="size-4" aria-hidden /> Back to Workers
       </Link>
-      {loading && <p className="text-sm text-slate-500">Loading worker...</p>}
+      {loading && <p className="text-sm text-slate-600">Loading worker...</p>}
       {message && <p role="status" className="text-sm font-semibold text-red-600">{message}</p>}
       {profile && !loading && (
         <>
@@ -91,8 +91,8 @@ export default function WorkerDetail({ workerId }: { workerId: string }) {
             )}
             <div>
               <h1 className={`text-2xl font-extrabold ${navy}`}>{name || "Unnamed Worker"}</h1>
-              <p className="text-sm text-slate-500">Employee #{profile.employee_number}</p>
-              <span className={`mt-2 inline-block rounded-lg px-2.5 py-1 text-xs font-bold ${profile.account_status === "active" ? "bg-[#E2F3E6] text-green-700" : "bg-slate-100 text-slate-500"}`}>
+              <p className="text-sm text-slate-600">Employee #{profile.employee_number}</p>
+              <span className={`mt-2 inline-block rounded-lg px-2.5 py-1 text-xs font-bold ${profile.account_status === "active" ? "bg-[#E2F3E6] text-green-800" : "bg-slate-100 text-slate-600"}`}>
                 {profile.account_status === "active" ? "Active" : "Inactive"}
               </span>
             </div>
@@ -101,11 +101,11 @@ export default function WorkerDetail({ workerId }: { workerId: string }) {
             <h2 className={`text-lg font-bold uppercase ${navy}`}>Personal Information</h2>
             <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <dt className="text-xs font-bold uppercase text-slate-400">Full name</dt>
+                <dt className="text-xs font-bold uppercase text-slate-600">Full name</dt>
                 <dd className="mt-1 text-sm font-semibold text-slate-800">{name || "—"}</dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase text-slate-400">Phone number</dt>
+                <dt className="text-xs font-bold uppercase text-slate-600">Phone number</dt>
                 <dd className="mt-1 text-sm font-semibold text-slate-800">{profile.phone_number || "—"}</dd>
               </div>
             </dl>
@@ -113,14 +113,14 @@ export default function WorkerDetail({ workerId }: { workerId: string }) {
           <section className={card}>
             <h2 className={`text-lg font-bold uppercase ${navy}`}>Documents</h2>
             {documents.length === 0 ? (
-              !message && <p className="mt-4 text-sm text-slate-500">No documents uploaded yet.</p>
+              !message && <p className="mt-4 text-sm text-slate-600">No documents uploaded yet.</p>
             ) : (
               <ul className="mt-4 divide-y divide-slate-200">
                 {documents.map((doc) => (
                   <li key={doc.id} className="flex items-center justify-between gap-3 py-3">
                     <div className="min-w-0">
                       <p className={`text-sm font-bold ${navy}`}>{doc.typeLabel}</p>
-                      <p className="truncate text-xs text-slate-500">{doc.fileName} · {fmtLongDate(new Date(doc.uploadedAt))}</p>
+                      <p className="truncate text-xs text-slate-600">{doc.fileName} · {fmtLongDate(new Date(doc.uploadedAt))}</p>
                     </div>
                     <button type="button" onClick={() => openDocument(doc.path)}
                       className="shrink-0 rounded-full border border-blue-700 px-4 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-50">

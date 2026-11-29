@@ -159,7 +159,7 @@ const TABS: { key: ShiftTabKey; label: string; empty: string }[] = [
 const COLUMNS = ["DATE", "DAY", "TIME", "TASK", "STATUS"] as const;
 
 const STATUS_STYLES: Record<ShiftStatus, string> = {
-  ACCEPTED: "bg-green-100 text-green-700",
+  ACCEPTED: "bg-green-100 text-green-800",
   PENDING: "bg-orange-100 text-orange-500",
   COMPLETED: "bg-blue-100 text-blue-700",
   CANCELLED: "bg-red-100 text-red-600",
@@ -223,7 +223,7 @@ export default function ShiftList({
         </div>
 
         {rows.length === 0 ? (
-          <p className="py-8 text-center text-sm text-slate-500">
+          <p className="py-8 text-center text-sm text-slate-600">
             {activeTab.empty}
           </p>
         ) : (
