@@ -251,7 +251,10 @@ export default function MyShiftPage() {
         )}
 
         {message && (
-          <p role="status" className="rounded-lg border border-border bg-white px-4 py-3 text-sm font-semibold text-[hsl(var(--dark-blue))]">
+          <p
+            role="status"
+            className="rounded-lg border border-border bg-white px-4 py-3 text-sm font-semibold text-[hsl(var(--dark-blue))]"
+          >
             {message}
           </p>
         )}
