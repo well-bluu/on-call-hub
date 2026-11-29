@@ -31,7 +31,6 @@ const workerNames = (
     .filter(Boolean);
 
 /* Shift types */
-type ShiftColor = "green" | "blue" | "orange";
 
 interface ShiftRow {
   id: string;
@@ -53,7 +52,8 @@ interface CalendarShift {
   time: string;
   label: string;
   color: ShiftColor;
-  extraCount?: number;
+  required: number;
+  status: string;
 }
 
 const TASKS = ["Coating", "Packaging", "Mixing", "Ice Cream Production"];
@@ -73,11 +73,11 @@ const SHIFT_STYLES: Record<
     text: "text-[#1FAA59]",
     badge: "bg-[#1FAA59]",
   },
-  blue: {
-    bg: "bg-[#E6EFFD]",
-    border: "border-[#0050D3]",
-    text: "text-[#0050D3]",
-    badge: "bg-[#0050D3]",
+  grey: {
+    bg: "bg-slate-100",
+    border: "border-slate-400",
+    text: "text-slate-600",
+    badge: "bg-slate-500",
   },
   orange: {
     bg: "bg-[#FEF3E6]",
@@ -87,10 +87,12 @@ const SHIFT_STYLES: Record<
   },
 };
 
-const COLOR_BY_TASK: Record<string, ShiftColor> = {
-  coating: "green",
-  packaging: "blue",
-  mixing: "orange",
+type ShiftColor = "green" | "orange" | "grey";
+
+const COLOR_BY_STATUS: Record<string, ShiftColor> = {
+  Filled: "green",
+  Open: "orange",
+  Past: "grey",
 };
 
 const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THURS", "FRI", "SAT"];
@@ -235,12 +237,12 @@ const popoverClass =
 function Banner({ image }: { image: StaticImageData }) {
   return (
     <div
-      className={`flex h-[150px] items-center overflow-hidden bg-cover bg-[position:right_center] px-9 ${card}`}
+      className={`flex min-h-[150px] items-center overflow-hidden bg-cover bg-[position:right_center] px-9 ${card}`}
       style={{ backgroundImage: `url(${image.src})` }}
     >
       <div className="max-w-md">
         <h1
-          className={`text-4xl font-extrabold uppercase leading-none ${navy}`}
+          className={`text-2xl sm:text-4xl font-extrabold uppercase leading-none ${navy}`}
         >
           Shift Management
         </h1>
@@ -667,12 +669,30 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
           />
         </Field>
 
+        {/* Date */}
+        <Field label="Date">
+          <DatePicker
+            label="Date"
+            value={form.date}
+            onChange={update("date")}
+          />
+        </Field>
+
         {/* Start time */}
         <Field label="Start Time">
           <TimeInput
             label="Start time"
             value={form.start}
             onChange={update("start")}
+          />
+        </Field>
+
+        {/* End time */}
+        <Field label="End Time">
+          <TimeInput
+            label="End time"
+            value={form.end}
+            onChange={update("end")}
           />
         </Field>
 
@@ -683,24 +703,6 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
             value={form.required}
             onChange={update("required")}
             options={WORKER_OPTIONS}
-          />
-        </Field>
-
-        {/* Date */}
-        <Field label="Date">
-          <DatePicker
-            label="Date"
-            value={form.date}
-            onChange={update("date")}
-          />
-        </Field>
-
-        {/* End time */}
-        <Field label="End Time">
-          <TimeInput
-            label="End time"
-            value={form.end}
-            onChange={update("end")}
           />
         </Field>
 
@@ -952,7 +954,11 @@ function ShiftsTable({
 }
 
 /* Shift calendar (only needs Record<yyyy-mm-dd, CalendarShift>) */
-function ShiftCalendar({ shifts }: { shifts: Record<string, CalendarShift> }) {
+function ShiftCalendar({
+  shifts,
+}: {
+  shifts: Record<string, CalendarShift[]>;
+}) {
   const [current, setCurrent] = useState(new Date(2026, 6, 1));
   useEffect(() => {
     const today = new Date();
@@ -967,10 +973,42 @@ function ShiftCalendar({ shifts }: { shifts: Record<string, CalendarShift> }) {
   const navBtn =
     "flex size-12 items-center justify-center rounded-full bg-[#012247] text-white transition-colors hover:bg-[#0050D3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700";
 
+  const upcomingList = Object.keys(shifts)
+    .sort()
+    .flatMap((key) =>
+      shifts[key]
+        .filter((e) => e.status !== "Past")
+        .map((e, i) => ({ id: `${key}-${i}`, key, ...e })),
+    );
+
   return (
     <section className="rounded-[20px] border-2 border-[#012247] bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.08)]">
+      {/* Phones: one line per upcoming shift */}
+      <ul className="flex flex-col gap-2 sm:hidden">
+        {upcomingList.map((e) => (
+          <li
+            key={e.id}
+            className={`rounded-lg border-2 p-3 text-xs ${SHIFT_STYLES[e.color].bg} ${SHIFT_STYLES[e.color].border}`}
+          >
+            <p className="font-bold">{fmtDate(e.key)}</p>
+            <p className="uppercase">
+              {e.label} · {e.time}
+            </p>
+            <p className={`font-semibold ${SHIFT_STYLES[e.color].text}`}>
+              {e.status}
+            </p>
+          </li>
+        ))}
+        {upcomingList.length === 0 && (
+          <li className="text-center text-sm text-slate-600">
+            No upcoming shifts.
+          </li>
+        )}
+      </ul>
+
       {/* Month navigation */}
-      <div className="flex items-center justify-between">
+      <div className="hidden items-center justify-between sm:flex">
+        {" "}
         <button
           type="button"
           aria-label="Previous month"
@@ -992,10 +1030,11 @@ function ShiftCalendar({ shifts }: { shifts: Record<string, CalendarShift> }) {
         </button>
       </div>
 
-      <div className="mt-4 border-t border-[#012247]" />
+      <div className="mt-4 hidden border-t border-[#012247] sm:block" />
 
       {/* Weekday labels */}
-      <div className="grid grid-cols-7 gap-1 py-3 text-center">
+      <div className="hidden grid-cols-7 gap-1 py-3 text-center sm:grid">
+        {" "}
         {WEEKDAYS.map((d) => (
           <span key={d} className="text-xs font-medium text-neutral-500">
             {d}
@@ -1003,17 +1042,17 @@ function ShiftCalendar({ shifts }: { shifts: Record<string, CalendarShift> }) {
         ))}
       </div>
 
-      <div className="grid grid-cols-7 gap-1">
+      <div className="hidden grid-cols-7 gap-1 sm:grid">
         {cells.map(({ day, monthOffset, key }) => {
-          const shift = shifts[key];
+          const entries = shifts[key];
           const other = monthOffset !== 0;
 
           /* Day without a shift */
-          if (!shift) {
+          if (!entries?.length) {
             return (
               <div
                 key={key}
-                className="h-24 rounded-[3px] border-2 border-[#D3D3D3] bg-white p-2 pr-3 text-right"
+                className="min-h-28 rounded-[3px] border-2 border-[#D3D3D3] bg-white p-2 pr-3 text-right"
               >
                 <span
                   className={`text-sm font-medium ${
@@ -1027,11 +1066,12 @@ function ShiftCalendar({ shifts }: { shifts: Record<string, CalendarShift> }) {
           }
 
           /* Day with a shift */
+          const shift = entries[0];
           const s = SHIFT_STYLES[shift.color];
           return (
             <div
               key={key}
-              className={`flex h-24 cursor-pointer flex-col justify-between rounded-[3px] border-2 p-1.5 transition hover:brightness-95 ${s.bg} ${s.border}`}
+              className={`flex min-h-28 flex-col justify-between rounded-[3px] border-2 p-1.5 transition hover:brightness-95 ${s.bg} ${s.border}`}
             >
               <div className="flex items-start justify-between gap-1">
                 <span className="flex min-w-0 items-center gap-1">
@@ -1040,13 +1080,6 @@ function ShiftCalendar({ shifts }: { shifts: Record<string, CalendarShift> }) {
                   >
                     <Users className="size-3" aria-hidden />
                   </span>
-                  {shift.extraCount ? (
-                    <span
-                      className={`truncate text-[8px] font-medium ${s.text}`}
-                    >
-                      +{shift.extraCount} more
-                    </span>
-                  ) : null}
                 </span>
                 <span className="pr-1.5 text-sm font-medium leading-5 text-slate-900">
                   {day}
@@ -1056,14 +1089,13 @@ function ShiftCalendar({ shifts }: { shifts: Record<string, CalendarShift> }) {
               <div className="text-center text-[10px] leading-[13px] text-slate-900">
                 <p>{shift.time}</p>
                 <p className="uppercase">{shift.label}</p>
+                <p>{shift.required} workers needed</p>
+                {entries.length > 1 && (
+                  <p className={`font-semibold ${s.text}`}>
+                    +{entries.length - 1} more shifts
+                  </p>
+                )}
               </div>
-
-              <button
-                type="button"
-                className={`self-end text-[8px] font-semibold underline ${s.text}`}
-              >
-                View Details
-              </button>
             </div>
           );
         })}
@@ -1218,17 +1250,18 @@ export default function OwnerShiftManagementPage() {
       row.status !== "cancelled" &&
       new Date(row.startsAt).getTime() >= loadedAt,
   );
-  const calendar: Record<string, CalendarShift> = {};
+  const calendar: Record<string, CalendarShift[]> = {};
   for (const row of sorted) {
-    if (row.status === "cancelled" || calendar[row.date]) continue;
-    calendar[row.date] = {
+    if (row.status === "cancelled") continue;
+    const status = rowTone(row, loadedAt).label;
+    (calendar[row.date] ??= []).push({
       time: `${fmtTime(row.start, true)} - ${fmtTime(row.end, true)}`,
       label: row.task,
-      color: COLOR_BY_TASK[row.task.toLowerCase()] ?? "blue",
-      extraCount: row.required > 1 ? row.required - 1 : undefined,
-    };
+      color: COLOR_BY_STATUS[status] ?? "grey",
+      required: row.required,
+      status,
+    });
   }
-
   const addShift = async (f: FormState) => {
     const required = Math.max(1, Number(f.required) || 1);
     // The form's date and times are Philippine time (UTC+8), whatever the browser's time zone.
@@ -1286,11 +1319,12 @@ export default function OwnerShiftManagementPage() {
       <ShiftsTable
         title="Upcoming Shifts"
         linkLabel="View All"
-        onLinkClick={() =>
+        onLinkClick={() => {
+          setShowAllRows(true);
           document
             .getElementById("all-shifts")
-            ?.scrollIntoView({ behavior: "smooth" })
-        }
+            ?.scrollIntoView({ behavior: "smooth" });
+        }}
         rows={upcoming.slice(0, 2)}
         now={loadedAt}
         onEdit={setEditing}
@@ -1304,7 +1338,7 @@ export default function OwnerShiftManagementPage() {
           title="All Shifts"
           linkLabel={showAllRows ? "Show Less" : "View All"}
           onLinkClick={() => setShowAllRows((v) => !v)}
-          rows={showAllRows ? sorted : sorted.slice(0, 2)}
+          rows={showAllRows ? sorted : [...sorted].reverse().slice(0, 2)}
           now={loadedAt}
           onEdit={setEditing}
           onCancel={cancelShift}
