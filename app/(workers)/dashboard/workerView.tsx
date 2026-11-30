@@ -31,7 +31,7 @@ const HERO_SLIDES = [
 	},
 
 	{
-		subtitle: "Review your pending shift requests.",
+		subtitle: "Review your pending shift offers.",
 		image: dashboardBanner3,
 	},
 ];
@@ -241,11 +241,11 @@ export default function DashboardPage() {
 					</div>
 				</div>
 
-				{/* Shift requests */}
+				{/* Shift OFFERS */}
 				<div className="rounded-xl border border-border bg-white p-4 shadow-sm sm:p-6">
 					<div className="mb-4 flex items-center justify-between">
 						<h2 className="text-[16px] font-bold text-[hsl(var(--dark-blue))]">
-							SHIFT REQUESTS
+							SHIFT OFFERS
 						</h2>
 
 						<Link
@@ -278,7 +278,7 @@ export default function DashboardPage() {
 					<div className="flex flex-col gap-3">
 						{shiftRequests.length === 0 && (
 							<p className="text-sm text-neutral-600">
-								{loading ? "Loading..." : "No pending shift requests."}
+								{loading ? "Loading..." : "No pending shift offers."}
 							</p>
 						)}
 

@@ -25,7 +25,7 @@ type Shift = MyShift;
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: "upcoming", label: "UPCOMING SHIFTS" },
-  { key: "requests", label: "SHIFT REQUESTS" },
+  { key: "requests", label: "SHIFT OFFERS" },
   { key: "past", label: "PAST SHIFTS" },
   { key: "cancelled", label: "CANCELLED SHIFTS" },
 ];

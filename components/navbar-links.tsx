@@ -14,23 +14,23 @@ import {
 type Role = "owner" | "worker";
 
 const ownerLinks = [
-  { href: "/owner/dashboard", label: "DASHBOARD", icon: LayoutDashboard },
+  { href: "/owner/dashboard", label: "Dashboard", icon: LayoutDashboard },
   {
     href: "/owner/shift-management",
-    label: "SHIFT MANAGEMENT",
+    label: "Shift Management",
     icon: CalendarCog,
   },
-  { href: "/owner/workers", label: "WORKERS", icon: Users },
-  { href: "/owner/notifications", label: "NOTIFICATIONS", icon: Bell },
-  { href: "/owner/help-support", label: "HELP & SUPPORT", icon: HelpCircle },
+  { href: "/owner/workers", label: "Workers", icon: Users },
+  { href: "/owner/notifications", label: "Notifications", icon: Bell },
+  { href: "/owner/help-support", label: "Help & Support", icon: HelpCircle },
 ];
 
 const workerLinks = [
-  { href: "/dashboard", label: "DASHBOARD", icon: LayoutDashboard },
-  { href: "/my_shift", label: "MY SHIFTS", icon: Clock },
-  { href: "/my_profile", label: "MY PROFILE", icon: Users },
-  { href: "/notifications", label: "NOTIFICATIONS", icon: Bell },
-  { href: "/help_support", label: "HELP & SUPPORT", icon: HelpCircle },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/my_shift", label: "My Shifts", icon: Clock },
+  { href: "/my_profile", label: "My Profile", icon: Users },
+  { href: "/notifications", label: "Notifications", icon: Bell },
+  { href: "/help_support", label: "Help & Support", icon: HelpCircle },
 ];
 
 export function NavbarLinks({ role }: { role: Role | null }) {

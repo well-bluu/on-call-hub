@@ -15,7 +15,10 @@ import type { StaticImageData } from "next/image";
 import bannerImage from "@/components/assets/images/workerBanner.png";
 import { createClient } from "@/lib/supabase/client";
 import { createWorker } from "./actions";
-import { formatTimeAgo, loadNotificationRows } from "@/lib/notifications/queries";
+import {
+  formatTimeAgo,
+  loadNotificationRows,
+} from "@/lib/notifications/queries";
 import {
   Calendar,
   CalendarCheck,
@@ -287,9 +290,7 @@ function RecentActivity({ items }: { items: Activity[] }) {
                   {activity.description}
                 </p>
 
-                <p className="mt-1 text-xs text-neutral-600">
-                  {activity.time}
-                </p>
+                <p className="mt-1 text-xs text-neutral-600">{activity.time}</p>
               </div>
             </li>
           );
@@ -518,7 +519,11 @@ function WorkerDialog({
     >
       <form onSubmit={submit} className="grid gap-4">
         <h2 id="worker-dialog-title" className="text-lg font-bold">
-          {editing ? "Edit" : mode === "reactivate" ? "Reactivate" : "Deactivate"}{" "}
+          {editing
+            ? "Edit"
+            : mode === "reactivate"
+              ? "Reactivate"
+              : "Deactivate"}{" "}
           {workerName(worker)}
         </h2>
         {editing ? (
@@ -646,7 +651,7 @@ export function WorkersTable({
                   </p>
 
                   <p className="mt-0.5 text-xs text-slate-600">
-                    Worker #{index + 1}
+                    Employee #{index + 1}
                   </p>
                 </div>
               </div>
@@ -692,7 +697,11 @@ export function WorkersTable({
                   aria-label={`Reactivate ${workerName(worker)}`}
                   className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${editClass}`}
                 >
-                  <RotateCcw className="size-4" strokeWidth={1.75} aria-hidden />
+                  <RotateCcw
+                    className="size-4"
+                    strokeWidth={1.75}
+                    aria-hidden
+                  />
                 </button>
               ) : (
                 <button
@@ -705,7 +714,11 @@ export function WorkersTable({
                   aria-label={`${worker.localOnly ? "Remove" : "Deactivate"} ${workerName(worker)}`}
                   className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 ${deleteClass}`}
                 >
-                  <UserMinus className="size-4" strokeWidth={1.75} aria-hidden />
+                  <UserMinus
+                    className="size-4"
+                    strokeWidth={1.75}
+                    aria-hidden
+                  />
                 </button>
               )}
             </div>
@@ -817,11 +830,17 @@ export function WorkersTable({
                     {worker.status === "Inactive" ? (
                       <button
                         type="button"
-                        onClick={() => setSelection({ worker, mode: "reactivate" })}
+                        onClick={() =>
+                          setSelection({ worker, mode: "reactivate" })
+                        }
                         aria-label={`Reactivate ${workerName(worker)}`}
                         className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${editClass}`}
                       >
-                        <RotateCcw className="size-4" strokeWidth={1.75} aria-hidden />
+                        <RotateCcw
+                          className="size-4"
+                          strokeWidth={1.75}
+                          aria-hidden
+                        />
                       </button>
                     ) : (
                       <button
@@ -834,7 +853,11 @@ export function WorkersTable({
                         aria-label={`${worker.localOnly ? "Remove" : "Deactivate"} ${workerName(worker)}`}
                         className={`flex size-9 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 ${deleteClass}`}
                       >
-                        <UserMinus className="size-4" strokeWidth={1.75} aria-hidden />
+                        <UserMinus
+                          className="size-4"
+                          strokeWidth={1.75}
+                          aria-hidden
+                        />
                       </button>
                     )}
                   </div>
