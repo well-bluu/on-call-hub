@@ -11,3 +11,6 @@ content_path = "./supabase/templates/invite.html"
 [auth.hook.custom_access_token]
 enabled = true
 uri = "pg-functions://postgres/public/custom_access_token_hook"
+
+[functions.send-offer-email]
+verify_jwt = false
