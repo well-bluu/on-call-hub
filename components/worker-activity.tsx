@@ -44,10 +44,15 @@ export default function RecentActivity() {
           const Icon = isShift ? Calendar : User;
 
           return (
-            <div key={item.id} className="flex min-h-[48px] min-w-0 items-center gap-3">
+            <div
+              key={item.id}
+              className="flex min-h-[48px] min-w-0 items-center gap-3"
+            >
               <span
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                  isShift ? "bg-[#E5F8EC] text-[#15803D]" : "bg-[#FEF3E6] text-[#B45309]"
+                  isShift
+                    ? "bg-[#E5F8EC] text-[#15803D]"
+                    : "bg-[#FEF3E6] text-[#B45309]"
                 }`}
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />

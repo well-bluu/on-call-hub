@@ -12,10 +12,34 @@ type Counts = {
 };
 
 const BOXES = [
-  { key: "accepted", label: "TOTAL SHIFTS", icon: CalendarCheck, box: "border-blue-500 bg-blue-50", iconColor: "text-blue-600" },
-  { key: "upcoming", label: "UPCOMING", icon: CircleCheck, box: "border-green-500 bg-green-50", iconColor: "text-green-800" },
-  { key: "pending", label: "PENDING OFFERS", icon: Clock, box: "border-orange-400 bg-orange-50", iconColor: "text-orange-600" },
-  { key: "cancelled", label: "CANCELLED", icon: CircleX, box: "border-red-500 bg-red-50", iconColor: "text-red-600" },
+  {
+    key: "accepted",
+    label: "TOTAL SHIFTS",
+    icon: CalendarCheck,
+    box: "border-blue-500 bg-blue-50",
+    iconColor: "text-blue-600",
+  },
+  {
+    key: "upcoming",
+    label: "UPCOMING",
+    icon: CircleCheck,
+    box: "border-green-500 bg-green-50",
+    iconColor: "text-green-700",
+  },
+  {
+    key: "pending",
+    label: "PENDING OFFERS",
+    icon: Clock,
+    box: "border-orange-400 bg-orange-50",
+    iconColor: "text-orange-600",
+  },
+  {
+    key: "cancelled",
+    label: "CANCELLED",
+    icon: CircleX,
+    box: "border-red-500 bg-red-50",
+    iconColor: "text-red-600",
+  },
 ] as const;
 
 export default function WorkerSummary() {
@@ -37,7 +61,8 @@ export default function WorkerSummary() {
 
       const now = Date.now();
       setCounts({
-        accepted: data.filter((row) => row.response_status === "accepted").length,
+        accepted: data.filter((row) => row.response_status === "accepted")
+          .length,
         upcoming: data.filter(
           (row) =>
             row.response_status === "accepted" &&
@@ -45,7 +70,8 @@ export default function WorkerSummary() {
             new Date(row.shift.starts_at).getTime() > now,
         ).length,
         pending: data.filter((row) => row.response_status === "pending").length,
-        cancelled: data.filter((row) => row.response_status === "cancelled").length,
+        cancelled: data.filter((row) => row.response_status === "cancelled")
+          .length,
       });
     };
     void load();
@@ -65,9 +91,12 @@ export default function WorkerSummary() {
               key={item.key}
               className={`flex h-[88px] flex-col items-center justify-center rounded-xl border ${item.box}`}
             >
-              <Icon className={`mb-1 h-7 w-7 ${item.iconColor}`} aria-hidden="true" />
+              <Icon
+                className={`mb-1 h-7 w-7 ${item.iconColor}`}
+                aria-hidden="true"
+              />
               <span className="text-xl font-bold leading-none text-[#0B2A4A]">
-                {counts ? counts[item.key] : "–"}
+                {counts ? counts[item.key] : "-"}
               </span>
               <span className="mt-1 text-[10px] font-bold text-[#0B2A4A]">
                 {item.label}
