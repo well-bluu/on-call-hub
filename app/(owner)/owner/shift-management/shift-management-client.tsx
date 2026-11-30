@@ -11,7 +11,7 @@ import type { StaticImageData } from "next/image";
 import { ChevronDown, ChevronLeft, ChevronRight, Users } from "lucide-react";
 import bannerImage from "@/components/assets/images/shift-management-banner.png";
 import { createClient } from "@/lib/supabase/client";
-import { toLocalKey, toLocalTime } from "@/lib/shifts/format";
+import { manilaToday, toLocalKey, toLocalTime } from "@/lib/shifts/format";
 import { CancellationRequests } from "./cancellation-requests";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 
@@ -382,7 +382,7 @@ function DatePicker({
 
   /* DYNAMIC: Today's date is read on the client after mounting (new Date() can't run during render in Next.js) */
   useEffect(() => {
-    const now = new Date();
+    const now = manilaToday();
     setTodayKey(toKey(now.getFullYear(), now.getMonth(), now.getDate()));
     if (!value) setView(new Date(now.getFullYear(), now.getMonth(), 1));
     // Run once after mounting.
@@ -1035,7 +1035,7 @@ function ShiftCalendar({
 }) {
   const [current, setCurrent] = useState(new Date(2026, 6, 1));
   useEffect(() => {
-    const today = new Date();
+    const today = manilaToday();
     setCurrent(new Date(today.getFullYear(), today.getMonth(), 1));
   }, []);
   const year = current.getFullYear();

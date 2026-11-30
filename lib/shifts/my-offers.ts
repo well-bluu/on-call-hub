@@ -2,11 +2,7 @@ import { createClient } from "@/lib/supabase/client";
 import { fmtClock, toLocalKey } from "./format";
 
 export type OfferStatus =
-  | "accepted"
-  | "pending"
-  | "declined"
-  | "expired"
-  | "cancelled";
+  "accepted" | "pending" | "declined" | "expired" | "cancelled";
 export type OfferTab = "upcoming" | "requests" | "past" | "cancelled";
 
 export interface MyShift {
@@ -102,6 +98,12 @@ export async function respondToOffer(
   }
   if (error.message.includes("already started"))
     return "This shift has already started.";
+  if (error.message.includes("has expired")) {
+    return "This offer has expired. It has gone to the next worker.";
+  }
+  if (error.message.includes("already have a shift at this time")) {
+    return "You already have a shift at this time.";
+  }
   if (error.message.includes("not pending")) {
     return "This offer has expired or was already answered.";
   }

@@ -2,7 +2,7 @@
 
 import {useCallback, useEffect, useState} from "react";
 import {createClient} from "@/lib/supabase/client";
-import {fmtLongDate, toLocalKey} from "@/lib/shifts/format";
+import {dayKey, fmtLongDate, manilaToday} from "@/lib/shifts/format";
 import {
 	groupByTab,
 	loadMyShifts,
@@ -41,14 +41,15 @@ const SLIDE_INTERVAL_MS = 5000;
 const WEEK_LABELS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
 const weekday = (d: Date) =>
-	d.toLocaleDateString("en-US", {weekday: "long"}).toUpperCase();
+	d.toLocaleDateString("en-US", {timeZone: "Asia/Manila", weekday: "long"}).toUpperCase();
 
 /** Dots for days this week that have an accepted shift. */
 function weekDaysWithShifts(shifts: MyShift[], now: Date) {
+	const today = manilaToday(now);
 	const weekStart = new Date(
-		now.getFullYear(),
-		now.getMonth(),
-		now.getDate() - now.getDay(),
+		today.getFullYear(),
+		today.getMonth(),
+		today.getDate() - today.getDay(),
 	);
 	const days = new Set(
 		shifts.filter((s) => s.status === "accepted").map((s) => s.date),
@@ -56,7 +57,7 @@ function weekDaysWithShifts(shifts: MyShift[], now: Date) {
 	return WEEK_LABELS.map((label, i) => {
 		const d = new Date(weekStart);
 		d.setDate(d.getDate() + i);
-		return {label, hasShift: days.has(toLocalKey(d))};
+		return {label, hasShift: days.has(dayKey(d))};
 	});
 }
 
@@ -64,8 +65,8 @@ function toRequestCard(s: MyShift) {
 	const d = new Date(s.startsAt);
 	return {
 		id: s.assignmentId,
-		month: d.toLocaleDateString("en-US", {month: "long"}).toUpperCase(),
-		date: String(d.getDate()),
+		month: d.toLocaleDateString("en-US", {timeZone: "Asia/Manila", month: "long"}).toUpperCase(),
+		date: d.toLocaleDateString("en-US", {timeZone: "Asia/Manila", day: "numeric"}),
 		day: weekday(d),
 		time: s.time,
 		task: s.task,

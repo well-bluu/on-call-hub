@@ -19,7 +19,7 @@ const FAQS = [
     shadow: "#E6EFFD",
     question: "How do I accept a shift offer?",
     answer:
-      "Open My Shifts and choose the Shift Requests tab. Tap Accept on the offer you want. Offers go to several workers, and the first to accept gets the shift. If it is already filled you will see a message saying so.",
+      "Open My Shifts and choose the Shift Offers tab, then tap Accept. Offers go out one worker at a time, in priority order, with one offer for each open place. You have 1 hour to answer; after that the offer goes to the next worker.",
   },
   {
     icon: XCircle,
@@ -27,7 +27,7 @@ const FAQS = [
     shadow: "#FBDEDE",
     question: "What happens if I decline a shift?",
     answer:
-      "Nothing bad. The offer is passed to the next available worker. Declining does not stop you getting future offers.",
+      "The offer goes to the next worker in line, and you still get future offers. If you decline 3 offers in a row (or let them run out), you move to the back of the line. Accepting a shift resets the count.",
   },
   {
     icon: User,

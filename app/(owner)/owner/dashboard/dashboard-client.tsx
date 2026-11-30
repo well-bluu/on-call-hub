@@ -20,6 +20,8 @@ import AttendanceToday from "./attendance-today";
 import {
   fmtClock,
   fmtLongDate,
+  dayKey,
+  manilaToday,
   timeAgo,
   toLocalKey,
 } from "@/lib/shifts/format";
@@ -154,10 +156,11 @@ const statusOf = (status: string): ShiftStatus =>
 async function loadDashboard(): Promise<DashboardData> {
   const supabase = createClient();
   const now = new Date();
+  const today = manilaToday(now);
   const weekStart = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate() - now.getDay(),
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate() - today.getDay(),
   );
   const todayKey = toLocalKey(now);
   const {
@@ -241,7 +244,7 @@ async function loadDashboard(): Promise<DashboardData> {
       date.setDate(date.getDate() + index);
       return {
         label,
-        hasShift: shifts.some((shift) => shift.key === toLocalKey(date)),
+        hasShift: shifts.some((shift) => shift.key === dayKey(date)),
       };
     }),
     todaysShifts: shifts
@@ -434,9 +437,7 @@ function RecentActivity({
                 <p className="text-xs font-semibold text-[hsl(var(--dark-blue))]">
                   {activity.description}
                 </p>
-                <p className="mt-1 text-xs text-neutral-600">
-                  {activity.time}
-                </p>
+                <p className="mt-1 text-xs text-neutral-600">{activity.time}</p>
               </div>
             </div>
           );
