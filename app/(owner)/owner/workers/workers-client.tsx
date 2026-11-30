@@ -39,6 +39,7 @@ type WorkerStatus = "Active" | "Inactive";
 interface Worker {
   localOnly?: boolean;
   id: string;
+  employeeNumber: number | null;
   firstName: string;
   lastName: string;
   contact: string;
@@ -629,7 +630,7 @@ export function WorkersTable({
           </p>
         )}
 
-        {workers.map((worker, index) => (
+        {workers.map((worker) => (
           <article
             key={worker.id}
             className="min-w-0 rounded-xl border border-slate-200 bg-white p-3"
@@ -651,7 +652,9 @@ export function WorkersTable({
                   </p>
 
                   <p className="mt-0.5 text-xs text-slate-600">
-                    Employee #{index + 1}
+                    {worker.employeeNumber !== null
+                      ? `Employee ID ${worker.employeeNumber}`
+                      : "No employee ID yet"}
                   </p>
                 </div>
               </div>
@@ -912,6 +915,7 @@ export default function OwnerWorkersPage() {
       setWorkers(
         data.map((row) => ({
           id: row.id,
+          employeeNumber: row.employee_number,
           firstName: row.first_name,
           lastName: row.last_name,
           contact: row.phone_number ?? "",

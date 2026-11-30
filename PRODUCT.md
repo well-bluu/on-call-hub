@@ -8,8 +8,8 @@ web
 
 ## Users
 
-- **Owner.** The single owner of Frens Ice Cream, working mostly on a desktop. Posts shifts, watches who has been offered and who has accepted, reviews workers' cancellation requests, and manages the worker list (invite, edit, deactivate).
-- **Worker.** On-call staff, working mostly on a phone. Receives shift offers, accepts or declines them, sees upcoming and past shifts, can ask to cancel an accepted shift, and keeps their own profile and documents up to date.
+- **Owner.** The single owner of Frens Ice Cream, working mostly on a desktop. Posts shifts, watches who has been offered and who has accepted, reviews workers' cancellation requests, manages the worker list (invite, edit, deactivate, reactivate), and checks attendance.
+- **Worker.** On-call staff, working mostly on a phone. Receives shift offers, accepts or declines them, sees upcoming and past shifts, can ask to cancel an accepted shift, and keeps their own profile and documents up to date. At the shop, they time in and time out on the shared time station.
 
 ## Product Purpose
 
@@ -23,17 +23,20 @@ Built for one business, Frens Ice Cream, not a general scheduling product. Its c
 
 - The owner works at a desk between other shop tasks. Workers check offers on their phones, often away from work, and need to answer quickly.
 - All times are Philippine time (Asia/Manila).
+- A shared tablet or phone at the shop runs the time station (`/time-station`). It has no sidebar and nobody stays signed in: each worker types their employee ID and password every time, and the screen clears for the next person. Because the device is shared, it never remembers an employee ID.
 - Notifications in the app tell each side about offers, acceptances, declines, confirmations and cancellation requests.
 - The owner adds workers by invitation. A public sign-up page (`/auth/sign-up`) also exists; whether it should stay open is undecided.
 
 ## Capabilities and Constraints
 
-- Owner: create and edit shifts, cancel shifts, see shift and offer status on a dashboard and calendar, approve or reject cancellation requests, invite, edit and deactivate workers, view worker detail.
-- Worker: accept or decline offers, view upcoming and past shifts, request cancellation of an accepted shift, edit profile details, photo and personal documents.
-- A deactivated worker can no longer sign in and is skipped by the queue.
+- Owner: create and edit shifts, cancel shifts, see shift and offer status (including which workers accepted or are still pending) on a dashboard and calendar, approve or reject cancellation requests, invite, edit, deactivate and reactivate workers, view worker detail, and see attendance (the last 30 days on each worker's page and an "Attendance today" tile on the dashboard).
+- Worker: accept or decline offers, view upcoming and past shifts, request cancellation of an accepted shift, edit profile details, photo and personal documents, and time in and out at the time station.
+- Attendance: a worker can time in for an accepted shift from 30 minutes before it starts until it ends. Timing in after the start time marks them late. A worker who never times in by the end of the shift is a no-show, and one who timed in but not out by the end is missing a timeout. The time-out screen shows hours worked.
+- Only database functions (`record_time_in`, `record_time_out`) write attendance. Nobody, owner included, can insert or edit attendance rows directly. Workers can read only their own records; owners read everyone's through `list_attendance` (`attendance.view.all` permission).
+- A deactivated worker can no longer sign in or use the time station, and is skipped by the queue.
 - Profile photos and documents are kept in private storage.
 - Stack: Next.js (App Router) with Supabase for auth, database, row-level security and storage. Database changes go through SQL migrations.
-- Terminology in the UI: "shift", "offer", "cancellation request", "worker", "owner".
+- Terminology in the UI: "shift", "offer", "cancellation request", "worker", "owner", "time in", "time out".
 
 ## Brand Commitments
 
@@ -44,7 +47,7 @@ Built for one business, Frens Ice Cream, not a general scheduling product. Its c
 
 - Help documents in `public/documents/`: owner manual, worker manual, shift management, shift policies, worker management, and `guide-logs.pdf`.
 - No testimonials, metrics or customer quotes exist; do not invent any.
-- The Help & Support FAQ is still placeholder text (tracked in OCH-221); real answers must come from the team, not be made up.
+- The Help & Support FAQ answers describe how the app actually works; new answers must come from the team, not be made up.
 
 ## Product Principles
 

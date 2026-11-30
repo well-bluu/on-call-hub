@@ -12,8 +12,9 @@
 
 The owner posts a shift once, and the app offers it to on-call workers one at a time, in priority order, until someone accepts.
 
-- **Owner** (mostly desktop): creates and edits shifts, sees who has been offered each shift and who accepted, approves or rejects cancellation requests, and invites, edits and deactivates workers.
+- **Owner** (mostly desktop): creates and edits shifts, sees who has been offered each shift and who accepted, approves or rejects cancellation requests, invites, edits, deactivates and reactivates workers, and checks attendance.
 - **Worker** (mostly phone): accepts or declines offers, sees upcoming and past shifts, asks to cancel an accepted shift, and keeps their profile, photo and documents up to date.
+- **Time station** (shared device at the shop): workers time in and time out with their employee ID and password.
 
 All times are Philippine time (Asia/Manila).
 
@@ -59,7 +60,7 @@ You need Node.js (a current LTS release is fine), npm, and access to the team's 
    SUPABASE_SECRET_KEY=
    ```
 
-   `SUPABASE_SECRET_KEY` is server-only; it's used to send worker invitations. Never give it a `NEXT_PUBLIC_` prefix, never import it in a client component, and never commit `.env.local` (it's already in `.gitignore`).
+   `SUPABASE_SECRET_KEY` is server-only; it's used to send worker invitations and by the time station to look up a worker by employee ID. Never give it a `NEXT_PUBLIC_` prefix, never import it in a client component, and never commit `.env.local` (it's already in `.gitignore`). It must also be set in the deployment, or invites and the time station won't work.
 
 3. Run the app:
 
@@ -67,7 +68,7 @@ You need Node.js (a current LTS release is fine), npm, and access to the team's 
    npm run dev
    ```
 
-   Open http://localhost:3000. You'll be sent to the login page, and after signing in owners land on `/owner/dashboard` and workers on `/dashboard`.
+   Open http://localhost:3000. You'll be sent to the login page, and after signing in owners land on `/owner/dashboard` and workers on `/dashboard`. The time station is at http://localhost:3000/time-station and needs no sign-in.
 
 ## Scripts
 
@@ -85,12 +86,13 @@ app/
   (owner)/owner/        Owner pages: dashboard, shift-management, workers, notifications, help-support
   (workers)/            Worker pages: dashboard, my_shift, notifications, my_profile, help_support
   auth/                 Login, sign-up, forgot/update password, confirm, error
+  time-station/         Shared time-in / time-out screen for the shop (no sidebar, no saved sign-in)
 components/             Shared UI: sidebar, header, nav, cards, forms
 components/ui/          shadcn/ui primitives (button, card, input, ...)
 lib/
   supabase/             Browser and server clients, session proxy, generated database types
   auth/                 requirePermission() for server-side permission checks
-  shifts/ cancellations/ notifications/ documents/   Data queries per feature
+  shifts/ cancellations/ notifications/ documents/ attendance/   Data queries per feature
 proxy.ts                Refreshes the session and sends signed-out users to /auth/login
 supabase/
   migrations/           Every database change, in order
@@ -118,6 +120,17 @@ The offer logic lives in database functions (see `supabase/migrations`), not in 
 ### Workers and documents
 
 The owner adds workers by invitation (`app/(owner)/owner/workers/actions.ts`). Profile photos and documents are stored in private Supabase Storage buckets and shown through signed URLs.
+
+### Time station and attendance
+
+The shop keeps one shared device open on `/time-station`. A worker picks Time In or Time Out and enters their employee ID and password. The server action (`app/time-station/actions.ts`) looks up the worker's sign-in email by employee ID, signs them in for that one request only (no session is saved on the device), and calls the database:
+
+- `record_time_in()` finds the worker's accepted shift whose window is open: from 30 minutes before the start until the end. It records the time in and marks it late if the worker is past the start time.
+- `record_time_out()` closes the worker's open record and returns the minutes worked.
+
+Wrong IDs and wrong passwords show the same message, so the station never reveals which employee IDs exist. The screen clears the password after every try and resets 8 seconds after a success.
+
+The owner sees attendance through `list_attendance(from, to)`. Each row is one of: `present`, `late`, `on_shift` (timed in, shift still running), `missing_timeout`, `no_show`, or `upcoming`. Only these database functions write to `attendance_records`; there is no insert or update access from the app.
 
 ## Database changes
 
