@@ -263,7 +263,7 @@ function RecentActivity({ items }: { items: Activity[] }) {
               <div
                 className={`flex size-9 shrink-0 items-center justify-center rounded-lg sm:size-10 ${
                   isGreen
-                    ? "bg-[#E2F3E6] text-green-700"
+                    ? "bg-[#E2F3E6] text-green-800"
                     : "bg-orange-50 text-orange-400"
                 }`}
               >
@@ -277,7 +277,7 @@ function RecentActivity({ items }: { items: Activity[] }) {
               <div className="min-w-0 leading-tight">
                 <p
                   className={`truncate text-[11px] font-bold uppercase ${
-                    isGreen ? "text-green-700" : navy
+                    isGreen ? "text-green-800" : navy
                   }`}
                 >
                   {activity.title}
