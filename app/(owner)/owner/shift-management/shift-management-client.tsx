@@ -238,10 +238,15 @@ const popoverClass =
 function Banner({ image }: { image: StaticImageData }) {
   return (
     <div
-      className={`flex min-h-[150px] items-center overflow-hidden bg-cover bg-[position:right_center] px-9 ${card}`}
+      className={`relative flex min-h-[150px] items-center overflow-hidden bg-cover bg-[position:right_center] px-9 ${card}`}
       style={{ backgroundImage: `url(${image.src})` }}
     >
-      <div className="max-w-md">
+      {/* Phones: fade the picture so the title stays readable */}
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/10 sm:hidden"
+      />
+      <div className="relative max-w-md">
         <h1
           className={`text-2xl sm:text-4xl font-extrabold uppercase leading-none ${navy}`}
         >
@@ -807,6 +812,47 @@ function rowTone(r: ShiftRow, now: number) {
   };
 }
 
+function WorkerChips({
+  booked,
+  waiting,
+  className = "",
+}: {
+  booked: string[];
+  waiting: string[];
+  className?: string;
+}) {
+  if (booked.length === 0 && waiting.length === 0) {
+    return (
+      <p className={`text-xs font-medium normal-case ${className}`}>
+        No workers yet
+      </p>
+    );
+  }
+  return (
+    <ul
+      className={`flex flex-wrap gap-1.5 text-xs font-semibold normal-case ${className}`}
+      aria-label="Workers on this shift"
+    >
+      {booked.map((name) => (
+        <li
+          key={`b-${name}`}
+          className="rounded-md bg-white px-2 py-0.5 text-slate-900"
+        >
+          {name}
+        </li>
+      ))}
+      {waiting.map((name) => (
+        <li
+          key={`w-${name}`}
+          className="rounded-md border border-dashed border-slate-500 px-2 py-0.5 text-slate-700"
+        >
+          {name} (waiting)
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function ShiftActions({
   row,
   now,
@@ -905,6 +951,11 @@ function ShiftsTable({
               <p>
                 {r.filled}/{r.required} filled
               </p>
+              <WorkerChips
+                booked={r.booked}
+                waiting={r.waiting}
+                className="mt-2"
+              />
               <ShiftActions
                 row={r}
                 now={now}
@@ -937,15 +988,22 @@ function ShiftsTable({
               return (
                 <div
                   key={r.id}
-                  className={`${GRID} h-[60px] rounded-xl text-[17px] font-bold uppercase ${tone.row} ${tone.text}`}
+                  className={`${GRID} min-h-[60px] rounded-xl py-3 text-[17px] font-bold uppercase ${tone.row} ${tone.text}`}
                 >
                   <span className="text-center">{fmtDate(r.date)}</span>
                   <span className="text-center">
                     {fmtTime(r.start)} - {fmtTime(r.end)}
                   </span>
-                  <span className="text-center">
-                    {r.filled}/{r.required}
-                  </span>
+                  <div className="flex flex-col items-center gap-1.5">
+                    <span>
+                      {r.filled}/{r.required}
+                    </span>
+                    <WorkerChips
+                      booked={r.booked}
+                      waiting={r.waiting}
+                      className="justify-center"
+                    />
+                  </div>
                   <span className="text-center">{r.task}</span>
                   <span
                     className={`justify-self-center rounded-lg border-2 px-4 py-1.5 leading-none ${tone.pill}`}
