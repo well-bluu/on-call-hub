@@ -9,7 +9,7 @@ export default function AccountSettings() {
         ACCOUNT SETTINGS
       </h2>
 
-      <p className="mt-2 text-[11px] leading-4 text-gray-600">
+      <p className="mt-2 text-xs leading-4 text-gray-600">
         Manage your account preferences and
         <br />
         security.
@@ -17,7 +17,7 @@ export default function AccountSettings() {
 
       <button
         type="button"
-        className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-100 py-3 text-[10px] font-bold text-[#0B2A4A] transition-colors hover:bg-blue-200"
+        className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-100 py-3 text-xs font-bold text-[#0B2A4A] transition-colors hover:bg-blue-200"
       >
         <LockKeyhole className="h-4 w-4" />
         CHANGE PASSWORD

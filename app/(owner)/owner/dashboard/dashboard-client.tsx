@@ -307,7 +307,7 @@ const STATUS_STYLES: Record<
 
 function HeaderPill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="mx-auto inline-block whitespace-nowrap rounded-full bg-[#C9DAF8] px-3 py-0.5 text-[10px] font-bold text-[hsl(var(--dark-blue))]">
+    <span className="mx-auto inline-block whitespace-nowrap rounded-full bg-[#C9DAF8] px-3 py-0.5 text-xs font-bold text-[hsl(var(--dark-blue))]">
       {children}
     </span>
   );
@@ -322,7 +322,7 @@ function SectionHeader({ title, href }: { title: string; href?: string }) {
       {href && (
         <Link
           href={href}
-          className="shrink-0 text-[11px] font-semibold text-[#0050D3] underline sm:text-xs"
+          className="shrink-0 text-xs font-semibold text-[#0050D3] underline sm:text-xs"
         >
           View All
         </Link>
@@ -370,7 +370,7 @@ function WorkerSummary({
                 {item.value}
               </p>
 
-              <p className="mt-1 text-center text-[8px] font-extrabold leading-tight text-[hsl(var(--dark-blue))] sm:text-[11px]">
+              <p className="mt-1 text-center text-[8px] font-extrabold leading-tight text-[hsl(var(--dark-blue))] sm:text-xs">
                 {item.label}
               </p>
             </div>
@@ -397,7 +397,7 @@ function WorkerSummary({
                 {item.value}
               </span>
 
-              <span className="mt-1 text-center text-[10px] font-bold text-[hsl(var(--dark-blue))]">
+              <span className="mt-1 text-center text-xs font-bold text-[hsl(var(--dark-blue))]">
                 {item.webLabel}
               </span>
             </div>
@@ -428,13 +428,13 @@ function RecentActivity({
                 <Icon className="h-5 w-5" strokeWidth={1.8} />
               </span>
               <div className="min-w-0 leading-tight">
-                <p className={`text-[11px] font-bold ${activity.titleColor}`}>
+                <p className={`text-xs font-bold ${activity.titleColor}`}>
                   {activity.title}
                 </p>
-                <p className="text-[10px] font-semibold text-[hsl(var(--dark-blue))]">
+                <p className="text-xs font-semibold text-[hsl(var(--dark-blue))]">
                   {activity.description}
                 </p>
-                <p className="mt-1 text-[9px] text-neutral-600">
+                <p className="mt-1 text-xs text-neutral-600">
                   {activity.time}
                 </p>
               </div>
@@ -577,7 +577,7 @@ export default function OwnerDashboardPage() {
             </h2>
             <Link
               href="/owner/shift-management"
-              className="text-[11px] font-semibold text-[#0050D3] underline"
+              className="text-xs font-semibold text-[#0050D3] underline"
             >
               View All
             </Link>
@@ -587,7 +587,7 @@ export default function OwnerDashboardPage() {
             {data.weekDays.map((day) => (
               <div
                 key={day.label}
-                className={`flex h-16 items-center justify-center rounded-md border p-1.5 text-[10px] font-bold text-[hsl(var(--dark-blue))] ${
+                className={`flex h-16 items-center justify-center rounded-md border p-1.5 text-xs font-bold text-[hsl(var(--dark-blue))] ${
                   day.hasShift
                     ? "border-[#0050D3] bg-[#C9DAF8]"
                     : "border-[#D9D9D9] bg-[#F5F5F5]"
@@ -616,11 +616,11 @@ export default function OwnerDashboardPage() {
                   className={`rounded-lg p-3 sm:p-4 ${style.row}`}
                 >
                   <div className="mb-3 flex items-center justify-between gap-2 border-b border-current/20 pb-2">
-                    <span className="text-[10px] font-bold text-[hsl(var(--dark-blue))] sm:text-xs">
+                    <span className="text-xs font-bold text-[hsl(var(--dark-blue))] sm:text-xs">
                       SHIFT STATUS
                     </span>
                     <span
-                      className={`rounded-full border bg-white px-3 py-1 text-[9px] font-bold ${style.badge}`}
+                      className={`rounded-full border bg-white px-3 py-1 text-xs font-bold ${style.badge}`}
                     >
                       {shift.status}
                     </span>
@@ -628,15 +628,15 @@ export default function OwnerDashboardPage() {
 
                   <div className="grid grid-cols-2 gap-x-2 gap-y-3">
                     <div>
-                      <p className="text-[9px] font-semibold text-[hsl(var(--dark-blue))]/70">
+                      <p className="text-xs font-semibold text-[hsl(var(--dark-blue))]/70">
                         TIME
                       </p>
-                      <p className="mt-1 text-[11px] font-bold text-[hsl(var(--dark-blue))] sm:text-xs">
+                      <p className="mt-1 text-xs font-bold text-[hsl(var(--dark-blue))] sm:text-xs">
                         {shift.time}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-semibold text-[hsl(var(--dark-blue))]/70">
+                      <p className="text-xs font-semibold text-[hsl(var(--dark-blue))]/70">
                         ASSIGNED WORKERS
                       </p>
                       <div className="mt-1 flex flex-wrap gap-1">
@@ -664,7 +664,7 @@ export default function OwnerDashboardPage() {
                       </div>
                     </div>
                     <div>
-                      <p className="text-[9px] font-semibold text-[hsl(var(--dark-blue))]/70">
+                      <p className="text-xs font-semibold text-[hsl(var(--dark-blue))]/70">
                         FILLED / REQUIRED
                       </p>
                       <p className="mt-1 text-sm font-extrabold text-[hsl(var(--dark-blue))]">
@@ -672,7 +672,7 @@ export default function OwnerDashboardPage() {
                       </p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-semibold text-[hsl(var(--dark-blue))]/70">
+                      <p className="text-xs font-semibold text-[hsl(var(--dark-blue))]/70">
                         STATUS
                       </p>
                       <p className={`mt-1 text-xs font-bold ${style.text}`}>
@@ -705,7 +705,7 @@ export default function OwnerDashboardPage() {
                 return (
                   <div
                     key={shift.id}
-                    className={`grid grid-cols-[1.2fr_1.4fr_1fr_1fr] items-center rounded-lg px-3 py-2 text-center text-[11px] font-bold ${style.row} ${style.text}`}
+                    className={`grid grid-cols-[1.2fr_1.4fr_1fr_1fr] items-center rounded-lg px-3 py-2 text-center text-xs font-bold ${style.row} ${style.text}`}
                   >
                     <span>{shift.time}</span>
                     <div className="flex flex-wrap justify-center gap-1">
@@ -736,7 +736,7 @@ export default function OwnerDashboardPage() {
                     </span>
                     <span>
                       <span
-                        className={`rounded-full border px-3 py-0.5 text-[10px] font-bold ${style.badge}`}
+                        className={`rounded-full border px-3 py-0.5 text-xs font-bold ${style.badge}`}
                       >
                         {shift.status}
                       </span>
@@ -770,34 +770,34 @@ export default function OwnerDashboardPage() {
                   className={`rounded-lg p-3 sm:p-4 ${style.row}`}
                 >
                   <div className="mb-3 flex items-center justify-between gap-2 border-b border-current/20 pb-2">
-                    <span className="text-[10px] font-bold text-[hsl(var(--dark-blue))] sm:text-xs">
+                    <span className="text-xs font-bold text-[hsl(var(--dark-blue))] sm:text-xs">
                       {shift.date}
                     </span>
                     <span
-                      className={`rounded-full border bg-white px-3 py-1 text-[9px] font-bold ${style.badge}`}
+                      className={`rounded-full border bg-white px-3 py-1 text-xs font-bold ${style.badge}`}
                     >
                       {shift.status}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-x-2 gap-y-3">
                     <div>
-                      <p className="text-[9px] font-semibold text-[hsl(var(--dark-blue))]/70">
+                      <p className="text-xs font-semibold text-[hsl(var(--dark-blue))]/70">
                         TIME
                       </p>
-                      <p className="mt-1 text-[11px] font-bold text-[hsl(var(--dark-blue))]">
+                      <p className="mt-1 text-xs font-bold text-[hsl(var(--dark-blue))]">
                         {shift.time}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-semibold text-[hsl(var(--dark-blue))]/70">
+                      <p className="text-xs font-semibold text-[hsl(var(--dark-blue))]/70">
                         TASK
                       </p>
-                      <p className="mt-1 text-[11px] font-bold text-[hsl(var(--dark-blue))]">
+                      <p className="mt-1 text-xs font-bold text-[hsl(var(--dark-blue))]">
                         {shift.task}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-semibold text-[hsl(var(--dark-blue))]/70">
+                      <p className="text-xs font-semibold text-[hsl(var(--dark-blue))]/70">
                         FILLED / REQUIRED
                       </p>
                       <p className="mt-1 text-sm font-extrabold text-[hsl(var(--dark-blue))]">
@@ -805,7 +805,7 @@ export default function OwnerDashboardPage() {
                       </p>
                     </div>
                     <div>
-                      <p className="text-[9px] font-semibold text-[hsl(var(--dark-blue))]/70">
+                      <p className="text-xs font-semibold text-[hsl(var(--dark-blue))]/70">
                         STATUS
                       </p>
                       <p className={`mt-1 text-xs font-bold ${style.text}`}>
@@ -844,7 +844,7 @@ export default function OwnerDashboardPage() {
                   return (
                     <div
                       key={shift.id}
-                      className={`grid grid-cols-[1.2fr_1.2fr_1fr_0.8fr_1fr] items-center rounded-lg px-3 py-3 text-center text-[11px] font-bold ${style.row} ${style.text}`}
+                      className={`grid grid-cols-[1.2fr_1.2fr_1fr_0.8fr_1fr] items-center rounded-lg px-3 py-3 text-center text-xs font-bold ${style.row} ${style.text}`}
                     >
                       <span>{shift.date}</span>
                       <span>{shift.time}</span>
@@ -854,7 +854,7 @@ export default function OwnerDashboardPage() {
                       <span>{shift.task}</span>
                       <span>
                         <span
-                          className={`rounded-full border bg-white px-3 py-0.5 text-[10px] font-bold ${style.badge}`}
+                          className={`rounded-full border bg-white px-3 py-0.5 text-xs font-bold ${style.badge}`}
                         >
                           {shift.status}
                         </span>

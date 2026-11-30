@@ -137,7 +137,7 @@ function Banner({ image }: { image: StaticImageData }) {
         </h1>
 
         <p
-          className={`mt-2 text-[11px] font-medium leading-relaxed sm:text-sm ${navy}`}
+          className={`mt-2 text-xs font-medium leading-relaxed sm:text-sm ${navy}`}
         >
           Keep track of your team and manage worker{" "}
           <span className="sm:hidden">
@@ -195,7 +195,7 @@ function WorkerSummary({
                 {item.value}
               </p>
 
-              <p className="mt-1 text-center text-[8px] font-extrabold leading-tight text-[hsl(var(--dark-blue))] sm:text-[11px]">
+              <p className="mt-1 text-center text-[8px] font-extrabold leading-tight text-[hsl(var(--dark-blue))] sm:text-xs">
                 {item.label}
               </p>
             </div>
@@ -222,7 +222,7 @@ function WorkerSummary({
                 {item.value}
               </span>
 
-              <span className="mt-1 text-center text-[10px] font-bold text-[hsl(var(--dark-blue))]">
+              <span className="mt-1 text-center text-xs font-bold text-[hsl(var(--dark-blue))]">
                 {item.webLabel}
               </span>
             </div>
@@ -247,7 +247,7 @@ function RecentActivity({ items }: { items: Activity[] }) {
 
         <Link
           href="/owner/notifications"
-          className="shrink-0 text-[11px] font-semibold text-blue-700 underline sm:text-xs"
+          className="shrink-0 text-xs font-semibold text-blue-700 underline sm:text-xs"
         >
           View All
         </Link>
@@ -276,18 +276,18 @@ function RecentActivity({ items }: { items: Activity[] }) {
 
               <div className="min-w-0 leading-tight">
                 <p
-                  className={`truncate text-[11px] font-bold uppercase ${
+                  className={`truncate text-xs font-bold uppercase ${
                     isGreen ? "text-green-800" : navy
                   }`}
                 >
                   {activity.title}
                 </p>
 
-                <p className="text-[10px] font-semibold text-slate-900">
+                <p className="text-xs font-semibold text-slate-900">
                   {activity.description}
                 </p>
 
-                <p className="mt-1 text-[9px] text-neutral-600">
+                <p className="mt-1 text-xs text-neutral-600">
                   {activity.time}
                 </p>
               </div>
@@ -645,14 +645,14 @@ export function WorkersTable({
                     </Link>
                   </p>
 
-                  <p className="mt-0.5 text-[11px] text-slate-600">
+                  <p className="mt-0.5 text-xs text-slate-600">
                     Worker #{index + 1}
                   </p>
                 </div>
               </div>
 
               <span
-                className={`shrink-0 rounded-lg px-2.5 py-1 text-[10px] font-bold ${
+                className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold ${
                   worker.status === "Active"
                     ? "bg-[#E2F3E6] text-green-800"
                     : "bg-slate-100 text-slate-600"
@@ -664,7 +664,7 @@ export function WorkersTable({
 
             <div className="mt-3 border-t border-slate-100 pt-3">
               <div className="min-w-0">
-                <p className="text-[9px] font-bold uppercase text-slate-600">
+                <p className="text-xs font-bold uppercase text-slate-600">
                   Contact
                 </p>
 

@@ -135,7 +135,7 @@ export function NotificationItem({
         <span
           className="
           whitespace-nowrap
-          text-[10px] text-slate-600
+          text-xs text-slate-600
 
           sm:text-sm
         "

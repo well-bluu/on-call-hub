@@ -442,7 +442,7 @@ function DatePicker({
 
           <div className="grid grid-cols-7 py-2 text-center">
             {WEEKDAYS.map((d) => (
-              <span key={d} className="text-[9px] font-medium text-neutral-500">
+              <span key={d} className="text-xs font-medium text-neutral-500">
                 {d.slice(0, 3)}
               </span>
             ))}
@@ -567,7 +567,7 @@ function TimeInput({
               setPeriod(p);
               commit(text, p);
             }}
-            className={`h-6 rounded-md px-2 text-[11px] font-bold transition-colors ${
+            className={`h-6 rounded-md px-2 text-xs font-bold transition-colors ${
               period === p
                 ? "bg-[#012247] text-white"
                 : `${navy} hover:bg-[#C9DAF5]`
@@ -1102,7 +1102,7 @@ function ShiftCalendar({
                 </span>
               </div>
 
-              <div className="text-center text-[10px] leading-[13px] text-slate-900">
+              <div className="text-center text-xs leading-[13px] text-slate-900">
                 <p>{shift.time}</p>
                 <p className="uppercase">{shift.label}</p>
                 <p>{shift.required} workers needed</p>

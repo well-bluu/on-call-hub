@@ -124,7 +124,7 @@ export default function RecentActivity({
                   <p className="truncate text-xs font-bold text-slate-900">
                     {item.description}
                   </p>
-                  <p className="text-[10px] text-gray-400">{item.time}</p>
+                  <p className="text-xs text-gray-400">{item.time}</p>
                 </div>
               </li>
             );

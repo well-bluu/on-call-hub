@@ -47,7 +47,7 @@ function Banner({ image }: { image: typeof bannerImage }) {
           HELP &amp; SUPPORT
       </h1>
 
-        <p className="mt-2 text-[11px] font-medium leading-relaxed text-[hsl(var(--dark-blue))] sm:text-sm">
+        <p className="mt-2 text-xs font-medium leading-relaxed text-[hsl(var(--dark-blue))] sm:text-sm">
           Get assistance, report issues, and find answers{" "}
           <span className="sm:hidden">
             to common questions.
@@ -260,7 +260,7 @@ export default function OwnerHelpSupportPage() {
                     href={res.file}
                     download={res.downloadName}
                     aria-label={`Download ${res.label}`}
-                    className="shrink-0 rounded-full border border-[#0050D3] px-4 py-2 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-50 sm:px-5 sm:py-1.5 sm:text-sm xl:col-start-3 xl:row-start-2 xl:px-2 xl:py-0.5 xl:text-[10px] xl:font-bold"
+                    className="shrink-0 rounded-full border border-[#0050D3] px-4 py-2 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-50 sm:px-5 sm:py-1.5 sm:text-sm xl:col-start-3 xl:row-start-2 xl:px-2 xl:py-0.5 xl:text-xs xl:font-bold"
                   >
                     Download
                   </a>

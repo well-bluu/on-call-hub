@@ -209,7 +209,7 @@ export default function HelpSupportClient() {
                       href={resource.file}
                       download={resource.downloadName}
                       aria-label={`Download ${resource.label}`}
-                      className="rounded-full border border-[#0050D3] px-2 py-0.5 text-[10px] font-bold text-blue-600 transition-colors hover:bg-blue-50"
+                      className="rounded-full border border-[#0050D3] px-2 py-0.5 text-xs font-bold text-blue-600 transition-colors hover:bg-blue-50"
                     >
                       Download
                     </a>

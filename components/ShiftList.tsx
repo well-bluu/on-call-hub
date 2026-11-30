@@ -201,7 +201,7 @@ export default function ShiftList({
               role="tab"
               aria-selected={selected}
               onClick={() => setActive(tab.key)}
-              className={`-mb-px flex-1 whitespace-nowrap border-b-2 px-2 pb-3 pt-4 text-[11px] sm:px-5 sm:text-[13px] font-bold ${
+              className={`-mb-px flex-1 whitespace-nowrap border-b-2 px-2 pb-3 pt-4 text-xs sm:px-5 sm:text-[13px] font-bold ${
                 selected ? "border-blue-700" : "border-transparent"
               }`}
             >
@@ -244,7 +244,7 @@ export default function ShiftList({
                   <span>{shift.task}</span>
                   <span>
                     <span
-                      className={`inline-block min-w-[72px] rounded-full px-3 py-0.5 text-[11px] font-bold leading-normal ${STATUS_STYLES[shift.status]}`}
+                      className={`inline-block min-w-[72px] rounded-full px-3 py-0.5 text-xs font-bold leading-normal ${STATUS_STYLES[shift.status]}`}
                     >
                       {shift.status}
                     </span>

@@ -78,7 +78,7 @@ function StatusPill({ status }: { status: ShiftStatus }) {
   const s = STATUS_STYLES[status];
   return (
     <span
-      className={`inline-block max-w-full whitespace-normal break-words rounded-full px-1.5 py-1 text-[10px] font-bold ${s.pill}`}
+      className={`inline-block max-w-full whitespace-normal break-words rounded-full px-1.5 py-1 text-xs font-bold ${s.pill}`}
     >
       {s.label}
     </span>
@@ -139,7 +139,7 @@ function CancelShiftButton({
 
 function CancellationRequested() {
   return (
-    <span className="rounded-full bg-[#FEF3E6] px-3 py-2 text-[10px] font-bold text-[#B45309]">
+    <span className="rounded-full bg-[#FEF3E6] px-3 py-2 text-xs font-bold text-[#B45309]">
       CANCELLATION REQUESTED
     </span>
   );
@@ -274,7 +274,7 @@ export default function MyShiftPage() {
                   className={`
                     min-w-0 whitespace-normal break-words
                     border-b-2 px-1 py-4
-                    text-center text-[10px] font-bold leading-4
+                    text-center text-xs font-bold leading-4
                     transition-colors sm:text-xs xl:text-sm
                     ${
                       active
@@ -343,7 +343,7 @@ export default function MyShiftPage() {
 
                       {canCancel && (
                         <div className="mt-3 flex items-center justify-between gap-2 border-t border-neutral-200 pt-3">
-                          <span className="text-[11px] font-semibold text-neutral-600">
+                          <span className="text-xs font-semibold text-neutral-600">
                             Cancellations Policy: please cancel at least 3 hours
                             in advance to avoid penalties.
                           </span>

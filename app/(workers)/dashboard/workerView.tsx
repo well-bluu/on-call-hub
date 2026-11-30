@@ -92,7 +92,7 @@ const STATUS_STYLES: Record<string, string> = {
 function StatusBadge({status}: {status: string}) {
 	return (
 		<span
-			className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-bold ${
+			className={`inline-block rounded-md px-2 py-0.5 text-xs font-bold ${
 				STATUS_STYLES[status] ?? "text-neutral-500 bg-neutral-100"
 			}`}>
 			{status}
@@ -230,7 +230,7 @@ export default function DashboardPage() {
 						{weekDays.map((day) => (
 							<div
 								key={day.label}
-								className={`h-14 min-w-0 rounded-md border p-1 text-[9px] font-bold text-[hsl(var(--dark-blue))] sm:h-16 sm:p-1.5 sm:text-[10px] ${
+								className={`h-14 min-w-0 rounded-md border p-1 text-xs font-bold text-[hsl(var(--dark-blue))] sm:h-16 sm:p-1.5 sm:text-xs ${
 									day.hasShift
 										? "border-[#0050D3] bg-[#C9DAF8]"
 										: "border-[#D9D9D9] bg-[#F5F5F5]"
@@ -250,7 +250,7 @@ export default function DashboardPage() {
 
 						<Link
 							href="/my_shift"
-							className="text-[11px] font-semibold text-[#0050D3] underline">
+							className="text-xs font-semibold text-[#0050D3] underline">
 							View All
 						</Link>
 					</div>
@@ -288,7 +288,7 @@ export default function DashboardPage() {
 								className="flex items-start gap-3 lg:items-center">
 								{/* Date */}
 								<div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg border border-border text-[hsl(var(--dark-blue))]">
-									<span className="text-[9px] font-bold leading-none">
+									<span className="text-xs font-bold leading-none">
 										{request.month}
 									</span>
 
@@ -299,12 +299,12 @@ export default function DashboardPage() {
 
 								{/* Shift details */}
 								<div className="flex min-w-0 flex-1 flex-col gap-3 rounded-lg border border-border px-3 py-3 sm:px-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-4 lg:py-2">
-									<div className="text-[10px] font-bold leading-snug text-[hsl(var(--dark-blue))]">
+									<div className="text-xs font-bold leading-snug text-[hsl(var(--dark-blue))]">
 										<p>{request.day}</p>
 										<p>{request.time}</p>
 									</div>
 
-									<p className="min-w-0 break-words text-[11px] font-bold text-[hsl(var(--dark-blue))] lg:flex-1 lg:text-center">
+									<p className="min-w-0 break-words text-xs font-bold text-[hsl(var(--dark-blue))] lg:flex-1 lg:text-center">
 										{request.task}
 									</p>
 
@@ -340,7 +340,7 @@ export default function DashboardPage() {
 
 						<Link
 							href="/my_shift"
-							className="text-[11px] font-semibold text-[#0050D3] underline">
+							className="text-xs font-semibold text-[#0050D3] underline">
 							View All
 						</Link>
 					</div>
@@ -354,7 +354,7 @@ export default function DashboardPage() {
 						{upcomingShifts.map((shift) => (
 							<div
 								key={shift.id}
-								className="rounded-lg border border-border p-3 text-[11px] text-[hsl(var(--dark-blue))]">
+								className="rounded-lg border border-border p-3 text-xs text-[hsl(var(--dark-blue))]">
 								<div className="flex items-center justify-between gap-2">
 									<span className="font-bold">{shift.date}</span>
 									<StatusBadge status={shift.status} />
@@ -371,7 +371,7 @@ export default function DashboardPage() {
 
 					{/* Desktop rows */}
 					<div className="hidden lg:block">
-						<div className="grid grid-cols-5 gap-1 px-3 pb-2 text-center text-[11px] font-semibold text-[hsl(var(--dark-blue))]">
+						<div className="grid grid-cols-5 gap-1 px-3 pb-2 text-center text-xs font-semibold text-[hsl(var(--dark-blue))]">
 							<span>DATE</span>
 							<span>DAY</span>
 							<span>TIME</span>
@@ -383,7 +383,7 @@ export default function DashboardPage() {
 							{upcomingShifts.map((shift) => (
 								<div
 									key={shift.id}
-									className="grid grid-cols-5 items-center gap-1 rounded-lg border border-border px-3 py-2 text-center text-[11px] font-bold text-[hsl(var(--dark-blue))]">
+									className="grid grid-cols-5 items-center gap-1 rounded-lg border border-border px-3 py-2 text-center text-xs font-bold text-[hsl(var(--dark-blue))]">
 									<span className="min-w-0 break-words">{shift.date}</span>
 
 									<span className="min-w-0 break-words">{shift.day}</span>

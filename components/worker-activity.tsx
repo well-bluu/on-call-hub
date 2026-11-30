@@ -71,7 +71,7 @@ export default function RecentActivity() {
                     {item.body}
                   </p>
                 )}
-                <p className="text-[11px] leading-4 text-neutral-600">
+                <p className="text-xs leading-4 text-neutral-600">
                   {formatTimeAgo(item.created_at)}
                 </p>
               </div>

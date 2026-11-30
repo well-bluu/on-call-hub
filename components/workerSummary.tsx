@@ -98,7 +98,7 @@ export default function WorkerSummary() {
               <span className="text-xl font-bold leading-none text-[#0B2A4A]">
                 {counts ? counts[item.key] : "-"}
               </span>
-              <span className="mt-1 text-[10px] font-bold text-[#0B2A4A]">
+              <span className="mt-1 text-xs font-bold text-[#0B2A4A]">
                 {item.label}
               </span>
             </div>
