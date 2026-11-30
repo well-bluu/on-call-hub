@@ -16,7 +16,7 @@ const KIND_STYLES: Record<
   confirmed: {
     icon: CircleCheck,
     tile: "bg-green-50",
-    icon_color: "text-green-700",
+    icon_color: "text-green-800",
   },
   reminder: { icon: Bell, tile: "bg-orange-50", icon_color: "text-orange-400" },
   declined: { icon: CircleX, tile: "bg-red-100", icon_color: "text-red-500" },

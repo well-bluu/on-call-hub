@@ -24,7 +24,7 @@ const BOXES = [
     label: "UPCOMING",
     icon: CircleCheck,
     box: "border-green-500 bg-green-50",
-    iconColor: "text-green-700",
+    iconColor: "text-green-800",
   },
   {
     key: "pending",
