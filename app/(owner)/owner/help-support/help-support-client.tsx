@@ -81,7 +81,7 @@ const FAQS = [
     shadow: "#E3F4E6",
     question: "How do I add a worker?",
     answer:
-      "Go to Workers and fill in the form with their full name, phone number and email. They get an email invitation to set a password and sign in.",
+      "Go to Workers and fill in the Invite Worker form with their full name, phone number and email, then click Send Invitation. They get an email invitation to set a password and sign in.",
   },
   {
     icon: UserMinus,

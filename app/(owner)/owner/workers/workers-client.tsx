@@ -385,7 +385,7 @@ function PersonalInformationForm({
       <h2
         className={`px-1 pt-1 text-lg font-bold uppercase sm:text-xl ${navy}`}
       >
-        Personal Information
+        Invite Worker
       </h2>
 
       <div className="mt-5 grid min-w-0 grid-cols-1 gap-x-8 gap-y-5 px-1 sm:mt-6 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-6 lg:gap-x-11">
@@ -430,7 +430,7 @@ function PersonalInformationForm({
           disabled={sending}
           className="h-10 w-full rounded-lg border-2 border-blue-700 bg-white px-6 text-sm font-bold uppercase text-blue-700 transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:w-auto sm:text-base"
         >
-          {sending ? "Sending invitation…" : "Add Worker"}
+          {sending ? "Sending invitation…" : "Send Invitation"}
         </button>
       </div>
       {submitError && (
