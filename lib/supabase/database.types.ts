@@ -281,6 +281,8 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          queue_position_after: number | null
+          queue_position_before: number | null
           responded_at: string | null
           response_status: string
           shift_id: string
@@ -289,6 +291,8 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
+          queue_position_after?: number | null
+          queue_position_before?: number | null
           responded_at?: string | null
           response_status?: string
           shift_id: string
@@ -297,6 +301,8 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
+          queue_position_after?: number | null
+          queue_position_before?: number | null
           responded_at?: string | null
           response_status?: string
           shift_id?: string

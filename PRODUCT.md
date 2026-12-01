@@ -17,7 +17,7 @@ On-Call Hub fills Frens Ice Cream's on-call shifts without the owner chasing peo
 
 ## Positioning
 
-Built for one business, Frens Ice Cream, not a general scheduling product. Its core mechanism is a priority queue: each shift is offered to one eligible worker at a time, in queue order, skipping inactive workers, workers already asked, and workers with a clashing shift. A decline or timeout moves the offer to the next person.
+Built for one business, Frens Ice Cream, not a general scheduling product. Its core mechanism is a priority queue: each shift is offered to one eligible worker at a time, in queue order, skipping inactive workers, workers already asked, and workers with a clashing shift. A decline or timeout moves the offer to the next person. Accepting moves the worker to the back of the queue, as do 3 declines or timeouts in a row. If the owner cancels an accepted shift before it starts, the worker gets their old place back.
 
 ## Operating Context
 

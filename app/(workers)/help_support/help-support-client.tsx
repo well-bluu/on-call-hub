@@ -27,7 +27,7 @@ const FAQS = [
     shadow: "#FBDEDE",
     question: "What happens if I decline a shift?",
     answer:
-      "The offer goes to the next worker in line, and you still get future offers. If you decline 3 offers in a row (or let them run out), you move to the back of the line. Accepting a shift resets the count.",
+      "The offer goes to the next worker in line, and you still get future offers. If you decline 3 offers in a row (or let them run out), you move to the back of the line. Accepting a shift also moves you to the back of the line and resets the count. If the owner cancels that shift before it starts, you get your place back.",
   },
   {
     icon: User,

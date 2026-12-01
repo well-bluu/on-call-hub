@@ -5,7 +5,7 @@ secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET)"
 skip_nonce_check = false
 
 [auth.email.template.invite]
-subject = "Join On-Call Hub"
+subject = "Join OnCall Hub"
 content_path = "./supabase/templates/invite.html"
 
 [auth.hook.custom_access_token]

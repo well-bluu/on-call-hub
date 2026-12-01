@@ -34,7 +34,7 @@ const TICKS = [180, 225, 315, 135].map((deg) => {
 });
 
 /**
- * The On Call Hub logo (clock, two workers, wordmark and tagline) as vector,
+ * The OnCall Hub logo (clock, two workers, wordmark and tagline) as vector,
  * so it stays sharp at any size. Same proportions as the old Logo.png
  * (455 x 542); size it with a width class, e.g. className="w-44 lg:w-[455px]".
  */
@@ -43,7 +43,7 @@ export function BrandLogo({ className = "" }: { className?: string }) {
     <svg
       viewBox="0 0 455 542"
       role="img"
-      aria-label="On Call Hub. Right People. Right Time."
+      aria-label="OnCall Hub. Right People. Right Time."
       className={`h-auto ${wordmark.className} ${className}`}
     >
       {/* Clock */}

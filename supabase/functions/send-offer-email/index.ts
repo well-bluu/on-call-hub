@@ -46,7 +46,7 @@ Deno.serve(async (request) => {
     });
     const expiry = "This offer expires in 1 hour.";
     await transport.sendMail({
-      from: { name: "On Call Hub", address: from },
+      from: { name: "OnCall Hub", address: from },
       to: { name: "", address: user.email },
       subject: record.title,
       text: `${record.body}\n\n${expiry}\n\nMy Shifts: ${link}`,
