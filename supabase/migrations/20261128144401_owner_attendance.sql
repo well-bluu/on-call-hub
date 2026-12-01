@@ -62,7 +62,7 @@ begin
   join public.profiles p on p.id = sa.worker_id
   left join public.attendance_records ar on ar.assignment_id = sa.id
   where (sa.response_status = 'accepted' or ar.id is not null)
-    and s.status <> 'cancelled'
+    and (s.status <> 'cancelled' or ar.id is not null)
     and (s.starts_at at time zone 'Asia/Manila')::date between p_from and p_to
   order by 4, 7;
 end;
