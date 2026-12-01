@@ -20,6 +20,24 @@
         ],
         "createdAt": "2026-12-01T14:34:35.349Z",
         "reason": "Email template: mail clients do not reliably load web fonts, so Arial is the email-safe fallback (agent triage, 1 Dec)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "arial",
+        "files": [
+          "supabase/templates/recovery.html"
+        ],
+        "createdAt": "2026-12-01T17:27:16.923Z",
+        "reason": "Email template: mail clients do not reliably load web fonts, so Arial is the email-safe fallback (agent triage, same as invite.html, 2 Dec)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "supabase/templates/recovery.html"
+        ],
+        "createdAt": "2026-12-01T17:27:17.124Z",
+        "reason": "Email template: mail clients do not reliably load web fonts, so Arial is the email-safe fallback (agent triage, same as invite.html, 2 Dec)"
       }
     ]
   }

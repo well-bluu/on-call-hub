@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<body style="margin:0;padding:0;background-color:#E6EFFD;">
+  <div style="display:none;max-height:0;overflow:hidden;">Set a new password for your OnCall Hub account.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#E6EFFD;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background-color:#FFFFFF;border:1px solid #D9D9D9;border-radius:16px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;">
+          <tr>
+            <td align="center" style="background-color:#012247;padding:28px 24px;">
+              <div style="font-size:30px;line-height:36px;font-weight:bold;color:#FFFFFF;">OnCall <span style="color:#4C8DFF;">Hub</span></div>
+              <div style="font-size:13px;line-height:20px;color:#C9DAF8;">Right People. Right Time.</div>
+            </td>
+          </tr>
+          <tr><td style="height:4px;line-height:4px;font-size:0;background-color:#FD950F;">&nbsp;</td></tr>
+          <tr>
+            <td style="padding:32px 32px 8px;color:#012247;">
+              <h1 style="margin:0 0 16px;font-size:24px;line-height:32px;color:#012247;">Reset your password</h1>
+              <p style="margin:0;font-size:15px;line-height:24px;">We received a request to reset the password for your OnCall Hub account. Choose a new one with the button below.</p>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:24px 32px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" style="border-radius:8px;background-color:#0050D3;">
+                    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=recovery&amp;next=/auth/update-password" style="display:inline-block;padding:14px 32px;font-size:15px;line-height:20px;font-weight:bold;color:#FFFFFF;text-decoration:none;border-radius:8px;">Set a new password</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:20px 32px 28px;border-top:1px solid #E5E5E5;font-size:12px;line-height:18px;color:#737373;">
+              This link works only once. If you didn&#8217;t ask to reset your password, you can ignore this email; your password stays the same.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
