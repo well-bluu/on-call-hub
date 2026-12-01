@@ -99,7 +99,6 @@ export function NotificationItem({
         </span>
       )}
 
-      {/* sm and up: original right-hand column */}
       <div className="hidden shrink-0 items-center gap-4 pt-1 sm:flex">
         <span className="text-sm text-slate-600">{notification.timeAgo}</span>
         {/* Fixed-width slot keeps timestamps aligned for read items */}

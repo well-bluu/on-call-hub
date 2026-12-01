@@ -1,13 +1,6 @@
 import { TABS } from "@/lib/notifications/constants";
 import type { NotificationFilter } from "@/lib/notifications/types";
 
-// ==========================================
-// FILTER TABS
-// ==========================================
-// Presentational. Filtering happens in `use-notifications.ts`.
-// BACKEND: If you filter server-side, `onChange` should trigger a refetch
-// with the new filter value.
-
 export function NotificationFilterTabs({
   activeFilter,
   onChange,

@@ -8,14 +8,6 @@ import { NotificationList } from "./notification-list";
 import { NotificationPagination } from "./notification-pagination";
 import { useNotifications } from "@/lib/notifications/use-notifications";
 
-// ==========================================
-// PAGE
-// ==========================================
-// Layout only. All data + logic lives in `use-notifications.ts`.
-//
-// BACKEND: To connect real data, edit `use-notifications.ts`
-// (look for the "BACKEND:" comments). Nothing in this file needs data.
-
 export default function OwnerNotificationsPage() {
   const {
     visible,
@@ -32,7 +24,6 @@ export default function OwnerNotificationsPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 sm:gap-6">
-      {/* BANNER */}
       <NotificationBanner image={bannerImage} />
 
       {/* FILTER TABS + ACTION BUTTONS (web: everything on ONE row) */}
@@ -46,10 +37,8 @@ export default function OwnerNotificationsPage() {
         />
       </div>
 
-      {/* NOTIFICATION LIST */}
       <NotificationList notifications={visible} onMarkAsRead={markAsRead} />
 
-      {/* PAGINATION */}
       {!showAll && totalPages > 1 && (
         <NotificationPagination
           currentPage={currentPage}

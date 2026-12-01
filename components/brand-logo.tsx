@@ -46,7 +46,6 @@ export function BrandLogo({ className = "" }: { className?: string }) {
       aria-label="OnCall Hub. Right People. Right Time."
       className={`h-auto ${wordmark.className} ${className}`}
     >
-      {/* Clock */}
       <path
         d={RING}
         fill="none"
@@ -82,7 +81,6 @@ export function BrandLogo({ className = "" }: { className?: string }) {
       />
       <circle cx={CX} cy={CY - 2} r={10} fill={NAVY} />
 
-      {/* Two workers */}
       <circle cx={218} cy={248} r={30} fill={NAVY} />
       <path
         d="M 160 372 V 326 a 40 40 0 0 1 40 -40 h 2 a 40 40 0 0 1 40 40 V 372 Z"
@@ -94,7 +92,6 @@ export function BrandLogo({ className = "" }: { className?: string }) {
         fill={BLUE}
       />
 
-      {/* Wordmark */}
       <text
         x={17}
         y={476}

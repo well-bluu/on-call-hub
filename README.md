@@ -1,12 +1,14 @@
 <div align="center">
 
-<img src="docs/images/oncallhub-logo.png" alt="On Call Hub logo" width="240" />
+<img src="docs/images/oncallhub-logo.png" alt="OnCall Hub logo" width="240" />
 
-# On Call Hub
+# OnCall Hub
 
 ### Right People. Right Time.
 
 **Shift scheduling for Frens Ice Cream: owners post shifts, on-call workers get offers on their phones.**
+
+**Live:** [on-call-hub.vercel.app](https://on-call-hub.vercel.app)
 
 </div>
 
@@ -85,7 +87,7 @@ You need Node.js (a current LTS release is fine), npm, and access to the team's 
 app/
   (owner)/owner/        Owner pages: dashboard, shift-management, workers, notifications, help-support
   (workers)/            Worker pages: dashboard, my_shift, notifications, my_profile, help_support
-  auth/                 Login, sign-up, forgot/update password, confirm, error
+  auth/                 Login, forgot password, set password, email link confirm, Google callback, error
   time-station/         Shared time-in / time-out screen for the shop (no sidebar, no saved sign-in)
 components/             Shared UI: sidebar, header, nav, cards, forms
 components/ui/          shadcn/ui primitives (button, card, input, ...)
@@ -96,7 +98,8 @@ lib/
 proxy.ts                Refreshes the session and sends signed-out users to /auth/login
 supabase/
   migrations/           Every database change, in order
-  templates/            Auth email templates (worker invite)
+  templates/            Auth email templates (worker invite, password reset)
+  functions/            Edge function that emails shift offers (send-offer-email)
   config.toml           Supabase CLI config, including the custom access token hook
 public/documents/       Help PDFs (owner and worker manuals, shift policies, ...)
 public/pictures2/       Logos
@@ -111,15 +114,21 @@ Each user has a role (`owner` or `worker`) in `public.user_roles`. A custom acce
 ### Filling a shift
 
 1. The owner creates a shift.
-2. The database offers it to the next eligible worker in `worker_priority_queue`. Eligible means active, not already asked for this shift, and without a clashing shift.
-3. The worker accepts or declines. A decline, or an offer that expires, moves the offer to the next worker.
+2. The database offers it to the next eligible worker in `worker_priority_queue`, one offer for each open place. Eligible means active, not already asked for this shift, and without a clashing shift.
+3. The worker gets a notification and an email, and has 1 hour to answer. A decline, or an offer that expires, moves the offer to the next worker.
 4. Each step creates a notification for the owner and the worker.
+
+The queue rotates so shifts are shared fairly:
+
+- Accepting a shift moves the worker to the back of the queue.
+- Three declines or expired offers in a row also move the worker to the back.
+- If the owner cancels a shift before it starts, workers who had accepted it get their old place back. A cancellation the worker asked for does not.
 
 The offer logic lives in database functions (see `supabase/migrations`), not in the Next.js code.
 
 ### Workers and documents
 
-The owner adds workers by invitation (`app/(owner)/owner/workers/actions.ts`). Profile photos and documents are stored in private Supabase Storage buckets and shown through signed URLs.
+The owner adds workers by invitation (`app/(owner)/owner/workers/actions.ts`). There is no public sign-up. The invited worker opens the emailed link and sets a password. Anyone who forgets their password can request a reset link from the login page. Profile photos and documents are stored in private Supabase Storage buckets and shown through signed URLs.
 
 ### Time station and attendance
 
@@ -144,6 +153,15 @@ npx supabase gen types typescript --linked > lib/supabase/database.types.ts
 ```
 
 Check the result with `npx supabase db advisors --linked`. Pushing to the shared project is done by the backend team; open a PR with the migration first.
+
+## Deployment
+
+The app is hosted on Vercel and deploys automatically from `main`.
+
+1. In the Vercel project, set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY`.
+2. In Supabase, Authentication, URL Configuration: set the Site URL to the live address, and list `https://<live address>/**` and `http://localhost:3000/**` under Redirect URLs. Email links are built from the Site URL.
+3. Paste `supabase/templates/invite.html` and `supabase/templates/recovery.html` into the Invite and Reset Password email templates.
+4. Point the offer email at the live site: `npx supabase secrets set APP_URL=https://<live address>`. The function needs `GMAIL_USER`, `GMAIL_APP_PASSWORD` and `WEBHOOK_SECRET` secrets too. Deploy changes to it with `npx supabase functions deploy send-offer-email`.
 
 ## Contributing
 

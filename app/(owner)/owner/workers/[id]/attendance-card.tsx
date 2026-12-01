@@ -75,7 +75,6 @@ export default function AttendanceCard({ workerId }: { workerId: string }) {
 
       {rows && rows.length > 0 && (
         <>
-          {/* Phones: one card per shift */}
           <ul className="mt-4 flex flex-col gap-3 sm:hidden">
             {rows.map((r) => (
               <li
@@ -96,7 +95,6 @@ export default function AttendanceCard({ workerId }: { workerId: string }) {
             ))}
           </ul>
 
-          {/* Tablets and desktops: table */}
           <table className="mt-4 hidden w-full text-left text-sm sm:table">
             <thead>
               <tr className="text-xs font-bold uppercase text-slate-600">

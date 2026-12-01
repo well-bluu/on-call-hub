@@ -1,18 +1,7 @@
 import { Bell, Calendar, CircleCheck, CircleX } from "lucide-react";
 import type { NotificationFilter, NotificationKind } from "./types";
 
-// ==========================================
-// PAGINATION
-// ==========================================
-// BACKEND: If you move to server-side pagination, this becomes the
-// `limit` / `pageSize` query param you send to the API.
-
 export const PAGE_SIZE = 20;
-
-// ==========================================
-// NOTIFICATION STYLES (icon + colors per kind)
-// ==========================================
-// UI only. Backend just needs to send a valid `kind`.
 
 export const KIND_STYLES: Record<
   NotificationKind,
@@ -39,10 +28,6 @@ export const KIND_STYLES: Record<
     iconColor: "text-blue-600",
   },
 };
-
-// ==========================================
-// FILTER TABS
-// ==========================================
 
 export const TABS: { value: NotificationFilter; label: string }[] = [
   { value: "all", label: "All" },

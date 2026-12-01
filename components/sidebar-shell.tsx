@@ -18,7 +18,6 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {/* Mobile: opens the drawer */}
       <button
         onClick={() => setMobileOpen(true)}
         aria-label="Open sidebar"
@@ -27,7 +26,6 @@ export function SidebarShell({ children }: { children: React.ReactNode }) {
         <Menu className="h-5 w-5" />
       </button>
 
-      {/* Mobile: backdrop */}
       <div
         onClick={() => setMobileOpen(false)}
         className={`fixed inset-0 z-30 bg-black/40 transition-opacity duration-300 md:hidden ${

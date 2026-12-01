@@ -187,7 +187,6 @@ export default function ShiftList({
       aria-label="Shifts"
       className="w-full max-w-2xl overflow-hidden rounded-lg border border-gray-200 bg-white font-sans text-slate-900"
     >
-      {/* Tabs */}
       <div
         role="tablist"
         className="flex overflow-x-auto border-b border-gray-200 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -211,7 +210,6 @@ export default function ShiftList({
         })}
       </div>
 
-      {/* Table */}
       <div role="tabpanel" className="overflow-x-auto px-5 pb-6 pt-5">
         <div
           className={`${GRID} px-4 pb-3.5 text-[13px] font-bold`}

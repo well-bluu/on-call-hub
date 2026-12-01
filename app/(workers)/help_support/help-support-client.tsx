@@ -68,9 +68,7 @@ export default function HelpSupportClient() {
 
   return (
     <div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_260px]">
-      {/* Left side */}
       <div className="flex min-w-0 flex-col gap-4 sm:gap-6">
-        {/* Banner */}
         <div
           className="relative overflow-hidden rounded-2xl border border-[#D9D9D9] bg-cover bg-[position:40%_center] p-5 sm:p-8"
           style={{ backgroundImage: `url(${bannerImage.src})` }}
@@ -89,7 +87,6 @@ export default function HelpSupportClient() {
         </div>
 
         <div className="flex flex-col gap-4 sm:gap-6">
-          {/* FAQs */}
           <div>
             <h2 className="mb-4 text-base font-bold tracking-wide text-[hsl(var(--dark-blue))] sm:text-[18px]">
               FREQUENTLY ASKED QUESTIONS (FAQs)
@@ -158,7 +155,6 @@ export default function HelpSupportClient() {
             </div>
           </div>
 
-          {/* Contact form */}
           <div className="rounded-xl border border-border p-4 sm:p-6">
             <h2 className="mb-4 text-base font-bold text-[hsl(var(--dark-blue))] sm:text-[18px]">
               CONTACT THE OWNER
@@ -172,9 +168,7 @@ export default function HelpSupportClient() {
         </div>
       </div>
 
-      {/* Same right-column sizing as My Shifts */}
       <div className="grid min-w-0 grid-cols-1 content-start gap-4 md:grid-cols-2 xl:grid-cols-1">
-        {/* Documentation resources */}
         <section className="min-w-0 rounded-xl border border-border bg-white p-4 sm:p-5">
           <h2 className="mb-4 text-center text-sm font-bold tracking-wide text-[hsl(var(--dark-blue))]">
             DOCUMENTATION RESOURCES

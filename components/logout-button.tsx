@@ -27,7 +27,6 @@ export function LogoutButton() {
         Logout
       </Button>
       
-      {/* Confirmation Modal */}
       <LogoutModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

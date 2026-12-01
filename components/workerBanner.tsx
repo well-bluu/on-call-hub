@@ -22,7 +22,6 @@ export default function Banner({ image, title, description }: Props) {
         </button>
       </div>
       <div className="flex flex-row gap-5 max-w-lg">
-        {/* Profile Image */}
         <Image
           src={DefaultProfile}
           alt={""}
@@ -30,7 +29,6 @@ export default function Banner({ image, title, description }: Props) {
           height={150}
           className="rounded-full"
         />
-        {/* Worker Name and Details */}
         <div className="pt-5">
           <h1 className="text-3xl font-extrabold tracking-tight text-[hsl(var(--dark-blue))]">
             {title}

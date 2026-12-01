@@ -40,7 +40,6 @@ export default function LogoutModal({
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-[420px] rounded-2xl bg-white px-6 py-7 text-center shadow-xl"
       >
-        {/* Title */}
         <h2
           id="logout-modal-title"
           className="text-xl font-extrabold tracking-tight text-[hsl(var(--dark-blue))]"
@@ -48,15 +47,12 @@ export default function LogoutModal({
           LOGOUT CONFIRMATION
         </h2>
 
-        {/* Message - CHANGE if you want different wording */}
         <p className="mx-auto mt-3 max-w-xs text-sm leading-snug text-[hsl(var(--dark-blue))]">
           Are you sure you want to log out? You can sign back in anytime to
           continue managing your shifts.
         </p>
 
-        {/* Buttons */}
         <div className="mt-5 flex flex-row gap-3">
-          {/* Cancel button (outlined blue) */}
           <button
             type="button"
             onClick={onClose}
@@ -65,7 +61,6 @@ export default function LogoutModal({
             NO, CANCEL
           </button>
 
-          {/* Confirm button (solid red) */}
           <button
             type="button"
             onClick={onConfirm}

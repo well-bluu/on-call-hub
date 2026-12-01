@@ -1,9 +1,3 @@
-// ==========================================
-// ACTION BUTTONS ("Mark all as read" + "View all")
-// ==========================================
-// Presentational. The API calls live in `use-notifications.ts`
-// (see `markAllAsRead`).
-
 export function NotificationActions({
   showAll,
   onMarkAllAsRead,

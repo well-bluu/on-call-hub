@@ -1,10 +1,3 @@
-// ==========================================
-// NOTIFICATION TYPES
-// ==========================================
-// BACKEND: These types describe the shape the UI expects.
-// Your API response should map to `Notification` (or add a mapper
-// in `use-notifications.ts` that converts the DB row into this shape).
-
 export type NotificationKind =
   | "accepted"
   | "declined"

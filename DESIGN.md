@@ -1,5 +1,5 @@
 ---
-name: On Call Hub
+name: OnCall Hub
 description: Shift scheduling for Frens Ice Cream; owner on desktop, workers on phones.
 colors:
   action-blue: "#0050D3"
@@ -93,13 +93,13 @@ components:
     textColor: "{colors.night-navy}"
 ---
 
-# Design System: On Call Hub
+# Design System: OnCall Hub
 
 ## Overview
 
 **Creative North Star: "The Shift Board"**
 
-On Call Hub reads like the board on the shop wall: a dark navy frame, a white surface, and every shift pinned up where anyone can see whether it's covered. The design exists to show where a shift stands, at a glance, on a desktop for the owner and on a phone for a worker standing in a queue somewhere. Nothing here is decorative for its own sake; the one warm, playful note is the ice-cream photography and orange greeting on the dashboard hero.
+OnCall Hub reads like the board on the shop wall: a dark navy frame, a white surface, and every shift pinned up where anyone can see whether it's covered. The design exists to show where a shift stands, at a glance, on a desktop for the owner and on a phone for a worker standing in a queue somewhere. Nothing here is decorative for its own sake; the one warm, playful note is the ice-cream photography and orange greeting on the dashboard hero.
 
 Density is moderate. Content sits in rounded white cards with a thin grey outline and a soft lift, grouped into a single column on phones and two columns (main plus a narrow side rail) on desktop. Headings and labels are set in bold capitals so the board can be scanned from across the room; sentences stay in normal case so they can be read.
 

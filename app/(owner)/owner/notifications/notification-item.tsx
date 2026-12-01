@@ -3,22 +3,6 @@ import { ChevronRight } from "lucide-react";
 import { KIND_STYLES } from "@/lib/notifications/constants";
 import type { Notification } from "@/lib/notifications/types";
 
-// ==========================================
-// NOTIFICATION ITEM
-// ==========================================
-// Renders ONE notification row.
-//
-// BACKEND: Every field shown here comes from the `Notification` object
-// passed in as a prop:
-//   - notification.kind        -> icon + color
-//   - notification.title       -> bold headline
-//   - notification.description -> detail line
-//   - notification.timeAgo     -> timestamp on the right
-//   - notification.read        -> unread dot + "Mark as Read" button
-//   - notification.href        -> (optional) not wired up yet; add a link
-//                                 here if rows should navigate somewhere
-// No data needs to be inserted in this file directly.
-
 export function NotificationItem({
   notification,
   onMarkAsRead,
@@ -37,7 +21,6 @@ export function NotificationItem({
       sm:gap-5 sm:px-6 sm:py-6
     "
     >
-      {/* NOTIFICATION ICON */}
 
       <div
         className={`
@@ -57,10 +40,7 @@ export function NotificationItem({
         />
       </div>
 
-      {/* NOTIFICATION DETAILS */}
-
       <div className="min-w-0 flex-1">
-        {/* TITLE (BACKEND: notification.title) */}
 
         <h3
           className="
@@ -81,8 +61,6 @@ export function NotificationItem({
             {notification.title}
           </Link>
         </h3>
-
-        {/* DESCRIPTION (BACKEND: notification.description) */}
 
         <p
           className="
@@ -120,8 +98,6 @@ export function NotificationItem({
         )}
       </div>
 
-      {/* TIMESTAMP + UNREAD INDICATOR */}
-
       <div
         className="
         flex shrink-0
@@ -131,7 +107,6 @@ export function NotificationItem({
         sm:pt-1
       "
       >
-        {/* BACKEND: notification.timeAgo (see note in types.ts) */}
         <span
           className="
           whitespace-nowrap

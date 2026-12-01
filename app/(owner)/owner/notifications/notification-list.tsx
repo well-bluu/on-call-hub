@@ -1,15 +1,6 @@
 import { NotificationItem } from "./notification-item";
 import type { Notification } from "@/lib/notifications/types";
 
-// ==========================================
-// NOTIFICATION LIST
-// ==========================================
-// Renders the card containing all visible notifications, or the empty state.
-//
-// BACKEND: `notifications` is the already-filtered, already-paginated
-// array from `useNotifications()`. Add a loading skeleton / error state
-// here if the API call needs one.
-
 export function NotificationList({
   notifications,
   onMarkAsRead,

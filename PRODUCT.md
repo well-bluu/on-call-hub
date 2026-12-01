@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-On-Call Hub fills Frens Ice Cream's on-call shifts without the owner chasing people one by one. The owner posts a shift once; the system offers it to workers in priority order until it is covered. Success means shifts get filled quickly and fairly, and both sides always know where a shift stands.
+OnCall Hub fills Frens Ice Cream's on-call shifts without the owner chasing people one by one. The owner posts a shift once; the system offers it to workers in priority order until it is covered. Success means shifts get filled quickly and fairly, and both sides always know where a shift stands.
 
 ## Positioning
 
@@ -25,7 +25,7 @@ Built for one business, Frens Ice Cream, not a general scheduling product. Its c
 - All times are Philippine time (Asia/Manila).
 - A shared tablet or phone at the shop runs the time station (`/time-station`). It has no sidebar and nobody stays signed in: each worker types their employee ID and password every time, and the screen clears for the next person. Because the device is shared, it never remembers an employee ID.
 - Notifications in the app tell each side about offers, acceptances, declines, confirmations and cancellation requests.
-- The owner adds workers by invitation. A public sign-up page (`/auth/sign-up`) also exists; whether it should stay open is undecided.
+- The owner adds workers by invitation; there is no public sign-up. Invitations, password resets and shift offers are sent by email. Two existing owner accounts sign in with Google.
 
 ## Capabilities and Constraints
 
@@ -40,7 +40,7 @@ Built for one business, Frens Ice Cream, not a general scheduling product. Its c
 
 ## Brand Commitments
 
-- Name shown in the app: "FRENS ICE CREAM"; product name "On Call Hub".
+- Name shown in the app: "FRENS ICE CREAM"; product name "OnCall Hub".
 - Logo files: `public/pictures2/oncallHubLogo.png`, `public/pictures2/logo_name.png`.
 
 ## Evidence on Hand

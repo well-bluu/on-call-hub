@@ -12,7 +12,6 @@ export default function Banner({ image }: Props) {
       style={{ backgroundImage: `url(${image.src})` }}
     >
       <div className="flex max-w-lg flex-row gap-5">
-        {/* Worker Name and Details */}
         <div className="">
           <h1 className="text-2xl font-extrabold tracking-tight text-[hsl(var(--dark-blue))] sm:text-3xl">
             Notifications

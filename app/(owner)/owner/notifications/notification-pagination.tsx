@@ -1,12 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// ==========================================
-// PAGINATION
-// ==========================================
-// Presentational.
-// BACKEND: With server-side pagination, `totalPages` should come from the
-// API's total count, and `onPageChange` should trigger a refetch.
-
 export function NotificationPagination({
   currentPage,
   totalPages,
@@ -21,7 +14,6 @@ export function NotificationPagination({
       aria-label="Notifications pagination"
       className="flex items-center justify-center gap-2 sm:gap-4"
     >
-      {/* PREVIOUS PAGE */}
 
       <button
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
@@ -31,8 +23,6 @@ export function NotificationPagination({
       >
         <ChevronLeft className="size-5" aria-hidden />
       </button>
-
-      {/* PAGE NUMBERS */}
 
       {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
         <button
@@ -48,8 +38,6 @@ export function NotificationPagination({
           {p}
         </button>
       ))}
-
-      {/* NEXT PAGE */}
 
       <button
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}

@@ -30,10 +30,6 @@ import {
   User,
 } from "lucide-react";
 
-// ==========================================
-// WORKER AND ACTIVITY TYPES
-// ==========================================
-
 type WorkerStatus = "Active" | "Inactive";
 
 interface Worker {
@@ -70,11 +66,6 @@ type SummaryItem = {
   iconColor: string;
 };
 
-// ==========================================
-// WORKER SUMMARY CARD DEFINITIONS
-// Same definitions as the Owner Dashboard
-// ==========================================
-
 const WORKER_SUMMARY: Omit<SummaryItem, "value">[] = [
   {
     icon: CalendarCheck,
@@ -92,10 +83,6 @@ const WORKER_SUMMARY: Omit<SummaryItem, "value">[] = [
   },
 ];
 
-// ==========================================
-// SHARED STYLES
-// ==========================================
-
 const card =
   "rounded-xl border border-[#D9D9D9] bg-white shadow-[0_2px_6px_rgba(0,0,0,0.12)]";
 
@@ -103,10 +90,6 @@ const navy = "text-[hsl(var(--dark-blue))]";
 
 const inputClass =
   "h-10 w-full min-w-0 rounded-xl bg-[#E6EEFC] px-4 text-sm text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-blue-700";
-
-// ==========================================
-// WORKERS PAGE BANNER
-// ==========================================
 
 function Banner({ image }: { image: StaticImageData }) {
   return (
@@ -158,10 +141,6 @@ function Banner({ image }: { image: StaticImageData }) {
   );
 }
 
-// ==========================================
-// WORKER SUMMARY
-// ==========================================
-
 function WorkerSummary({
   active,
   inactive,
@@ -180,7 +159,6 @@ function WorkerSummary({
         WORKER SUMMARY
       </h3>
 
-      {/* MOBILE AND TABLET VIEW */}
       <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:hidden">
         {summary.map((item) => {
           const Icon = item.icon;
@@ -207,7 +185,6 @@ function WorkerSummary({
         })}
       </div>
 
-      {/* DESKTOP VIEW */}
       <div className="hidden grid-cols-2 gap-4 lg:grid">
         {summary.map((item) => {
           const Icon = item.icon;
@@ -236,10 +213,6 @@ function WorkerSummary({
     </section>
   );
 }
-
-// ==========================================
-// RECENT ACTIVITY
-// ==========================================
 
 function RecentActivity({ items }: { items: Activity[] }) {
   return (
@@ -301,10 +274,6 @@ function RecentActivity({ items }: { items: Activity[] }) {
   );
 }
 
-// ==========================================
-// PERSONAL INFORMATION FORM TYPES
-// ==========================================
-
 const EMPTY_FORM = {
   fullName: "",
   phone: "",
@@ -312,10 +281,6 @@ const EMPTY_FORM = {
 };
 
 type FormState = typeof EMPTY_FORM;
-
-// ==========================================
-// FORM FIELD
-// ==========================================
 
 function Field({
   label,
@@ -339,10 +304,6 @@ function Field({
     </div>
   );
 }
-
-// ==========================================
-// PERSONAL INFORMATION FORM
-// ==========================================
 
 function PersonalInformationForm({
   onAdd,
@@ -441,10 +402,6 @@ function PersonalInformationForm({
     </form>
   );
 }
-
-// ==========================================
-// WORKERS TABLE + MOBILE CARD VIEW
-// ==========================================
 
 function WorkerDialog({
   worker,
@@ -622,7 +579,6 @@ export function WorkersTable({
         </span>
       </div>
 
-      {/* MOBILE CARD VIEW */}
       <div className="flex flex-col gap-3 px-4 pb-4 md:hidden">
         {workers.length === 0 && (
           <p className="rounded-lg bg-slate-50 px-4 py-8 text-center text-sm text-slate-600">
@@ -729,7 +685,6 @@ export function WorkersTable({
         ))}
       </div>
 
-      {/* TABLE VIEW FOR TABLET AND DESKTOP */}
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[700px] table-fixed">
           <colgroup>
@@ -881,10 +836,6 @@ export function WorkersTable({
   );
 }
 
-// ==========================================
-// OWNER'S WORKERS PAGE
-// ==========================================
-
 export default function OwnerWorkersPage() {
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [loadingWorkers, setLoadingWorkers] = useState(true);
@@ -967,11 +918,9 @@ export default function OwnerWorkersPage() {
   return (
     <div className="flex min-w-0 flex-col gap-6 sm:gap-8 lg:gap-10">
       <div className="grid min-w-0 grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_17.75rem] lg:gap-6">
-        {/* LEFT COLUMN */}
         <div className="flex min-w-0 flex-col gap-5 sm:gap-6">
           <Banner image={bannerImage} />
 
-          {/* MOBILE WORKER SUMMARY */}
           <div className="lg:hidden">
             <WorkerSummary active={activeWorkers} inactive={inactiveWorkers} />
           </div>
@@ -993,13 +942,11 @@ export default function OwnerWorkersPage() {
 
           <PersonalInformationForm onAdd={addWorker} />
 
-          {/* MOBILE RECENT ACTIVITY */}
           <div className="lg:hidden">
             <RecentActivity items={activities} />
           </div>
         </div>
 
-        {/* RIGHT COLUMN - DESKTOP */}
         <aside className="hidden min-w-0 flex-col gap-6 lg:flex">
           <WorkerSummary active={activeWorkers} inactive={inactiveWorkers} />
 
@@ -1007,7 +954,6 @@ export default function OwnerWorkersPage() {
         </aside>
       </div>
 
-      {/* WORKERS LIST */}
       <WorkersTable
         workers={workers}
         onDiscard={(id) =>

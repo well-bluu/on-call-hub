@@ -9,7 +9,6 @@ import {
   Cross,
   Pause,
   Play,
-  // UserX,
 } from "lucide-react";
 
 import dashboardBanner1 from "@/components/assets/images/dashboard-banner-1.png";
@@ -336,8 +335,6 @@ function SectionHeader({ title, href }: { title: string; href?: string }) {
   );
 }
 
-// Displays the four worker summary cards using the same layout as the Owner Workers page.
-// Active and inactive counts are connected to Supabase; other counts are placeholders.
 function WorkerSummary({
   active,
   inactive,
@@ -356,7 +353,6 @@ function WorkerSummary({
         WORKER SUMMARY
       </h3>
 
-      {/* MOBILE AND TABLET VIEW */}
       <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:hidden">
         {summary.map((item) => {
           const Icon = item.icon;
@@ -383,7 +379,6 @@ function WorkerSummary({
         })}
       </div>
 
-      {/* DESKTOP VIEW */}
       <div className="hidden grid-cols-2 gap-4 lg:grid">
         {summary.map((item) => {
           const Icon = item.icon;
@@ -494,9 +489,7 @@ export default function OwnerDashboardPage() {
 
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_17.75rem]">
-      {/* LEFT SIDE */}
       <div className="flex min-w-0 flex-col gap-4 sm:gap-6">
-        {/* HERO BANNER */}
         <section
           style={{
             backgroundImage: `url(${slide.image.src})`,
@@ -526,7 +519,6 @@ export default function OwnerDashboardPage() {
             </p>
           </div>
 
-          {/* CAROUSEL DOTS */}
           <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2.5">
             {HERO_SLIDES.map((_, index) => (
               <button
@@ -555,7 +547,6 @@ export default function OwnerDashboardPage() {
           </div>
         </section>
 
-        {/* MOBILE WORKER SUMMARY */}
         <div className="lg:hidden">
           <WorkerSummary
             active={data.workerCounts.active}
@@ -572,7 +563,6 @@ export default function OwnerDashboardPage() {
           </p>
         )}
 
-        {/* THIS WEEK */}
         <section className="rounded-xl border border-border bg-white p-4 shadow-sm sm:p-6">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-[16px] font-bold text-[hsl(var(--dark-blue))]">
@@ -602,14 +592,12 @@ export default function OwnerDashboardPage() {
           </div>
         </section>
 
-        {/* TODAY'S SHIFT ASSIGNMENT */}
         <section className="rounded-xl border border-border bg-white p-4 shadow-[0_2px_6px_rgba(0,0,0,0.12)] sm:p-5">
           <SectionHeader
             title="TODAY'S SHIFT ASSIGNMENT"
             href="/owner/shift-management"
           />
 
-          {/* MOBILE CARD VIEW */}
           <div className="flex flex-col gap-3 lg:hidden">
             {data.todaysShifts.map((shift) => {
               const style = STATUS_STYLES[shift.status];
@@ -693,7 +681,6 @@ export default function OwnerDashboardPage() {
             )}
           </div>
 
-          {/* DESKTOP TABLE VIEW */}
           <div className="hidden lg:block">
             <div className="grid grid-cols-[1.2fr_1.4fr_1fr_1fr] items-center px-3 pb-2 text-center">
               <HeaderPill>TIME</HeaderPill>
@@ -756,14 +743,12 @@ export default function OwnerDashboardPage() {
           </div>
         </section>
 
-        {/* UPCOMING SHIFTS */}
         <section className="rounded-xl border border-border bg-white p-4 shadow-[0_2px_6px_rgba(0,0,0,0.12)] sm:p-5">
           <SectionHeader
             title="UPCOMING SHIFTS"
             href="/owner/shift-management"
           />
 
-          {/* MOBILE CARD VIEW */}
           <div className="flex flex-col gap-3 lg:hidden">
             {data.upcomingShifts.map((shift) => {
               const style = STATUS_STYLES[shift.status];
@@ -826,7 +811,6 @@ export default function OwnerDashboardPage() {
             )}
           </div>
 
-          {/* DESKTOP TABLE VIEW */}
           <div
             tabIndex={0}
             role="region"
@@ -876,7 +860,6 @@ export default function OwnerDashboardPage() {
         </section>
       </div>
 
-      {/* RIGHT SIDE - DESKTOP */}
       <div className="hidden min-w-0 flex-col gap-6 lg:flex">
         <WorkerSummary
           active={data.workerCounts.active}
@@ -886,7 +869,6 @@ export default function OwnerDashboardPage() {
         <RecentActivity activities={data.recentActivity} />
       </div>
 
-      {/* RECENT ACTIVITY - MOBILE/TABLET */}
       <div className="lg:hidden">
         <RecentActivity activities={data.recentActivity} />
       </div>

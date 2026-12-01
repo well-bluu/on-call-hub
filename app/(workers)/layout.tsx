@@ -10,18 +10,15 @@ export default function OwnerLayout({
 }) {
   return (
     <main className="min-h-screen w-full flex flex-row bg-white text-foreground">
-      {/*NavBar Sidebar */}
       <SidebarShell>
         <Suspense fallback={<NavbarSkeleton />}>
           <Navbar />
         </Suspense>
       </SidebarShell>
 
-      {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0 bg-white">
         <Header notificationsHref="/notifications" profileHref="/my_profile" />
 
-        {/* Page Content */}
         <div className="flex-1 w-full px-4 lg:px-6 pb-12">{children}</div>
       </div>
     </main>

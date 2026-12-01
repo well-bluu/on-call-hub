@@ -63,7 +63,6 @@ export default function RecentActivity({
       aria-label="Recent activity"
       className="w-full max-w-xs rounded-2xl border border-gray-200 bg-white p-5 font-sans shadow-md"
     >
-      {/* Header */}
       <div className="mb-5 flex items-center justify-between">
         <h2 className="text-lg font-bold text-slate-900">RECENT ACTIVITY</h2>
         {onViewAll && (
@@ -77,7 +76,6 @@ export default function RecentActivity({
         )}
       </div>
 
-      {/* List */}
       {activities.length === 0 ? (
         <p className="py-8 text-center text-sm text-slate-600">
           No recent activity.
@@ -89,7 +87,6 @@ export default function RecentActivity({
 
             return (
               <li key={item.id} className="flex items-center gap-3">
-                {/* Icon tile FAKE DATA*/}
                 <div
                   className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
                     isProfile
@@ -112,7 +109,6 @@ export default function RecentActivity({
                   )}
                 </div>
 
-                {/* Text */}
                 <div className="min-w-0">
                   <p
                     className={`truncate text-sm font-bold ${

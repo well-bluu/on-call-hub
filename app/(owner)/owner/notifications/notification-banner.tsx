@@ -1,10 +1,5 @@
 import type { StaticImageData } from "next/image";
 
-// ==========================================
-// BANNER
-// ==========================================
-// Static header. No backend data needed.
-
 export function NotificationBanner({ image }: { image: StaticImageData }) {
   return (
     <div

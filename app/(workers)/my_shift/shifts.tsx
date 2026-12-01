@@ -219,7 +219,6 @@ export default function MyShiftPage() {
   return (
     <div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_260px]">
       <div className="flex min-w-0 flex-col gap-4 sm:gap-6">
-        {/* Banner */}
         <Banner
           image={bannerImage}
           title={"MY SHIFTS"}
@@ -259,7 +258,6 @@ export default function MyShiftPage() {
           </p>
         )}
 
-        {/* Shifts card */}
         <div className="min-w-0 rounded-xl border border-border bg-white shadow-sm">
           <div className="grid w-full min-w-0 grid-cols-4 border-b border-border">
             {TABS.map((tab) => {
@@ -293,7 +291,6 @@ export default function MyShiftPage() {
           </div>
 
           <div className="min-w-0 px-0 pb-4 pt-4 sm:px-5 lg:pt-1">
-            {/* Mobile: one card per shift */}
             <div className="flex flex-col gap-3 lg:hidden">
               {rows.length === 0 ? (
                 <p className="py-8 text-center text-sm text-neutral-600">
@@ -363,7 +360,6 @@ export default function MyShiftPage() {
                 })
               )}
             </div>
-            {/* Desktop: table layout */}
             <table className="hidden w-full table-fixed border-separate border-spacing-0 text-center text-xs text-[hsl(var(--dark-blue))] lg:table">
               <caption className="sr-only">
                 {TABS.find((tab) => tab.key === activeTab)?.label}
@@ -403,7 +399,6 @@ export default function MyShiftPage() {
 
                         <>
                           <tr className="transition-colors hover:bg-neutral-50">
-                            {/* LEFT COLUMN: Date + Time */}
                             <td
                               className={`${cellStyle} rounded-tl-lg border-l`}
                             >
@@ -416,7 +411,6 @@ export default function MyShiftPage() {
                               </div>
                             </td>
 
-                            {/* RIGHT COLUMN: Status + Task */}
                             <td
                               className={`${cellStyle} rounded-tr-lg border-r`}
                             >
@@ -441,7 +435,6 @@ export default function MyShiftPage() {
                             </td>
                           </tr>
 
-                          {/* SHIFT ACTIONS */}
                           <tr>
                             <td
                               colSpan={2}

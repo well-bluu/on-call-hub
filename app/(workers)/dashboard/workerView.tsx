@@ -173,9 +173,7 @@ export default function DashboardPage() {
 
 	return (
 		<div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_260px]">
-			{/* Left side */}
 			<div className="flex min-w-0 flex-col gap-4 sm:gap-6">
-				{/* Hero carousel */}
 				<div
 					className="relative min-h-[200px] overflow-hidden rounded-2xl border border-[#D9D9D9] bg-gradient-to-br from-sky-300 to-sky-100 bg-cover bg-[position:75%_center] bg-no-repeat p-5 shadow-md transition-[background-image] sm:min-h-[230px] sm:bg-[length:110%] sm:bg-[position:20%_10%] sm:p-8"
 					style={{backgroundImage: `url(${slide.image.src})`}}>
@@ -191,7 +189,6 @@ export default function DashboardPage() {
 						</p>
 					</div>
 
-					{/* Carousel controls */}
 					<div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-3 sm:bottom-5">
 						{HERO_SLIDES.map((_, index) => (
 							<button
@@ -219,7 +216,6 @@ export default function DashboardPage() {
 					</div>
 				</div>
 
-				{/* This week */}
 				<div className="rounded-xl border border-border bg-white p-4 shadow-sm sm:p-6">
 					<div className="mb-4 flex items-center justify-between">
 						<h2 className="text-[16px] font-bold text-[hsl(var(--dark-blue))]">
@@ -242,7 +238,6 @@ export default function DashboardPage() {
 					</div>
 				</div>
 
-				{/* Shift OFFERS */}
 				<div className="rounded-xl border border-border bg-white p-4 shadow-sm sm:p-6">
 					<div className="mb-4 flex items-center justify-between">
 						<h2 className="text-[16px] font-bold text-[hsl(var(--dark-blue))]">
@@ -287,7 +282,6 @@ export default function DashboardPage() {
 							<div
 								key={request.id}
 								className="flex items-start gap-3 lg:items-center">
-								{/* Date */}
 								<div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg border border-border text-[hsl(var(--dark-blue))]">
 									<span className="text-xs font-bold leading-none">
 										{request.month}
@@ -298,7 +292,6 @@ export default function DashboardPage() {
 									</span>
 								</div>
 
-								{/* Shift details */}
 								<div className="flex min-w-0 flex-1 flex-col gap-3 rounded-lg border border-border px-3 py-3 sm:px-4 lg:flex-row lg:flex-wrap lg:items-center lg:gap-4 lg:py-2">
 									<div className="text-xs font-bold leading-snug text-[hsl(var(--dark-blue))]">
 										<p>{request.day}</p>
@@ -332,7 +325,6 @@ export default function DashboardPage() {
 					</div>
 				</div>
 
-				{/* Upcoming shifts */}
 				<div className="rounded-xl border border-border bg-white p-4 shadow-sm sm:p-6">
 					<div className="mb-4 flex items-center justify-between">
 						<h2 className="text-[16px] font-bold text-[hsl(var(--dark-blue))]">
@@ -350,7 +342,6 @@ export default function DashboardPage() {
 						<p className="text-sm text-neutral-600">No upcoming shifts.</p>
 					)}
 
-					{/* Mobile cards */}
 					<div className="flex flex-col gap-3 lg:hidden">
 						{upcomingShifts.map((shift) => (
 							<div
@@ -370,7 +361,6 @@ export default function DashboardPage() {
 						))}
 					</div>
 
-					{/* Desktop rows */}
 					<div className="hidden lg:block">
 						<div className="grid grid-cols-5 gap-1 px-3 pb-2 text-center text-xs font-semibold text-[hsl(var(--dark-blue))]">
 							<span>DATE</span>
@@ -403,7 +393,6 @@ export default function DashboardPage() {
 				</div>
 			</div>
 
-			{/* Worker Summary & Recent Activity */}
 			<div className="grid min-w-0 grid-cols-1 content-start gap-4 md:grid-cols-2 xl:grid-cols-1">
 				<WorkerSummary />
 				<RecentActivity />

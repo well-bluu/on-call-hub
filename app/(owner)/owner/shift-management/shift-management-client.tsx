@@ -397,7 +397,6 @@ function DatePicker({
 
   return (
     <div ref={ref} className="relative">
-      {/* Date input */}
       <button
         type="button"
         aria-label={label}
@@ -413,14 +412,12 @@ function DatePicker({
         />
       </button>
 
-      {/* Calendar popup */}
       {open && (
         <div
           role="dialog"
           aria-label="Choose date"
           className={`${popoverClass} w-64 p-3`}
         >
-          {/* Month navigation */}
           <div className="flex items-center justify-between">
             <button
               type="button"
@@ -453,7 +450,6 @@ function DatePicker({
             ))}
           </div>
 
-          {/* Calendar days */}
           <div className="grid grid-cols-7 gap-0.5">
             {cells.map(({ day, monthOffset, key }) => {
               const isSel = key === value;
@@ -533,7 +529,6 @@ function TimeInput({
         invalid ? "ring-2 ring-red-500" : ""
       }`}
     >
-      {/* Typed time */}
       <input
         aria-label={label}
         aria-invalid={invalid}
@@ -557,7 +552,6 @@ function TimeInput({
         className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-600"
       />
 
-      {/* AM / PM toggle */}
       <div
         role="group"
         aria-label={`${label} AM or PM`}
@@ -669,7 +663,6 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
       </h2>
 
       <div className="mt-4 grid grid-cols-1 gap-x-5 gap-y-7 md:grid-cols-3">
-        {/* Shift name */}
         <Field label="Shift Name">
           <Dropdown
             label="Shift name"
@@ -679,7 +672,6 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
           />
         </Field>
 
-        {/* Date */}
         <Field label="Date">
           <DatePicker
             label="Date"
@@ -688,7 +680,6 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
           />
         </Field>
 
-        {/* Start time */}
         <Field label="Start Time">
           <TimeInput
             label="Start time"
@@ -697,7 +688,6 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
           />
         </Field>
 
-        {/* End time */}
         <Field label="End Time">
           <TimeInput
             label="End time"
@@ -706,7 +696,6 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
           />
         </Field>
 
-        {/* Required workers */}
         <Field label="Required Workers">
           <Dropdown
             label="Required workers"
@@ -716,7 +705,6 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
           />
         </Field>
 
-        {/* Notes */}
         <Field label="Notes (Optional)">
           <textarea
             aria-label="Notes"
@@ -727,7 +715,6 @@ function AddShiftForm({ onAdd }: { onAdd: (f: FormState) => Promise<void> }) {
         </Field>
       </div>
 
-      {/* Reset and Add Shift buttons */}
       <div className="mt-6 flex items-center justify-end gap-4">
         {error && (
           <p
@@ -927,7 +914,6 @@ function ShiftsTable({
         </p>
       )}
 
-      {/* Phones: one card per shift */}
       <ul className="mt-6 flex flex-col gap-4 md:hidden">
         {rows.map((r) => {
           const tone = rowTone(r, now);
@@ -968,7 +954,6 @@ function ShiftsTable({
         })}
       </ul>
 
-      {/* Tablets and desktops: table */}
       <div className="mt-6 hidden overflow-x-auto md:block">
         <div className="min-w-[48rem]">
           <div className={GRID}>
@@ -1057,7 +1042,6 @@ function ShiftCalendar({
 
   return (
     <section className="rounded-[20px] border-2 border-[#012247] bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.08)]">
-      {/* Phones: one line per upcoming shift */}
       <ul className="flex flex-col gap-2 sm:hidden">
         {upcomingList.map((e) => (
           <li
@@ -1080,7 +1064,6 @@ function ShiftCalendar({
         )}
       </ul>
 
-      {/* Month navigation */}
       <div className="hidden items-center justify-between sm:flex">
         {" "}
         <button
@@ -1106,7 +1089,6 @@ function ShiftCalendar({
 
       <div className="mt-4 hidden border-t border-[#012247] sm:block" />
 
-      {/* Weekday labels */}
       <div className="hidden grid-cols-7 gap-1 py-3 text-center sm:grid">
         {" "}
         {WEEKDAYS.map((d) => (
@@ -1398,7 +1380,6 @@ export default function OwnerShiftManagementPage() {
       <CancellationRequests onChanged={loadShifts} />
       <AddShiftForm onAdd={addShift} />
 
-      {/* Upcoming shifts */}
       <ShiftsTable
         title="Upcoming Shifts"
         linkLabel="View All"
@@ -1415,7 +1396,6 @@ export default function OwnerShiftManagementPage() {
       />
 
       <div className="flex flex-col gap-6">
-        {/* All shifts */}
         <ShiftsTable
           id="all-shifts"
           title="All Shifts"
@@ -1427,7 +1407,6 @@ export default function OwnerShiftManagementPage() {
           onCancel={cancelShift}
         />
 
-        {/* Shift calendar */}
         <ShiftCalendar shifts={calendar} />
       </div>
       {editing && (

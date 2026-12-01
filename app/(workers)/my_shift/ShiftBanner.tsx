@@ -25,7 +25,6 @@ export default function Banner({
     >
       {/* Stacked on mobile (selector under the text), one row from sm */}
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
-        {/* Title and description */}
         <div>
           <h1 className="text-2xl font-extrabold uppercase tracking-tight text-[hsl(var(--dark-blue))] sm:text-4xl">
             {title}
@@ -35,7 +34,6 @@ export default function Banner({
           </p>
         </div>
 
-        {/* Month selector */}
         {month && (
           <button
             type="button"
