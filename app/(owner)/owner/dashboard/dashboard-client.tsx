@@ -166,12 +166,14 @@ async function loadDashboard(): Promise<DashboardData> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  // After logout the page can reload once before the redirect; skip the queries then.
+  if (!user) return EMPTY_DASHBOARD;
 
   const [profileRes, shiftsRes, workersRes, activityRes] = await Promise.all([
     supabase
       .from("profiles")
       .select("first_name")
-      .eq("id", user?.id ?? "")
+      .eq("id", user.id)
       .maybeSingle(),
     supabase
       .from("shifts")
